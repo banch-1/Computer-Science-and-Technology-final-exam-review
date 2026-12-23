@@ -1,0 +1,61 @@
+Java 期末上机考试资料质量检查报告
+
+1. 范围：以五张本地照片逐行核对 169 个编号项（含父节、子节及实训），覆盖第4—10章；明确排除4.4.5、4.4.6、4.5.3、5.8.2、5.8.3。4.4.7、5.5.5、5.8.4、8.5.3、8.6 笔迹边界保留待确认；5.5.4按重点保留；第6章旁注部分不可见，第7–8章及第10章末若干页码裁切。未确认的教材实用案例以同知识点原创练习替代，不冒称教材原题。
+2. 源码：50 个 .java；JDK 8 (javac 1.8.0_312) 全部编译；42 个控制台程序 91 组用例通过；8 个 GUI 仅编译未交互验收。0 编译或控制台测试失败。完整实测记录见下；源码与Markdown内完整代码按去空白规范化匹配，50/50。
+3. 内容：14 道独立章节练习（含跟做与独立题）及答案；另有重点强化实例、6 道综合题与完整答案；两套原创模拟卷各100分、120分钟。29 个代码模板、30 类报错、API、易混对比、题目检索、复习计划。模板与局部错误片段不是独立程序。
+4. 文档：完整PDF75页、考前速查12页、模拟卷各2页、答案6页；PDF全部通过重新打开、逐页文本边界自动检查与缩略页组视觉检查，主PDF 312 个书签及 33 个内部链接，未发现缺失字符替换符；抽查全尺寸代码页。Word通过python-docx重新打开（可编辑标题、表格、代码段、目录链接）；因本机 LibreOffice 缺失、Word COM 拒绝访问，不能进行Word逐页渲染验收，打印优先阅读PDF。较长代码允许跨页或视觉换行，复制优先用源码或Markdown。
+5. 文件读写测试：数据位于相应工作目录；测试脚本建立临时目录，不改用户原文件。GUI测试需本机图形桌面，按题目验收步骤操作。测试只能验证给定用例，并非证明所有输入都正确。
+6. 教学安排：依照教材范围编写原创复习内容，不是教材逐字复制；部分较小子节合并讲解，实用案例使用同一知识点的独立替代训练；照片存疑等级与上机实用训练强度分别标注。
+
+Compiler: javac 1.8.0_312
+Console PASS=42, GUI compile only=8, FAIL=0, incomplete=0, executed cases=91
+ch04/StudentDemo.java COMPILE & RUN PASS (3 cases)
+ch04/school/PackageExample.java COMPILE & RUN PASS (1 cases)
+ch04/StudentGrade.java COMPILE & RUN PASS (3 cases)
+ch04/RectangleDemo.java COMPILE & RUN PASS (2 cases)
+ch05/PayDemo.java COMPILE & RUN PASS (3 cases)
+ch05/InterfaceMini.java COMPILE & RUN PASS (1 cases)
+ch05/BonusDemo.java COMPILE & RUN PASS (3 cases)
+ch05/ShapeDemo.java COMPILE & RUN PASS (3 cases)
+ch06/WordCount.java COMPILE & RUN PASS (3 cases)
+ch06/BufferMini.java COMPILE & RUN PASS (2 cases)
+ch06/WordRank.java COMPILE & RUN PASS (2 cases)
+ch06/UniqueWords.java COMPILE & RUN PASS (2 cases)
+ch07/ScoreCheck.java COMPILE & RUN PASS (3 cases)
+ch07/BatchScore.java COMPILE & RUN PASS (2 cases)
+ch07/DivideCheck.java COMPILE & RUN PASS (3 cases)
+ch08/FileSum.java COMPILE & RUN PASS (3 cases)
+ch08/ConsoleMini.java COMPILE & RUN PASS (2 cases)
+ch08/FileReport.java COMPILE & RUN PASS (2 cases)
+ch08/ByteCopy.java COMPILE & RUN PASS (3 cases)
+ch09/CounterDemo.java COMPILE & RUN PASS (3 cases)
+ch09/ThreadMini.java COMPILE & RUN PASS (1 cases)
+ch09/ThreeCounter.java COMPILE & RUN PASS (2 cases)
+ch09/TicketDemo.java COMPILE & RUN PASS (2 cases)
+ch10/ScoreGUI.java COMPILE PASS / 仅编译，未做界面验收
+ch10/LayoutMini.java COMPILE PASS / 仅编译，未做界面验收
+ch10/DeleteGUI.java COMPILE PASS / 仅编译，未做界面验收
+ch10/TreeGUI.java COMPILE PASS / 仅编译，未做界面验收
+mock/MockBasic.java COMPILE & RUN PASS (2 cases)
+mock/MockFile.java COMPILE & RUN PASS (3 cases)
+mock/MockThread.java COMPILE & RUN PASS (3 cases)
+mock/MockGUI.java COMPILE PASS / 仅编译，未做界面验收
+ch05/SortStudents.java COMPILE & RUN PASS (1 cases)
+ch05/AdvancedMini.java COMPILE & RUN PASS (1 cases)
+ch06/StringIP.java COMPILE & RUN PASS (3 cases)
+ch06/LibraryMini.java COMPILE & RUN PASS (1 cases)
+ch08/TextReplace.java COMPILE & RUN PASS (1 cases)
+ch08/BinaryAndObject.java COMPILE & RUN PASS (1 cases)
+ch09/PoolLockDemo.java COMPILE & RUN PASS (1 cases)
+ch09/TimerInterrupt.java COMPILE & RUN PASS (1 cases)
+ch10/DrawPanel.java COMPILE PASS / 仅编译，未做界面验收
+Comprehensive/StudentManager.java COMPILE & RUN PASS (2 cases)
+Comprehensive/StudentRanking.java COMPILE & RUN PASS (2 cases)
+Comprehensive/TextStats.java COMPILE & RUN PASS (2 cases)
+Comprehensive/AreaShapes.java COMPILE & RUN PASS (2 cases)
+Comprehensive/TicketSystem.java COMPILE & RUN PASS (3 cases)
+Comprehensive/StudentTable.java COMPILE PASS / 仅编译，未做界面验收
+MockExam2/ExamRank.java COMPILE & RUN PASS (2 cases)
+MockExam2/ExamFile.java COMPILE & RUN PASS (3 cases)
+MockExam2/ExamThreads.java COMPILE & RUN PASS (3 cases)
+MockExam2/ExamCalc.java COMPILE PASS / 仅编译，未做界面验收
