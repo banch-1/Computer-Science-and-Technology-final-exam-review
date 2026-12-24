@@ -13,7 +13,7 @@ const head=(t,link='')=>'<div class="heading"><h2>'+t+'</h2>'+link+'</div>',crum
 const done=i=>get('done'+i)==='1',main=$('main');
 function home(){
  let last=get('last'),valid=/^ch([4-9]|10)$/.test(last);
- main.innerHTML='<section class="hero"><div><div class="eyebrow">JAVA PROGRAMMING</div><h1>Java 程序设计</h1><p>7 个章节　·　164 节语法拆解与示例　·　5 套模拟卷</p><div class="links">'+btn(valid?'#'+last:'#start',valid?'继续第 '+last.slice(2)+' 章':'从语法入门','arrow',true)+btn('handbook.pdf','预览手册','pdf')+'</div></div><canvas width="1080" height="620" aria-hidden="true"></canvas></section><div class="columns"><section>'+head('章节目录','<a href="#range">考试范围 ↗</a>')+chapters.map((c,i)=>row('#ch'+(i+4),'<span class="num">'+String(i+4).padStart(2,'0')+'</span>'+c,descs[i],marks[i],i,done(i+4)?icon('check')+' 已学完':'<span class="count">2 道练习</span>')).join('')+'</section><aside class="side">'+head('复习工具')+tool('#start','先读懂一段 Java','用字符统计学会读代码、写循环','code',0)+tool('#exams','模拟上机','五套试卷与独立参考答案','pen',1)+tool('#quick','考前速查','题型对照、常用 API 与易错点','bolt',3)+tool('#topics','代码模板','29 个 Java 常用写法','code',0)+tool('#errors','报错排查','30 类常见错误与修正方法','alert',2)+'<div class="progress"><div class="progressline">学习进度<span>'+chapters.filter((_,i)=>done(i+4)).length+' / 7 章</span></div><div class="meters">'+chapters.map((c,i)=>'<a title="'+c+'" href="#ch'+(i+4)+'" class="'+(done(i+4)?'done':'')+'"></a>').join('')+'</div><p>在章末标记已学完，进度保存在此浏览器。</p></div>'+btn('java-review.zip','下载全部资料','download')+'</aside></div>';draw();
+ main.innerHTML='<section class="hero"><div><div class="eyebrow">JAVA PROGRAMMING</div><h1>Java 程序设计</h1><p>7 个章节　·　164 节语法拆解与示例　·　5 套模拟卷</p><div class="links">'+btn(valid?'#'+last:'#start',valid?'继续第 '+last.slice(2)+' 章':'从语法入门','arrow',true)+btn('handbook.pdf','预览手册','pdf')+'</div></div><canvas width="1080" height="620" aria-hidden="true"></canvas></section><div class="columns"><section>'+head('章节目录','<a href="#range">考试范围 ↗</a>')+chapters.map((c,i)=>row('#ch'+(i+4),'<span class="num">'+String(i+4).padStart(2,'0')+'</span>'+c,descs[i],marks[i],i,done(i+4)?icon('check')+' 已学完':'<span class="count">2 道练习</span>')).join('')+'</section><aside class="side">'+head('复习工具')+tool('#start','先读懂一段 Java','用字符统计学会读代码、写循环','code',0)+tool('#exams','模拟上机','五套试卷与独立参考答案','pen',1)+tool('#past','往年题目','河南大学试卷、选择题与编程题','books',4)+tool('#quick','考前速查','题型对照、常用 API 与易错点','bolt',3)+tool('#topics','代码模板','29 个 Java 常用写法','code',0)+tool('#errors','报错排查','30 类常见错误与修正方法','alert',2)+'<div class="progress"><div class="progressline">学习进度<span>'+chapters.filter((_,i)=>done(i+4)).length+' / 7 章</span></div><div class="meters">'+chapters.map((c,i)=>'<a title="'+c+'" href="#ch'+(i+4)+'" class="'+(done(i+4)?'done':'')+'"></a>').join('')+'</div><p>在章末标记已学完，进度保存在此浏览器。</p></div>'+btn('java-review.zip','下载全部资料','download')+'</aside></div>';draw();
 }
 function draw(){
  const cv=$('canvas');if(!cv)return;const c=cv.getContext('2d');c.scale(2,2);
@@ -35,9 +35,51 @@ function draw(){
  for(let [x,y] of [[68,193],[410,84],[370,260],[137,85],[480,190]])oval(x,y,4.8,4.8,accent,light,1.5);
  c.font='bold 20px Consolas,monospace';c.fillStyle=line;c.fillText('{ }',70,110);c.fillText('++',413,211);
 }
-function exams(){main.innerHTML=crumb+'模拟上机</div><h1 class="title">模拟上机</h1><p class="muted">每套 100 分，限时 120 分钟。文件题的样例数据可单独下载。</p><div class="links">'+btn('test-data.zip','五套卷测试数据','download',true)+btn('#comprehensive','六道综合训练','code')+'</div>'+['接口与集合、成绩文件、线程累加、平方计算','多条件排序、文件校验、奇偶累加、加法计算','停车计费、词频排行、售票同步、购物面板','图书排序、字节流复制、余额同步、字符串反转','商品金额、文本统计、独立线程、按钮计数'].map((s,i)=>'<section class="paper"><div><h2>'+lessons['exam'+(i+1)][0]+'</h2><p>'+s+'</p></div><div class="links">'+btn('#exam'+(i+1),'在线做题','pen',true)+btn('exam'+(i+1)+'.pdf','试卷 PDF')+btn('#sol'+(i+1),'参考答案')+'</div></section>').join('')+'<div class="links">'+btn('answers12.pdf','卷一、二答案 PDF')+btn('answers35.pdf','卷三至五答案 PDF')+'</div>'}
+
+const pastItems = [
+ [
+  "henan.pdf",
+  "河南大学《Java程序设计》2023-2024学年第一学.pdf",
+  "河南大学《Java 程序设计》",
+  "2023–2024 学年第一学期期末卷 · 闭卷 150 分钟 · 5 页"
+ ],
+ [
+  "final.docx",
+  "JAVA期末试题 (1).docx",
+  "Java 期末试题汇编",
+  "选择、填空、读程序、简答与编程"
+ ],
+ [
+  "mcq.pdf",
+  "java选择题题库(1)(1).pdf",
+  "Java 选择题题库",
+  "选择题专项 · 18 页"
+ ],
+ [
+  "coding.pdf",
+  "JAVA重要编程题.pdf",
+  "Java 重要编程题",
+  "编程题专项 · 19 页"
+ ],
+ [
+  "review.pdf",
+  "Java复习参考.pdf",
+  "Java 复习参考",
+  "选择题、读程序写结果与程序填空 · 6 页"
+ ]
+];
+function pastPapers(){
+ const downloadLink=(url,filename,label)=>btn(url,label,'download').replace('<a ','<a download="'+filename+'" ').replace('target="_blank" rel="noopener"','');
+ main.innerHTML=crumb+'往年题目</div><h1 class="title">往年题目</h1><p class="muted">期末试题、专项题库与复习参考，共 5 份。部分题目附有原资料中的答案。</p><div class="links">'+downloadLink('past.zip','Java往年题目.zip','打包下载 5 份原件')+btn('#exams','模拟上机','pen')+'</div>'+
+ pastItems.map(([file,name,title,desc],i)=>{
+  const pdf=file.endsWith('.pdf');
+  const preview=pdf?btn(file,'在线查看','pdf',true):btn('final.html','在线查看','books',true);
+  return (i===0?head('期末试题'):i===2?head('专项练习与复习参考'):'')+'<section class="paper"><div><h2>'+title+'</h2><p>'+desc+(pdf?' · PDF':' · DOCX')+'</p></div><div class="links">'+preview+downloadLink(file,name,pdf?'下载 PDF':'下载 Word')+'</div></section>';
+ }).join('');
+}
+function exams(){main.innerHTML=crumb+'模拟上机</div><h1 class="title">模拟上机</h1><p class="muted">每套 100 分，限时 120 分钟。文件题的样例数据可单独下载。</p><div class="links">'+btn('#past','往年题目','books')+btn('test-data.zip','五套卷测试数据','download',true)+btn('#comprehensive','六道综合训练','code')+'</div>'+['接口与集合、成绩文件、线程累加、平方计算','多条件排序、文件校验、奇偶累加、加法计算','停车计费、词频排行、售票同步、购物面板','图书排序、字节流复制、余额同步、字符串反转','商品金额、文本统计、独立线程、按钮计数'].map((s,i)=>'<section class="paper"><div><h2>'+lessons['exam'+(i+1)][0]+'</h2><p>'+s+'</p></div><div class="links">'+btn('#exam'+(i+1),'在线做题','pen',true)+btn('exam'+(i+1)+'.pdf','试卷 PDF')+btn('#sol'+(i+1),'参考答案')+'</div></section>').join('')+'<div class="links">'+btn('answers12.pdf','卷一、二答案 PDF')+btn('answers35.pdf','卷三至五答案 PDF')+'</div>'}
 const resources=[['handbook.pdf','完整复习手册','181 页 · PDF'],['quick.pdf','考前速查手册','12 页 · PDF'],['handbook.docx','可编辑复习手册','Word'],['handbook.md','手册源文档','Markdown'],['examples.zip','配套源码与测试数据','字符统计入门、164 个逐节示例与 50 个完整程序'],['extra.zip','补充卷参考源码','12 个程序 · 卷三至五'],['test-data.zip','模拟卷测试数据','五套试卷 · 不含答案'],['practice.zip','补充卷试题和测试数据','卷三至五 · 不含答案'],['report.txt','源码验证报告','手册配套程序测试记录'],['answers12.pdf','卷一、二参考答案','PDF'],['answers35.pdf','卷三至五参考答案','PDF'],...nums.map((n,i)=>['exam'+(i+1)+'.pdf','模拟试卷'+n,'PDF'])];
-function files(){main.innerHTML=crumb+'资料下载</div><h1 class="title">资料下载</h1><div class="links">'+btn('java-review.zip','全部资料 .zip','download',true)+btn('#sources','源码索引')+btn('#debug','编译与运行')+'</div><div class="filelist section">'+resources.map(([url,name,d],i)=>row(url,name,d,'download',i%7).replace('<a ','<a download ')).join('')+'</div>'+headSection('在线专题',['start','range','quick','topics','api','compare','errors','keywords','comprehensive','solutions','answers','debug','sprint','sources'])}
+function files(){main.innerHTML=crumb+'资料下载</div><h1 class="title">资料下载</h1><div class="links">'+btn('java-review.zip','全部资料 .zip','download',true)+btn('#past','往年题目','books')+btn('#sources','源码索引')+btn('#debug','编译与运行')+'</div><div class="filelist section">'+resources.map(([url,name,d],i)=>row(url,name,d,'download',i%7).replace('<a ','<a download ')).join('')+'</div>'+headSection('在线专题',['start','range','quick','topics','api','compare','errors','keywords','comprehensive','solutions','answers','debug','sprint','sources'])}
 function headSection(title,ids){return '<div class="section">'+head(title)+'<div class="filelist">'+ids.map((k,i)=>row('#'+k,lessons[k][0],'','books',i%7)).join('')+'</div></div>'}
 let observer;
 function read(k,anchor){
@@ -57,20 +99,20 @@ function read(k,anchor){
 }
 function route(){
  if(observer)observer.disconnect();let [k,a]=location.hash.slice(1).split('/');window.scrollTo(0,0);
- document.title=(Object.hasOwn(lessons,k)?lessons[k][0]:k==='exams'?'模拟上机':k==='files'?'资料下载':'Java 程序设计')+' · Java 复习室';
- all('nav a').forEach((x,i)=>x.classList.toggle('active',i===(/^(exam|sol\d)/.test(k)?1:k==='files'?2:0)));
- if(k==='exams')exams();else if(k==='files')files();else if(Object.hasOwn(lessons,k))read(k,a);else home();
+ document.title=(Object.hasOwn(lessons,k)?lessons[k][0]:k==='past'?'往年题目':k==='exams'?'模拟上机':k==='files'?'资料下载':'Java 程序设计')+' · Java 复习室';
+ all('nav a').forEach((x,i)=>x.classList.toggle('active',i===(/^(past|exam|sol\d)/.test(k)?1:k==='files'?2:0)));
+ if(k==='past')pastPapers();else if(k==='exams')exams();else if(k==='files')files();else if(Object.hasOwn(lessons,k))read(k,a);else home();
 }
 function theme(d){root.classList.toggle('dark',d);$('#theme').innerHTML=icon(d?'sun':'moon',21);draw()}
 $('#theme').onclick=()=>{let d=!root.classList.contains('dark');set('dark',d?'1':'0');theme(d)};
 const dlg=$('dialog'),input=dlg.querySelector('input'),res=$('#results');let index=[];
 function find(){
- if(!index.length)for(let [k,[t,b]] of Object.entries(lessons)){
+ if(!index.length){index.push(['past','往年题目',pastItems.map(x=>x[2]+' '+x[3]).join(' ')+' 历年真题 期末卷']);for(let [k,[t,b]] of Object.entries(lessons)){
  let el=document.createElement('div');el.innerHTML=b;let r=[k,t,''];index.push(r);
  for(let child of el.children){if(/^H[23]$/.test(child.tagName)){r=[k+'/'+child.id,child.textContent,t+' '];index.push(r)}else r[2]+=child.textContent+' '}}
- let q=input.value.trim().toLowerCase();res.replaceChildren();
+ }let q=input.value.trim().toLowerCase();res.replaceChildren();
  let matches=q?index.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q)).sort((a,b)=>Number(b[1].toLowerCase().includes(q))-Number(a[1].toLowerCase().includes(q))).slice(0,45):['ch5','ch6','ch8','topics','api','errors'].map(k=>[k,lessons[k][0],'']);
- for(let [id,t,s] of matches){let a=document.createElement('a');a.className='result';a.href='#'+id;a.textContent=t;let more=document.createElement('span');let start=Math.max(0,s.toLowerCase().indexOf(q)-24);more.textContent=lessons[id.split('/')[0]][0]+(s?' · '+s.slice(start,start+72):'');a.append(more);a.onclick=()=>{dlg.close();if(a.hash===location.hash)route()};res.append(a)}
+ for(let [id,t,s] of matches){let a=document.createElement('a');a.className='result';a.href='#'+id;a.textContent=t;let more=document.createElement('span');let start=Math.max(0,s.toLowerCase().indexOf(q)-24);more.textContent=(id==='past'?'试卷与题库':lessons[id.split('/')[0]][0])+(s?' · '+s.slice(start,start+72):'');a.append(more);a.onclick=()=>{dlg.close();if(a.hash===location.hash)route()};res.append(a)}
  if(!matches.length)res.textContent='没有找到相关内容，试试类名或更短的关键词。';res.scrollTop=0;
 }
 function openSearch(){input.value='';dlg.showModal();find();input.focus()}
