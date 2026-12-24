@@ -1,342 +1,356 @@
-# 《Java 程序设计（第 3 版）》第 4–10 章期末上机复习手册
+# Java 程序设计 · 期末上机复习手册
 
-适用：计算机科学与技术大二；Java 8 标准库兼容；Windows。所有题目均为自编，不代表教材原题、往年试题或真实考试评分规则。
-
-## 使用说明
-
-复习路线：先查范围表 → 每章阅读概念和语法 → 不看答案写例题 → 运行样例与边界 → 独立完成练习 → 综合题和模拟卷计时。
-
-遇到陌生题目先按专题 E 关键词找到模板，再看相应章节的完整案例；报错按专题 D 从第一条错误定位。所有代码案例均配真实源码，运行以 JDK 8 为基线。
-
-重点标记来自照片；【必会代码】及推荐训练强度则是助教建议。非老师标记不可视为必考预测。
-
-## 1. 考试范围逐行核对表
-
-已核对本地五张目录原图。章名圈字是复习提示，不是整章重点；未标记均保留。下表重点子节继承父节标记；页码看不到时如实注明。仅排除五个有明确独立划线的主题；5.8.4 不讲可能依赖已排除主题的教材案例，另练泛型、枚举、注解。
-
-### 第 4 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 4.1 | 面向对象基础 | 51 | ★★【常规】 | 未见明确标记 |
-| 4.2 | 类和对象初探 | 52 | ★★【常规】 | 未见明确标记 |
-| 4.3 | 定义类 | 53 | ★★【常规】 | 未见明确标记 |
-| 4.3.1 | 定义成员变量 | 54 | ★★【常规】 | 未见明确标记 |
-| 4.3.2 | 定义成员方法 | 54 | ★★【常规】 | 未见明确标记 |
-| 4.3.3 | 方法重载 | 55 | ★★【常规】 | 未见明确标记 |
-| 4.4 | 对象 | 56 | ★★【常规】 | 未见明确标记 |
-| 4.4.1 | 实例化对象 | 56 | ★★【常规】 | 未见明确标记 |
-| 4.4.2 | 初始化对象 | 57 | ★★【常规】 | 未见明确标记 |
-| 4.4.3 | 使用对象 | 58 | ★★【常规】 | 未见明确标记 |
-| 4.4.4 | 使用静态变量和方法 | 59 | ★★【常规】 | 未见明确标记 |
-| 4.4.5 | 清除对象 | 61 | ×【不考】 | 独立斜划线 |
-| 4.4.6 | 应用程序与命令行参数 | 62 | ×【不考】 | 独立斜划线 |
-| 4.4.7 | 实用案例 | 63 | ？【标记存疑】 | 4.4.6 收笔碰到本行，保留 |
-| 4.5 | 包 | 64 | ★★【常规】 | 未见明确标记 |
-| 4.5.1 | 包的定义 | 65 | ★★【常规】 | 未见明确标记 |
-| 4.5.2 | 包的引入 | 65 | ★★【常规】 | 未见明确标记 |
-| 4.5.3 | 模块 | 66 | ×【不考】 | 独立斜划线 |
-| 4.6 | 类及成员修饰符 | 67 | ★★【常规】 | 未见明确标记 |
-| 4.7 | 类和对象实训任务 | 69 | ★★【常规】 | 未见明确标记 |
-
-### 第 5 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 5.1 | 继承使用初探 | 74 | ★★【常规】 | 未见明确标记 |
-| 5.2 | 类的继承 | 75 | ★★【常规】 | 未见明确标记 |
-| 5.2.1 | 继承的实现 | 75 | ★★【常规】 | 未见明确标记 |
-| 5.2.2 | 继承与重写 | 77 | ★★【常规】 | 未见明确标记 |
-| 5.2.3 | 继承与类型转换 | 79 | ★★【常规】 | 未见明确标记 |
-| 5.2.4 | 实用案例 | 80 | ★★【常规】 | 未见明确标记 |
-| 5.3 | 多态 | 81 | ★★【常规】 | 未见明确标记 |
-| 5.3.1 | 多态性的概念 | 81 | ★★【常规】 | 未见明确标记 |
-| 5.3.2 | 实用案例 | 83 | ★★【常规】 | 未见明确标记 |
-| 5.4 | 抽象类与抽象方法 | 83 | ★★【常规】 | 未见明确标记 |
-| 5.4.1 | 定义抽象类及实现抽象方法 | 83 | ★★【常规】 | 未见明确标记 |
-| 5.4.2 | 实用案例 | 84 | ★★【常规】 | 5.5 勾的收笔，不是划除 |
-| 5.5 | 接口 | 85 | ★★★【重点】 | 明显勾选 |
-| 5.5.1 | 接口定义 | 85 | ★★★【重点】 | 继承接口节重点 |
-| 5.5.2 | 接口实现 | 86 | ★★★【重点】 | 继承接口节重点 |
-| 5.5.3 | 接口中的默认方法和静态方法 | 87 | ★★★【重点】 | 继承接口节重点 |
-| 5.5.4 | Comparable 与 Comparator 接口 | 88 | ★★★【重点】 | 明显横线及交叠勾；保留 |
-| 5.5.5 | 实用案例 | 90 | ？【标记存疑】 | 5.5.4 下方交叠笔迹，保留 |
-| 5.6 | 内部类 | 92 | ★★【常规】 | 未见明确标记 |
-| 5.6.1 | 成员内部类 | 92 | ★★【常规】 | 未见明确标记 |
-| 5.6.2 | 局部内部类 | 92 | ★★【常规】 | 未见明确标记 |
-| 5.6.3 | 静态内部类（嵌套类） | 93 | ★★【常规】 | 未见明确标记 |
-| 5.6.4 | 匿名（内部）类 | 93 | ★★【常规】 | 未见明确标记 |
-| 5.6.5 | 实用案例 | 94 | ★★【常规】 | 未见明确标记 |
-| 5.7 | Lambda 表达式 | 95 | ★★【常规】 | 未见明确标记 |
-| 5.7.1 | 初识作用 | 95 | ★★【常规】 | 未见明确标记 |
-| 5.7.2 | Lambda 表达式定义 | 95 | ★★【常规】 | 未见明确标记 |
-| 5.7.3 | 函数式接口 | 95 | ★★【常规】 | 未见明确标记 |
-| 5.7.4 | 预定义函数式接口 | 97 | ★★【常规】 | 未见明确标记 |
-| 5.7.5 | 双冒号运算 | 99 | ★★【常规】 | 未见明确标记 |
-| 5.7.6 | 实用案例 | 100 | ★★【常规】 | 未见明确标记 |
-| 5.8 | Java 类的高级特性 | 100 | ★★【常规】 | 未见明确标记 |
-| 5.8.1 | 泛型 | 100 | ★★【常规】 | 未见明确标记 |
-| 5.8.2 | Java 类加载机制 | 104 | ×【不考】 | 独立粗斜线 |
-| 5.8.3 | Java 反射机制 | 104 | ×【不考】 | 独立粗斜线 |
-| 5.8.4 | 实用案例 | 109 | ？【标记存疑】 | 多线尾部覆盖，案例主题未见；仅保留通用高级特性练习 |
-| 5.8.5 | 枚举类型 | 112 | ★★【常规】 | 未见明确标记 |
-| 5.8.6 | Java 注解 | 113 | ★★【常规】 | 未见明确标记 |
-| 5.9 | 继承与高级特性实训任务 | 116 | ★★【常规】 | 未见明确标记 |
-
-### 第 6 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 6.1 | 简介 | 121 | ★★【常规】 | 未见明确标记 |
-| 6.2 | 字符串类 | 121 | ★★★【重点】 | 明显勾选 |
-| 6.2.1 | String 类 | 122 | ★★★【重点】 | 继承字符串节重点 |
-| 6.2.2 | StringBuffer 类 | 126 | ★★★【重点】 | 独立下划线 |
-| 6.2.3 | 正则表达式 | 127 | ★★★【重点】 | 继承字符串节重点 |
-| 6.2.4 | 实用案例：使用正则表达式检查 IP 地址 | 130 | ★★★【重点】 | 继承字符串节重点 |
-| 6.3 | 数据类型包装器类 | 131 | ★★【常规】 | 未见明确标记 |
-| 6.3.1 | 整型包装器类 | 131 | ★★【常规】 | 未见明确标记 |
-| 6.3.2 | 实用案例：字符串和数字的相互转换 | 132 | ★★【常规】 | 未见明确标记 |
-| 6.4 | System 类的使用 | 133 | ★★【常规】 | 未见明确标记 |
-| 6.4.1 | 记录程序执行的时间 | 133 | ★★【常规】 | 未见明确标记 |
-| 6.4.2 | 复制数组 | 133 | ★★【常规】 | 未见明确标记 |
-| 6.5 | Math 和 Random 类的使用 | 134 | ★★【常规】 | 未见明确标记 |
-| 6.5.1 | Math 类 | 134 | ★★【常规】 | 未见明确标记 |
-| 6.5.2 | Random 类 | 135 | ★★【常规】 | 未见明确标记 |
-| 6.5.3 | 实用案例：随机生成字符数组并排序 | 136 | ★★【常规】 | 未见明确标记 |
-| 6.6 | 日期时间实用工具类 | 136 | ★★【常规】 | 未见明确标记 |
-| 6.6.1 | Date 与 LocalDateTime 类 | 136 | ★★【常规】 | 未见明确标记 |
-| 6.6.2 | 实用案例：日期的格式化 | 138 | ★★【常规】 | 6.7 勾尾，不判重点或不考 |
-| 6.7 | Java 集合类 | 139 | ★★★【重点】 | 明显勾选 |
-| 6.7.1 | 集合接口 | 139 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.2 | 实现 List 接口的类 | 141 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.3 | 实现 Set 接口的类 | 142 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.4 | 实现 Queue 接口的类 | 144 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.5 | 通过迭代接口访问集合类 | 145 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.6 | 映射接口 | 147 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.7 | 实现 Map 接口的类 | 148 | ★★★【重点】 | 继承集合节重点 |
-| 6.7.8 | 比较与排序 | 151 | ★★★【重点】 | 继承集合节重点；旁注含“比较与排…”但未完整 |
-| 6.7.9 | 实用案例：学生成绩检索和排序 | 153 | ★★★【重点】 | 继承集合节重点 |
-| 6.8 | Stream 的使用 | 154 | ★★【常规】 | 未见明确标记 |
-| 6.8.1 | 创建 Stream | 154 | ★★【常规】 | 未见明确标记 |
-| 6.8.2 | 中间操作 | 155 | ★★【常规】 | 未见明确标记 |
-| 6.8.3 | 终结操作 | 156 | ★★【常规】 | 未见明确标记 |
-| 6.8.4 | 实用案例：使用 Stream 处理成绩 | 157 | ★★【常规】 | 未见明确标记 |
-| 6.9 | 标准类实训任务 | 159 | ★★【常规】 | 未见明确标记 |
-
-### 第 7 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 7.1 | 为什么需要异常处理 | 165 | ★★【常规】 | 未见明确标记 |
-| 7.2 | 异常概述 | 168 | ★★【常规】 | 未见明确标记 |
-| 7.2.1 | 什么是异常 | 168 | ★★【常规】 | 未见明确标记 |
-| 7.2.2 | 异常处理带来的好处 | 169 | ★★【常规】 | 未见明确标记 |
-| 7.3 | 异常处理机制 | 171 | ★★【常规】 | 未见明确标记 |
-| 7.3.1 | Java 的异常处理机制 | 171 | ★★【常规】 | 未见明确标记 |
-| 7.3.2 | 异常类的类层次 | 173 | ★★【常规】 | 未见明确标记 |
-| 7.3.3 | 异常的处理 | 176 | ★★【常规】 | 未见明确标记 |
-| 7.3.4 | 实用案例：找出数据文件中的最大值 | 照片边缘 | ★★【常规】 | 未见明确标记 |
-| 7.4 | 自定义异常类 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 7.5 | 异常处理实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-
-### 第 8 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 8.1 | 流的作用 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.2 | 流的划分 | 照片裁切 | ★★★【重点】 | 括号起点 |
-| 8.3 | 标准输入输出流 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.3.1 | 标准输入 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.3.2 | Scanner 类封装标准输入流 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.3.3 | 标准输出和格式化输出 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.3.4 | 实用案例：数据的格式化输出 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.4 | 字节流使用 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.4.1 | File 类 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.4.2 | 文件字节流 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.4.3 | 字节过滤流 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.4.4 | 实用案例：文件加密解密 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.5 | 字符流使用 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.5.1 | 字节流向字符流的转化 | 照片裁切 | ★★★【重点】 | 括号内 |
-| 8.5.2 | 读写文本文件 | 照片裁切 | ★★★【重点】 | 括号弯曲收笔 |
-| 8.5.3 | 实用案例：文本替换 | 照片裁切 | ？【标记存疑】 | 长尾经过，重点边界存疑 |
-| 8.6 | 高级流处理 | 照片裁切 | ？【标记存疑】 | 长尾延至节名，保留 |
-| 8.6.1 | Path 和 Files 的使用 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.6.2 | 使用通道和缓冲区读写文件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.6.3 | 实用案例：文件夹的深度复制 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.7 | 串行化 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.7.1 | 串行化的概念 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.7.2 | 实用案例：串行化学生对象 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 8.8 | 输入输出处理实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-
-### 第 9 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 9.1 | 为什么使用多线程 | 211 | ★★【常规】 | 未见明确标记 |
-| 9.2 | 线程的概念 | 211 | ★★【常规】 | 未见明确标记 |
-| 9.3 | 线程的创建 | 212 | ★★【常规】 | 未见明确标记 |
-| 9.3.1 | 继承 Thread 创建线程 | 212 | ★★【常规】 | 未见明确标记 |
-| 9.3.2 | 实现接口 Runnable 创建线程 | 213 | ★★【常规】 | 未见明确标记 |
-| 9.3.3 | 使用 Timer 创建线程 | 214 | ★★【常规】 | 未见明确标记 |
-| 9.3.4 | 实用案例：使用线程池创建线程 | 216 | ★★【常规】 | 未见明确标记 |
-| 9.4 | 线程的生命周期及调度 | 219 | ★★【常规】 | 未见明确标记 |
-| 9.4.1 | 线程生命周期 | 219 | ★★【常规】 | 未见明确标记 |
-| 9.4.2 | 线程调度和优先级 | 219 | ★★【常规】 | 未见明确标记 |
-| 9.4.3 | 线程的终止 | 221 | ★★【常规】 | 未见明确标记 |
-| 9.4.4 | 实用案例：周期性检测中断结束线程 | 222 | ★★【常规】 | 未见明确标记 |
-| 9.5 | 多线程互斥与同步 | 223 | ★★【常规】 | 未见明确标记 |
-| 9.5.1 | 线程的互斥 | 223 | ★★【常规】 | 未见明确标记 |
-| 9.5.2 | 线程的同步 | 226 | ★★【常规】 | 未见明确标记 |
-| 9.5.3 | 实用案例：使用显式锁实现多线程互斥 | 229 | ★★【常规】 | 未见明确标记 |
-| 9.6 | 多线程实训任务 | 230 | ★★【常规】 | 未见明确标记 |
-
-### 第 10 章范围
-
-| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
-|---|---|---|---|---|
-| 10.1 | 为什么学习 GUI 程序设计 | 235 | ★★【常规】 | 未见明确标记 |
-| 10.2 | 基于 Swing 的简单界面设计 | 236 | ★★【常规】 | 未见明确标记 |
-| 10.2.1 | Swing 简介 | 236 | ★★【常规】 | 未见明确标记 |
-| 10.2.2 | Swing 的类层次结构 | 237 | ★★【常规】 | 未见明确标记 |
-| 10.2.3 | 常见 GUI 组件 | 238 | ★★【常规】 | 未见明确标记 |
-| 10.2.4 | 基于 AWT 的 GUI 程序 | 240 | ★★【常规】 | 未见明确标记 |
-| 10.3 | 界面布局 | 241 | ★★【常规】 | 未见明确标记 |
-| 10.3.1 | 无布局管理器布局 | 242 | ★★【常规】 | 未见明确标记 |
-| 10.3.2 | FlowLayout | 243 | ★★【常规】 | 未见明确标记 |
-| 10.3.3 | BorderLayout | 243 | ★★【常规】 | 未见明确标记 |
-| 10.3.4 | GridLayout | 244 | ★★【常规】 | 未见明确标记 |
-| 10.3.5 | 利用可视化工具进行布局 | 245 | ★★【常规】 | 未见明确标记 |
-| 10.3.6 | 实用案例：布局复杂界面 | 248 | ★★【常规】 | 未见明确标记 |
-| 10.4 | 响应用户事件 | 250 | ★★【常规】 | 未见明确标记 |
-| 10.4.1 | 事件处理的基本过程 | 250 | ★★【常规】 | 未见明确标记 |
-| 10.4.2 | 常用事件与事件监听器类 | 252 | ★★【常规】 | 未见明确标记 |
-| 10.4.3 | 键盘与鼠标事件 | 254 | ★★【常规】 | 未见明确标记 |
-| 10.4.4 | 实用案例：用鼠标绘图 | 256 | ★★【常规】 | 未见明确标记 |
-| 10.5 | 高级组件 JTree 和 JTable | 258 | ★★【常规】 | 未见明确标记 |
-| 10.5.1 | JTree 组件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 10.5.2 | JTable 组件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 10.5.3 | 实用案例：动态表格 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-| 10.6 | GUI 程序设计实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
-
-**待确认事项：** 4.4.7、5.5.5、5.8.4、8.5.3、8.6 的笔画边界；第 6 章 P158 旁注尾部不可见。上述内容不擅自删除，复习排序按集合重点强化。第 7–8 章与第 10 章末部分页码被照片裁切。
+《Java 程序设计（第 3 版）》第 4–10 章　 /　 Java 8　 /　 逐节练习版
 
 <a id="toc"></a>
-## 2. 可跳转目录
+## 阅读与练习
 
-- [第 4 章](#ch4)
-- [第 5 章](#ch5)
-- [第 6 章](#ch6)
-- [第 7 章](#ch7)
-- [第 8 章](#ch8)
-- [第 9 章](#ch9)
-- [第 10 章](#ch10)
-- [专题 A–E](#topics)
-- [综合训练](#comprehensive)
-- [模拟卷一与卷二](#mock)
-- [练习答案](#answers)
-- [排错与运行](#debug)
-- [冲刺计划](#sprint)
-- [源码索引](#sources)
+从下表进入章节。每个编号先讲语法，再给一份独立程序。先猜输出，运行后读节末解释，最后只改一个条件，检查结果是否如你所想。重点题与完整实操紧跟在对应小节后。
 
-## 3. 一页速查
+| 章节 | 本章要解决的问题 | 快速定位 |
+|---|---|---|
+| [第 4 章　类和对象](#ch4) | 如何把题干中的名词和动作变成字段与方法？ | [构造器](#sec4_4_2)　[访问权限](#sec4_6) |
+| [第 5 章　继承与高级特性](#ch5) | 如何替换一种计算规则，又不动调用代码？ | [排序](#sec5_5_4)　[内部类](#sec5_6)　[Lambda](#sec5_7) |
+| [第 6 章　标准类库](#ch6) | 如何处理文本、去重、计数并排序？ | [字符串](#sec6_2)　[集合](#sec6_7)　[Stream](#sec6_8) |
+| [第 7 章　异常处理](#ch7) | 一行输入有错，怎样继续处理后面的数据？ | [执行流程](#sec7_3_1)　[自定义异常](#sec7_4) |
+| [第 8 章　输入输出](#ch8) | 如何选流、判断结束并保存结果？ | [键盘](#sec8_3_2)　[字节](#sec8_4_2)　[文本](#sec8_5_2) |
+| [第 9 章　多线程](#ch9) | 怎样让任务按要求完成而不丢失更新？ | [线程池](#sec9_3_4)　[同步](#sec9_5) |
+| [第 10 章　GUI](#ch10) | 点击之后怎样更新界面和表格？ | [布局](#sec10_3)　[事件](#sec10_4)　[表格](#sec10_5_3) |
+
+## 跑通第一个例子
+
+解压配套源码，进入 Java-Review 下的逐节源码文件夹，再进入 ch05。找到与 5.6.1 同号的 S5_6_1.java。在该目录的 PowerShell 中依次执行下列命令。
+
+```text
+javac -encoding UTF-8 -d . S5_6_1.java
+java S5_6_1
+```
+
+应看到 301-2。把房间号 301 改为 302，重新编译运行。若仍显示原值，检查是否保存了文件、编译是否成功、运行目录是否正确。4.5.1 的启动类带包名，按该节说明执行。
+
+**输入约定**　逐节示例中，8.3 和 8.3.1 需要键入 A 并回车，其他示例自带数据。逐节示例输出里的斜线分隔各行。第 7–10 章示例中的 throws Exception 允许未就地处理的异常交给调用方，考试指定捕获时按要求另写 catch。第 10 章大部分短例用模拟操作检查组件，完整窗口题另附人工验收步骤。
+
+**复习范围**　[逐项查看目录标记](#range)。169 个编号中保留 164 个，笔迹存疑项照常讲解。例题为自编练习，重点标记取自目录照片，实训安排仅供复习。
+
+## 练习与查阅
+
+[按题型选模板](#quick)　 ·　 [专题 A–E](#topics)　 ·　 [综合训练](#comprehensive)　 ·　 [模拟卷一与卷二](#mock)
+
+[章末答案](#answers)　 ·　 [模拟题答案](#mockanswers)　 ·　 [运行与排错](#debug)　 ·　 [冲刺计划](#sprint)　 ·　 [源码索引](#sources)
+
+
+<a id="quick"></a>
+## 按题型选模板
 
 | 遇到什么题 | 用哪个模板 | 去哪一节 |
 |---|---|---|
-| 学生、商品、矩形对象 | private 字段 + 构造器 + 方法 | [4.3–4.4](#ch4) |
-| 多种对象统一计算 | interface + implements + 多态 | [5.3–5.5](#ch5) |
-| 字符串查改、切分 | equals / trim / split | [6.2](#ch6) |
-| 循环拼接/反转 | StringBuffer.append / reverse | [6.2.2](#ch6) |
-| 列表去重、频数 | List / Set / Map.getOrDefault | [6.7](#ch6) |
-| 排序 | TreeMap / Comparator | [6.7.8](#ch6) |
-| 无效数据、校验 | try/catch / throw / throws | [7.3–7.4](#ch7) |
-| 读键盘/文本文件 | Scanner / BufferedReader | [8.3–8.5](#ch8) |
-| 复制图片或二进制 | InputStream / OutputStream | [8.5](#ch8) |
-| 双线程共享计数 | Runnable + synchronized + join | [9](#ch9) |
-| 按钮、表格、树 | JFrame + JPanel + listener | [10.2–10.5](#ch10) |
+| 学生、商品、矩形对象 | private 字段 + 构造器 + 方法 | [4.3–4.4](#sec4_3) |
+| 多种对象统一计算 | interface + implements + 多态 | [5.3–5.5](#sec5_3) |
+| 一次性实现或绑定外部实例 | 匿名类 / outer.new Inner() | [5.6](#sec5_6) |
+| 把比较规则写成函数 | Lambda / 方法引用 | [5.7](#sec5_7) |
+| 字符串查改、切分 | equals / trim / split | [6.2](#sec6_2) |
+| 循环拼接/反转 | StringBuffer.append / reverse | [6.2.2](#sec6_2_2) |
+| 列表去重、频数 | List / Set / Map.getOrDefault | [6.7](#sec6_7) |
+| 排序 | TreeMap / Comparator | [6.7.8](#sec6_7_8) |
+| 无效数据、校验 | try/catch / throw / throws | [7.3–7.4](#sec7_3) |
+| 读键盘/文本文件 | Scanner / BufferedReader | [8.3–8.5](#sec8_3) |
+| 复制图片或二进制 | InputStream / OutputStream | [8.4.2](#sec8_4_2) |
+| 双线程共享计数 | Runnable + synchronized + join | [9](#sec9_5) |
+| 按钮、表格、树 | JFrame + JPanel + listener | [10.2–10.5](#sec10_2) |
 | 报错不知道怎么改 | 从第一条错误定位 | [附录 C](#debug) |
 
 **练习顺序：** 先看例题要求，自己写 5 分钟 → 对照模板 → 编译 → 核对正常及边界输入 → 做跟做题 → 隔天独立默写。每次编译用新目录或清理旧 class，避免误运行旧版本。
 
-**基本运行方式（PowerShell）**：进入手册旁的对应章节目录，例如 `cd ch04`。执行 `javac -encoding UTF-8 -d . StudentDemo.java`，成功后 `java StudentDemo`；在控制台输入样例后回车。示例不依赖第三方库。入口类就是文件名（包示例另注明）。IDE 使用方法和报错定位见附录 C。每个示例的源码都在对应目录，也可复制手册里的完整代码。
-
-
 <a id="ch4"></a>
 # 第 4 章 类和对象设计
 
-## 本章要会写什么
 从空文件定义类、构造对象，封装成绩并用方法计算状态；分清实例成员和静态成员；会编译带包的代码。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec4_1"></a>
+## 4.1 面向对象基础
 
-### 4.1 面向对象基础与 4.2 类和对象初探
-把数据和处理数据的操作放进对象。类是蓝图，对象是具体实例。封装保护内部状态；抽象只暴露必要操作。
+拿到“账户存款”题，先找状态（余额），再找允许的动作（存款）。把状态写成 private 字段，外部通过方法改变它，校验规则就只写一次。
 
-```java
-class Student { private int score; }
-```
-
-### 4.3 定义类
-类体可有字段、构造器、普通方法；public 类名必须与文件名相同，一文件最多一个 public 顶层类。
+**示例**　S4_1.java
 
 ```java
-public class Main { public static void main(String[] args) {} }
+public class S4_1 {
+    static class Account {
+        private int balance;
+        void save(int n) { if (n > 0) balance += n; }
+        int get() { return balance; }
+    }
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.save(8);
+        a.save(-3);
+        System.out.println(a.get());
+    }
+}
 ```
 
-### 4.3.1–4.3.3 成员变量、成员方法、方法重载
-实例字段属于每个对象，局部变量必须先赋值；成员方法访问字段。返回值类型必须和 return 匹配。方法重载是同名不同参数列表，不能仅靠返回类型区分。
+**输出**　`8`
+
+第二次调用没有通过条件。试着删掉判断，余额会降到 5。
+
+<a id="sec4_2"></a>
+## 4.2 类和对象初探
+
+class 定义一类对象的共同结构。每执行一次 new 都会创建一个新实例，变量名是访问这个实例的入口。
+
+**示例**　S4_2.java
 
 ```java
-private int score;
-public int getScore() { return score; }
+public class S4_2 {
+    public static void main(String[] args) {
+        class Card { int points; }
+        Card a = new Card(), b = new Card();
+        a.points = 9;
+        System.out.println(a.points + " " + b.points);
+    }
+}
 ```
 
-### 4.4.1–4.4.4、4.4.7 对象及实用案例
-new 分配并初始化对象，引用变量保存对象引用。构造器与类同名、无返回类型；this.score 区分字段和形参。声明构造器后不会再自动生成无参构造器。引用赋值不是复制对象，null 不能调用实例方法。
+**输出**　`9 0`
+
+改成 Card b = a 后两个变量指向同一张卡，两处读数都会是 9。
+
+<a id="sec4_3"></a>
+## 4.3 定义类
+
+类体放字段、构造器和方法。把运行语句放进方法体。一个源文件最多一个 public 顶层类，文件名与它同名，辅助类可以放在类体内。
+
+**示例**　S4_3.java
 
 ```java
-Student s = new Student(80);
-Student alias = s; // 指向同一个对象
+public class S4_3 {
+    static class Box {
+        int side = 3;
+        int area() { return side * side; }
+    }
+    public static void main(String[] args) {
+        Box box = new Box();
+        System.out.println(box.area());
+    }
+}
 ```
 
-### 4.5 包（4.5.1–4.5.2）
-package 放在 import 前；包名对应目录；import 只简化类名。java.lang 自动导入。编译和执行应站在包根目录。
+**输出**　`9`
+
+先找 main，再跟进 area。这里的 Box 是辅助类型，也可以提到文件顶层并去掉 static。
+
+<a id="sec4_3_1"></a>
+### 4.3.1 定义成员变量
+
+字段写成“修饰符 类型 名称 = 初值”。未显式初始化的实例字段会有默认值，整数为 0、布尔为 false、引用为 null。局部变量读之前必须明确赋值。
+
+**示例**　S4_3_1.java
 
 ```java
-package school;
-import java.util.Scanner;
+public class S4_3_1 {
+    public static void main(String[] args) {
+        class Record { int id; boolean ok; String name; }
+        Record r = new Record();
+        System.out.println(r.id + " " + r.ok + " " + r.name);
+    }
+}
 ```
 
-### 4.6 类及成员修饰符
-public 全部可见，private 仅本类，默认同包，protected 同包或跨包子类条件访问。static 属于类，没有 this；final 变量只赋值一次（引用指向不变不等于对象不可变）。
+**输出**　`0 false null`
+
+把 id 的声明移到 main 里并直接读取，编译器会提示变量可能未初始化。
+
+<a id="sec4_3_2"></a>
+### 4.3.2 定义成员方法
+
+方法头依次给出返回类型、方法名和形参。void 方法执行动作，有返回值的方法用 return 交回结果。调用时把实参的值交给形参。
+
+**示例**　S4_3_2.java
 
 ```java
-private static int count;
-public static int getCount() { return count; }
+public class S4_3_2 {
+    public static void main(String[] args) {
+        class Counter {
+            int n;
+            void add(int step) { n += step; }
+            int twice() { return n * 2; }
+        }
+        Counter c = new Counter();
+        c.add(3);
+        System.out.println(c.twice());
+    }
+}
 ```
 
-### 4.3.3 方法重载与 4.4.1–4.4.4 对象设计
+**输出**　`6`
 
-**通俗理解：** 对象好比一张学生卡，构造器填写初始信息，方法负责修改或查询。字段 private，调用者通过 public 方法访问。无参构造可写 Student(){this("Unknown",0);}；this(...) 必须是构造器首句。重载由编译器依据参数类型与数量选择。
+add 改变 n，twice 只计算结果。再调用一次 twice 仍是 6。
 
-| 修饰符 | 同类 | 同包 | 外包子类 | 其他 |
-|---|---|---|---|---|
-| private | 是 | 否 | 否 | 否 |
-| 缺省 | 是 | 是 | 否 | 否 |
-| protected | 是 | 是 | 有限制 | 否 |
-| public | 是 | 是 | 是 | 是 |
+<a id="sec4_3_3"></a>
+### 4.3.3 方法重载
 
-static 是全类共享的，不需要 new；final 字段只能赋值一次，引用 final 不等于对象不可变。抽取类的步骤：列名词→字段→动作→方法→构造→main 验证。4.7 实训：修改 StudentDemo 增加学号并按要求输出，参考 StudentManager。
+同一类里，方法名相同、参数个数或类型序列不同就能重载。编译器按实参的静态类型选择版本。只改返回类型或形参名字会造成重复定义。
 
-### 易混概念对照
-| 概念 | 关键区别 |
-|---|---|
-| 构造器 / 普通方法 | 构造器无返回类型；普通方法有返回类型或 void |
-| 实例 / static | 用对象调用实例方法；类名调用静态方法 |
-| 字段 / 局部变量 | 字段有默认值；局部变量读前须赋值 |
+**示例**　S4_3_3.java
 
-## 完整例题（自编）
-### StudentDemo [CH04-01]
+```java
+public class S4_3_3 {
+    static int sum(int a, int b) { return a + b; }
+    static int sum(int a, int b, int c) { return sum(a,b) + c; }
+    public static void main(String[] args) {
+        System.out.println(sum(1, 2) + " " + sum(1, 2, 4));
+    }
+}
+```
+
+**输出**　`3 7`
+
+第二次调用先进入三参数版本，再用两个参数调用前一个版本，不会无限递归。
+
+<a id="sec4_4"></a>
+## 4.4 对象
+
+声明引用、构造实例、调用方法是三个动作。变量可以暂时为 null，这时还没有可操作的对象。
+
+**示例**　S4_4.java
+
+```java
+public class S4_4 {
+    public static void main(String[] args) {
+        StringBuilder text = null;
+        if (text == null) text = new StringBuilder();
+        text.append("J").append(8);
+        System.out.println(text);
+    }
+}
+```
+
+**输出**　`J8`
+
+去掉创建语句，第一次调用 append 就会抛出 NullPointerException。
+
+<a id="sec4_4_1"></a>
+### 4.4.1 实例化对象
+
+类型名后写变量名。new 后面的类名与实参决定调用哪个构造器。用 == 比较两个引用，可以判断它们是否指向同一对象。
+
+**示例**　S4_4_1.java
+
+```java
+public class S4_4_1 {
+    public static void main(String[] args) {
+        class Pen {}
+        Pen a = new Pen();
+        Pen b = a, c = new Pen();
+        System.out.println((a == b) + " " + (a == c));
+    }
+}
+```
+
+**输出**　`true false`
+
+三条引用只对应两支笔。数对象时要数实际执行的 new。
+
+<a id="sec4_4_2"></a>
+### 4.4.2 初始化对象
+
+构造器与类同名且不写返回类型。this.n 指当前对象的字段，n 指同名形参。Java 8 中 this(...) 必须写在构造器首行，委托给另一个构造器。
+
+**示例**　S4_4_2.java
+
+```java
+public class S4_4_2 {
+    public static void main(String[] args) {
+        class Bag {
+            int n;
+            Bag() { this(2); }
+            Bag(int n) { this.n = n; }
+        }
+        System.out.println(new Bag().n + " " + new Bag(7).n);
+    }
+}
+```
+
+**输出**　`2 7`
+
+如果只保留有参构造器，编译器不会额外补无参版本。写成 void Bag() 会变成普通方法。
+
+<a id="sec4_4_3"></a>
+### 4.4.3 使用对象
+
+用“对象.方法(实参)”发送操作请求。Java 按值传参，传引用时复制的是引用值。通过副本修改对象可见，给副本重新赋值不改变调用方变量。
+
+**示例**　S4_4_3.java
+
+```java
+public class S4_4_3 {
+    static void edit(StringBuilder b) {
+        b.append("B");
+        b = new StringBuilder("C");
+    }
+    public static void main(String[] args) {
+        StringBuilder s = new StringBuilder("A");
+        edit(s);
+        System.out.println(s);
+    }
+}
+```
+
+**输出**　`AB`
+
+第一行改变原对象，第二行只让形参 b 转向一个新对象。
+
+<a id="sec4_4_4"></a>
+### 4.4.4 使用静态变量和方法
+
+static 字段由同一类的对象共享，实例字段各自保存。静态方法通过类名调用，没有 this，读取实例字段要先取得对象。
+
+**示例**　S4_4_4.java
+
+```java
+public class S4_4_4 {
+    static class Ticket {
+        static int total;
+        int id = ++total;
+        static int count() { return total; }
+    }
+    public static void main(String[] args) {
+        Ticket a = new Ticket(), b = new Ticket();
+        System.out.println(a.id + " " + b.id + " " + Ticket.count());
+    }
+}
+```
+
+**输出**　`1 2 2`
+
+把 ++total 改成 total++，编号就从 0 开始，最终总数依旧是 2。
+
+<a id="sec4_4_7"></a>
+### 4.4.7 实用案例 · 及格判断 【标记存疑，保留】
+
+案例练习按“构造时录入，方法里判定，调用处输出”组织。把及格线写在一个方法里，才能同时检验多个对象的边界。
+
+**示例**　S4_4_7.java
+
+```java
+public class S4_4_7 {
+    public static void main(String[] args) {
+        class Score {
+            int n;
+            Score(int n) { this.n = n; }
+            boolean pass() { return n >= 60; }
+        }
+        for (int n : new int[]{59, 60}) System.out.println(new Score(n).pass());
+    }
+}
+```
+
+**输出**　`false / true`
+
+若用大于号，恰好 60 的人就会被误判。下方完整题再加入姓名和合法范围检查。
+
+**完整实操　StudentDemo [CH04-01]**
+
 **题目：** 输入姓名（无空格）和整数成绩，范围 0–100，输出姓名、成绩、是否及格及成功创建人数；非法成绩输出 INVALID。
 
 样例 1：输入
@@ -407,7 +421,73 @@ public class StudentDemo {
 
 **常见错误及修正：** 把构造器写成 void Student 会变成普通方法；用 Student.count 访问 private 字段会报错，通过 getCount()；忘记 new 会导致引用未初始化。
 
-### 补充动手例题：PackageExample [CH04-02]
+<a id="sec4_5"></a>
+## 4.5 包
+
+包把同名类分开。完整类名由“包名.类名”组成。写全名就能同时使用两个同名类型，常见例子是两种 Date。
+
+**示例**　S4_5.java
+
+```java
+public class S4_5 {
+    public static void main(String[] args) {
+        java.util.Date d = new java.util.Date(0L);
+        java.sql.Date sql = new java.sql.Date(d.getTime());
+        System.out.println(sql.getTime());
+    }
+}
+```
+
+**输出**　`0`
+
+两个类都叫 Date。若同时用星号导入两个包并只写 Date，编译器无法确定指哪一个。
+
+<a id="sec4_5_1"></a>
+### 4.5.1 包的定义
+
+package 写在所有 import 和类声明之前，目录通常与包名各段对应。在源文件所在目录执行 javac -d . S4_5_1.java，再用 java school.S4_5_1 启动。
+
+**示例**　S4_5_1.java
+
+```java
+package school;
+
+public class S4_5_1 {
+    public static void main(String[] args) {
+        System.out.println("school");
+    }
+}
+```
+
+**输出**　`school`
+
+编译后检查 school 目录中的 class 文件。从它的上一级启动，类名带包名。
+
+<a id="sec4_5_2"></a>
+### 4.5.2 包的引入
+
+import 写在包声明后、类定义前，作用是允许写简单类名。java.lang 自动导入。星号导入只覆盖当前包，不包含子包。
+
+**示例**　S4_5_2.java
+
+```java
+import java.util.ArrayList;
+
+public class S4_5_2 {
+    public static void main(String[] args) {
+        ArrayList<String> names = new ArrayList<>();
+        names.add("Lin");
+        System.out.println(names.get(0));
+    }
+}
+```
+
+**输出**　`Lin`
+
+去掉 import 后可将两处 ArrayList 都写成 java.util.ArrayList。导入类不会创建对象。
+
+**完整实操　PackageExample [CH04-02]**
+
 练习包：从 ch04 目录编译、运行下方带 package 的类。
 
 - 文件：[ch04/school/PackageExample.java](ch04/school/PackageExample.java)；工作目录：`ch04`；入口：`school.PackageExample`。
@@ -431,6 +511,72 @@ public class PackageExample {
 ```text
 package OK
 ```
+
+<a id="sec4_6"></a>
+## 4.6 类及成员修饰符
+
+private 将访问限制在本顶层类及其嵌套范围内，省略访问修饰符时同包可见，protected 还允许外包子类按继承规则访问，public 对外开放。final 变量只能赋值一次，final 方法不能重写，final 类不能被继承。
+
+**示例**　S4_6.java
+
+```java
+public class S4_6 {
+    static final class Note {
+        private final StringBuilder s = new StringBuilder();
+        public void add(String v) { s.append(v); }
+        public String read() { return s.toString(); }
+    }
+    public static void main(String[] args) {
+        Note n = new Note();
+        n.add("OK");
+        System.out.println(n.read());
+    }
+}
+```
+
+**输出**　`OK`
+
+final 固定的是引用，仍能修改对象内部内容。顶层普通类的访问权限只能选 public 或包访问。
+
+| 修饰符 | 同类 | 同包 | 外包子类 | 其他 |
+|---|---|---|---|---|
+| private | 是 | 否 | 否 | 否 |
+| 缺省 | 是 | 是 | 否 | 否 |
+| protected | 是 | 是 | 有限制 | 否 |
+| public | 是 | 是 | 是 | 是 |
+
+<a id="sec4_7"></a>
+## 4.7 类和对象实训任务
+
+练习写一个商品类，构造器接收单价，成员方法接收数量。用整数分为单位，先算总价再决定如何显示。
+
+**示例**　S4_7.java
+
+```java
+public class S4_7 {
+    public static void main(String[] args) {
+        class Item {
+            private int price;
+            Item(int price) { this.price = price; }
+            int cost(int qty) { return price * qty; }
+        }
+        Item pen = new Item(150);
+        System.out.println(pen.cost(3));
+    }
+}
+```
+
+**输出**　`450`
+
+自己加一个无参 cost()，委托给 cost(1)。再测数量 0，应返回 0。
+
+## 易混概念对照
+
+| 概念 | 关键区别 |
+|---|---|
+| 构造器 / 普通方法 | 构造器无返回类型；普通方法有返回类型或 void |
+| 实例 / static | 用对象调用实例方法；类名调用静态方法 |
+| 字段 / 局部变量 | 字段有默认值；局部变量读前须赋值 |
 
 ## 跟做和独立练习（自编，先不看附录）
 
@@ -485,79 +631,484 @@ INVALID
 INVALID
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　构造器为什么没有返回类型？把同一对象赋给两个变量后，改一个会发生什么？
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch5"></a>
 # 第 5 章 Java 继承与高级特性
 
-## 本章要会写什么
 会继承并重写方法；会用父类引用和接口统一处理不同对象；懂抽象类与内部类。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec5_1"></a>
+## 5.1 继承使用初探
 
-### 5.1 继承使用初探
-继承代表 is-a，例如 Dog 是 Animal。复用共同字段与行为，不要为共享几行代码强行使用继承。
+当学生也是一种人，可以用 extends 让子类复用父类的行为。若学生只是拥有一张卡，把卡写成字段更合适。
 
-```java
-class Dog extends Animal {}
-```
-
-### 5.2 继承的实现
-Java 类单继承。super 调用父类构造器必须在子类构造器首行；父类 private 字段不能直接访问。重写要求签名相同、返回类型兼容、访问权限不能缩小。
+**示例**　S5_1.java
 
 ```java
-class Dog extends Animal { Dog(String n){super(n);} @Override public void speak(){System.out.println("woof");} }
+public class S5_1 {
+    public static void main(String[] args) {
+        class Person { String hello() { return "Hi"; } }
+        class Student extends Person {}
+        Student s = new Student();
+        System.out.println(s.hello());
+    }
+}
 ```
 
-### 5.3 多态
-父类/接口引用指向子类实例；运行时动态绑定实例方法，字段和 static 方法不适用。向下转型前用 instanceof。
+**输出**　`Hi`
+
+Student 没写 hello，查找会沿父类向上进行。构造器不会随方法一起继承。
+
+<a id="sec5_2"></a>
+## 5.2 类的继承
+
+一个类只能直接继承一个父类，可以继续形成多级继承。子类可增加新方法，继承来的可见方法仍可直接调用。
+
+**示例**　S5_2.java
 
 ```java
-Animal a = new Dog("Bob");
-a.speak();
-if (a instanceof Dog) { Dog d=(Dog)a; }
+public class S5_2 {
+    public static void main(String[] args) {
+        class A { int base() { return 2; } }
+        class B extends A { int plus() { return base() + 1; } }
+        class C extends B {}
+        System.out.println(new C().plus());
+    }
+}
 ```
 
-### 5.4 抽象类与抽象方法
-抽象类可有构造器、普通方法和字段，但不能直接 new；非抽象子类必须实现未实现的抽象方法。
+**输出**　`3`
+
+从 C 找到 B 的 plus，再从 B 找到 A 的 base。父类私有字段通过父类提供的方法访问。
+
+<a id="sec5_2_1"></a>
+### 5.2.1 继承的实现
+
+用 super(实参) 选择父类构造器。Java 8 中它必须是构造器首句。若没写 this(...) 或 super(...)，编译器会尝试插入 super()。
+
+**示例**　S5_2_1.java
 
 ```java
-abstract class Shape { abstract double area(); }
+public class S5_2_1 {
+    public static void main(String[] args) {
+        class Person {
+            private String name;
+            Person(String n) { name = n; }
+            String name() { return name; }
+        }
+        class Student extends Person {
+            Student(String n) { super(n); }
+        }
+        System.out.println(new Student("Li").name());
+    }
+}
 ```
 
-### 5.5 接口【重点】
-接口描述能力，可以实现多个接口；接口方法默认 public abstract（Java 8 还允许 default/static）；实现方法必须 public。常量默认 public static final。接口变量能指向实现对象。
+**输出**　`Li`
+
+父类只有有参构造器，子类若删去 super(n) 就无法编译。
+
+<a id="sec5_2_2"></a>
+### 5.2.2 继承与重写
+
+重写要保持方法名与参数列表一致，返回类型相同或协变，访问权限不能收窄，受检异常不能放宽。@Override 让编译器检查签名。
+
+**示例**　S5_2_2.java
 
 ```java
-interface Payable { int pay(); }
-class Job implements Payable { public int pay(){return 10;} }
+public class S5_2_2 {
+    public static void main(String[] args) {
+        class Base { public String tag() { return "A"; } }
+        class Sub extends Base {
+            @Override public String tag() { return super.tag() + "B"; }
+        }
+        System.out.println(new Sub().tag());
+    }
+}
 ```
 
-### 5.6 内部类；5.7 Lambda 表达式
-内部类可以访问外部对象成员；静态嵌套类不依赖外部实例。匿名内部类适合一次性实现接口。Object 的 toString/equals/hashCode 常用于输出和比较；泛型约束集合元素类型。
+**输出**　`AB`
+
+super.tag() 复用父类版本。若改成 this.tag()，会反复调用自身。
+
+<a id="sec5_2_3"></a>
+### 5.2.3 继承与类型转换
+
+子类引用可自动向上转型。反过来要先用 instanceof 确认真实类型，再用 (子类名) 取回子类独有操作。强转不会把对象变成另一种类型。
+
+**示例**　S5_2_3.java
 
 ```java
-class Outer { class Inner {} static class Nested {} }
-Runnable r = new Runnable(){public void run(){System.out.println("OK");}};
+public class S5_2_3 {
+    public static void main(String[] args) {
+        class Pet {}
+        class Cat extends Pet { String meow() { return "M"; } }
+        Pet p = new Cat();
+        if (p instanceof Cat) {
+            Cat c = (Cat) p;
+            System.out.println(c.meow());
+        }
+    }
+}
 ```
 
-### 5.8.1 泛型、5.8.5 枚举、5.8.6 注解
-泛型在编译期约束类型；枚举是有限选项集合；注解是给编译器或工具的元数据（如 @Override），不需要研究运行时反射。
+**输出**　`M`
+
+把右侧改成 new Pet() 后条件为假。直接强转会出现 ClassCastException。null 做 instanceof 判断也为假。
+
+<a id="sec5_2_4"></a>
+### 5.2.4 实用案例 · 底薪与奖金
+
+工资题可把底薪放在父类，子类只写奖金规则。构造器负责传初始值，覆盖方法负责决定计算方式。
+
+**示例**　S5_2_4.java
 
 ```java
-Object o = "abc";
-System.out.println(o.toString());
+public class S5_2_4 {
+    public static void main(String[] args) {
+        class Staff { int pay() { return 3000; } }
+        class Sales extends Staff {
+            int bonus;
+            Sales(int b) { bonus = b; }
+            @Override int pay() { return super.pay() + bonus; }
+        }
+        System.out.println(new Sales(500).pay());
+    }
+}
 ```
 
-### 5.5.1–5.5.5 接口与双排序【重点】
+**输出**　`3500`
 
-接口是约定：实现者必须提供 public 实例方法。一个类只能 extends 一个父类，但可 implements 多个接口。Java 8 的 default 可给出默认实现，static 方法只能通过接口名调用。若两个接口有同签名 default，类须重写消解冲突。
+改成奖金 0 后应与父类相同。若只返回 bonus 就漏了底薪。
+
+<a id="sec5_3"></a>
+## 5.3 多态
+
+父类变量可以保存子类实例。编译时看声明类型是否提供该方法，运行时按实际对象选择重写的实例方法。
+
+**示例**　S5_3.java
+
+```java
+public class S5_3 {
+    public static void main(String[] args) {
+        class Animal { String sound() { return "?"; } }
+        class Dog extends Animal {
+            @Override String sound() { return "woof"; }
+        }
+        Animal a = new Dog();
+        System.out.println(a.sound());
+    }
+}
+```
+
+**输出**　`woof`
+
+若 Dog 另有 fetch 方法，直接写 a.fetch() 仍不能编译，因为 Animal 没声明它。
+
+<a id="sec5_3_1"></a>
+### 5.3.1 多态性的概念
+
+字段按引用的声明类型选择，重写的实例方法按对象类型选择。静态方法用类名调用，避免把隐藏当作动态绑定。
+
+**示例**　S5_3_1.java
+
+```java
+public class S5_3_1 {
+    public static void main(String[] args) {
+        class A { int x = 1; int get() { return x; } }
+        class B extends A {
+            int x = 2;
+            @Override int get() { return x; }
+        }
+        A ref = new B();
+        System.out.println(ref.x + " " + ref.get());
+    }
+}
+```
+
+**输出**　`1 2`
+
+第一个表达式取 A 的字段，第二个调用 B 的 get。去掉 B 的重写后结果变为 1 1。
+
+<a id="sec5_3_2"></a>
+### 5.3.2 实用案例 · 混合计费
+
+批量处理不同对象时，把它们装入父类数组，在循环里调用共同方法。新增类型只需实现相应规则。
+
+**示例**　S5_3_2.java
+
+```java
+public class S5_3_2 {
+    public static void main(String[] args) {
+        class Ride { int fare() { return 2; } }
+        class Express extends Ride { int fare() { return 5; } }
+        Ride[] trips = {new Ride(), new Express(), new Ride()};
+        int total = 0;
+        for (Ride t : trips) total += t.fare();
+        System.out.println(total);
+    }
+}
+```
+
+**输出**　`9`
+
+三次调用依次得到 2、5、2。增添一趟 Express，结果应为 14。
+
+<a id="sec5_4"></a>
+## 5.4 抽象类与抽象方法
+
+abstract class 可以有字段、构造器和普通方法，也能留下抽象方法。抽象方法没有方法体，声明末尾写分号。抽象类不能直接实例化。
+
+**示例**　S5_4.java
+
+```java
+public class S5_4 {
+    public static void main(String[] args) {
+        abstract class Shape { abstract int area(); }
+        class Square extends Shape {
+            @Override int area() { return 4; }
+        }
+        Shape s = new Square();
+        System.out.println(s.area());
+    }
+}
+```
+
+**输出**　`4`
+
+把 Square 的 area 删除后，Square 也必须标为 abstract，随即不能再 new。
+
+<a id="sec5_4_1"></a>
+### 5.4.1 定义抽象类及实现抽象方法
+
+抽象父类构造器能统一初始化公共字段。具体子类先用 super 传值，再实现所有继承来的抽象方法。
+
+**示例**　S5_4_1.java
+
+```java
+public class S5_4_1 {
+    public static void main(String[] args) {
+        abstract class Product {
+            int price;
+            Product(int p) { price = p; }
+            abstract int bill(int n);
+        }
+        class Book extends Product {
+            Book() { super(20); }
+            @Override int bill(int n) { return price * n; }
+        }
+        System.out.println(new Book().bill(3));
+    }
+}
+```
+
+**输出**　`60`
+
+bill 的参数是数量。若改成无参 bill()，会新增一个重载，原抽象方法仍然缺失。
+
+<a id="sec5_4_2"></a>
+### 5.4.2 实用案例 · 折扣标签
+
+把固定流程放进普通方法，把变化的那一步留给抽象方法。下例始终打印同一格式的标签，由子类决定打折金额。
+
+**示例**　S5_4_2.java
+
+```java
+public class S5_4_2 {
+    public static void main(String[] args) {
+        abstract class Sale {
+            abstract int cost(int n);
+            String label(int n) { return "pay=" + cost(n); }
+        }
+        class Half extends Sale { int cost(int n) { return n / 2; } }
+        System.out.println(new Half().label(80));
+    }
+}
+```
+
+**输出**　`pay=40`
+
+调用顺序为 label、cost、字符串拼接。整数除法遇到 81 会舍去小数部分。
+
+<a id="sec5_5"></a>
+## 5.5 接口 【重点】
+
+interface 描述一项能力。把形参写成接口类型，调用方就能传入不同实现。类先写 extends 再写 implements，多个接口用逗号隔开。
+
+**示例**　S5_5.java
+
+```java
+public class S5_5 {
+    interface Pay { int amount(); }
+    static int twice(Pay x) { return x.amount() * 2; }
+    public static void main(String[] args) {
+        class Job implements Pay {
+            public int amount() { return 30; }
+        }
+        System.out.println(twice(new Job()));
+    }
+}
+```
+
+**输出**　`60`
+
+twice 只依赖 amount。把另一份工作写成第二个实现类，调用处仍然可以使用 twice。
+
+<a id="sec5_5_1"></a>
+### 5.5.1 接口定义 【重点】
+
+接口中的常量隐含 public static final，须给初值。没有方法体的普通实例方法隐含 public abstract。子接口通过 extends 扩展父接口。
+
+**示例**　S5_5_1.java
+
+```java
+public class S5_5_1 {
+    interface Rule {
+        int PASS = 60;
+        boolean ok(int score);
+    }
+    interface NamedRule extends Rule { String name(); }
+    public static void main(String[] args) {
+        System.out.println(NamedRule.PASS);
+    }
+}
+```
+
+**输出**　`60`
+
+接口名可读取常量，不能执行 PASS++。实现 NamedRule 时要同时提供 ok 和 name。
+
+<a id="sec5_5_2"></a>
+### 5.5.2 接口实现 【重点】
+
+非抽象实现类须给出所有未实现的抽象方法，记得写 public。接口变量只暴露该接口可见的操作。
+
+**示例**　S5_5_2.java
+
+```java
+public class S5_5_2 {
+    interface Read { int get(); }
+    interface Reset { void clear(); }
+    static class Meter implements Read, Reset {
+        int n = 9;
+        public int get() { return n; }
+        public void clear() { n = 0; }
+    }
+    public static void main(String[] args) {
+        Meter m = new Meter();
+        Read r = m;
+        m.clear();
+        System.out.println(r.get());
+    }
+}
+```
+
+**输出**　`0`
+
+r 和 m 指向同一个对象。改成 r.clear() 会编译失败，因为 Read 没有 clear。
+
+**完整实操　InterfaceMini [CH05-02]**
+
+接口练习：同一个对象实现 Named 和 Printable 两种能力；补全实现方法的 public。
+
+- 文件：[ch05/InterfaceMini.java](ch05/InterfaceMini.java)；工作目录：`ch05`；入口：`InterfaceMini`。
+- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
+- 编译：`javac -encoding UTF-8 -d . InterfaceMini.java`；运行：`java InterfaceMini`。
+
+```java
+public class InterfaceMini {
+    interface Named { String name(); }
+    interface Printable { void print(); }
+    static class Card implements Named, Printable {
+        public String name(){return "Ada";}
+        public void print(){System.out.println(name());}
+    }
+    public static void main(String[] args){
+        Card c=new Card(); Named n=c; Printable p=c;
+        System.out.println(n.name());p.print();
+    }
+}
+```
+
+样例 1：输入
+```text
+（空行）
+```
+预期输出
+```text
+Ada
+Ada
+```
+
+<a id="sec5_5_3"></a>
+### 5.5.3 接口中的默认方法和静态方法 【重点】
+
+default 方法有方法体，由实例调用并允许重写。static 方法通过接口名调用。两个无继承关系的接口提供同签名默认方法时，实现类须明确解决冲突。
+
+**示例**　S5_5_3.java
+
+```java
+public class S5_5_3 {
+    interface A {
+        default int v() { return 2; }
+        static int twice(int x) { return x * 2; }
+    }
+    interface B { default int v() { return 3; } }
+    static class C implements A, B {
+        public int v() { return A.super.v() + B.super.v(); }
+    }
+    public static void main(String[] args) {
+        System.out.println(A.twice(new C().v()));
+    }
+}
+```
+
+**输出**　`10`
+
+A.super.v() 指定采用 A 的默认实现。先得到 2 + 3，再把 5 翻倍。
+
+<a id="sec5_5_4"></a>
+### 5.5.4 Comparable 与 Comparator 接口 【重点】
+
+题目指定自然顺序时，让类实现 Comparable<T>，写 compareTo(T other)。若要求临时排序，创建 Comparator<T>，写 compare(T a,T b)。返回负数意味着左边排前面，零表示本轮并列，正数排后面。
+
+**示例**　S5_5_4.java
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class S5_5_4 {
+    static class Stu implements Comparable<Stu> {
+        int id, score;
+        Stu(int i, int s) { id = i; score = s; }
+        public int compareTo(Stu b) { return Integer.compare(id, b.id); }
+    }
+    static class Rank implements Comparator<Stu> {
+        public int compare(Stu a, Stu b) {
+            int r = Integer.compare(b.score, a.score);
+            if (r != 0) return r;
+            return Integer.compare(a.id, b.id);
+        }
+    }
+    public static void main(String[] args) {
+        Stu[] a = {new Stu(2,90), new Stu(1,70), new Stu(3,90)};
+        Arrays.sort(a);
+        System.out.println(a[0].id);
+        Arrays.sort(a, new Rank());
+        for (Stu s : a) System.out.println(s.id);
+    }
+}
+```
+
+**输出**　`1 / 2 / 3 / 1`
+
+第一次只输出自然排序的首位 1。第二次按分数降序，同分 2 和 3 由学号决定。交换主比较的两个操作数即可反转方向，直接相减可能溢出。
 
 | 比较 | Comparable<T> | Comparator<T> |
 |---|---|---|
@@ -566,26 +1117,82 @@ System.out.println(o.toString());
 | 适用 | 自然顺序 | 多种临时排序 |
 | 调用 | Collections.sort(list) | list.sort(cmp) |
 
-返回负、零、正意味着前、相等、后，而非简单真假。降序应交换比较参数。多条件：先算主条件，非零直接返回，否则算次条件。TreeSet/TreeMap 用比较结果为0判等，注意不要把不同 ID 的同分学生误去重。
+**完整实操　SortStudents（ch05） [CH05-05]**
 
-### 5.6.1–5.6.5 内部类
-成员内部类：outer.new Inner()；局部内部类定义在方法体内，只在该作用域使用；静态嵌套类：new Outer.Nested()；匿名内部类：new Runnable(){public void run(){...}}，不能声明显式构造器。内部类可用外部实例字段；局部/匿名类捕获的局部变量必须 final 或事实上未改动。
+**任务**　先按学号升序，再按成绩降序、同分学号升序。
 
-### 5.7.1–5.7.6 Lambda、函数式接口和双冒号
-Lambda 表示单个抽象方法的实现，例如 (x,y)->x+y。语法由目标接口决定参数与返回类型。Predicate<T>.test(T) 返回 boolean；Function<T,R>.apply(T) 返回 R；Consumer<T>.accept(T) 无返回；Supplier<T>.get() 无参数。String::length 相当于 s->s.length()；System.out::println 相当于 x->System.out.println(x)。
+**从零实现：** 定义 Student 实现 Comparable，compareTo 只比较学号；再建立 List，调用 Collections.sort；第二次用 Comparator 比较学生分数，主条件相等才比较学号。
 
-### 5.8.1、5.8.5–5.8.6 泛型、枚举和注解
-List<String> 在编译期避免错误类型；泛型参数不能是基本类型，使用 Integer。enum Level {PASS,FAIL} 是有限常量；switch 可按枚举分支。@Override 让编译器检查是否真重写；@Deprecated 说明 API 不推荐；@SuppressWarnings 应仅用于确认无误的特定警告。5.9 实训：使用 AdvancedMini、SortStudents，改变分数后验证多条件排序。
+**边界和验收：** 同分应输出 01 在 03 前；使用 Integer.compare 防止直接相减可能溢出。
 
-### 易混概念对照
-| 重载 | 重写 |
-|---|---|
-| 同名不同参数；编译期选定 | 父子类同签名；运行时实例方法动态绑定 |
-| 抽象类 | 接口 |
-| 可有实例字段和构造器；单继承 | 描述能力；可多实现；实现方法 public |
+**文件：** `ch05/SortStudents.java`，在该目录执行 `javac -encoding UTF-8 SortStudents.java`，再执行 `java SortStudents`。
 
-## 完整例题（自编）
-### PayDemo [CH05-01]
+输入：
+```text
+（无输入）
+```
+输出：
+```text
+[01:90, 02:70, 03:90]
+[01:90, 03:90, 02:70]
+```
+
+```java
+import java.util.*;
+public class SortStudents {
+    static class Student implements Comparable<Student> {
+        final String id; final int score;
+        Student(String id,int score){this.id=id;this.score=score;}
+        public int compareTo(Student s){return id.compareTo(s.id);}
+        public String toString(){return id+":"+score;}
+    }
+    public static void main(String[] args){
+        List<Student> list=new ArrayList<>();
+        list.add(new Student("03",90));
+        list.add(new Student("01",90));
+        list.add(new Student("02",70));
+        Collections.sort(list); // 自然顺序
+        System.out.println(list);
+        list.sort((a,b)->{
+            int c=Integer.compare(b.score,a.score);
+            return c!=0?c:a.id.compareTo(b.id);
+        });
+        System.out.println(list);
+    }
+}
+```
+
+<a id="sec5_5_5"></a>
+### 5.5.5 实用案例 · 姓名排序 【标记存疑，保留】
+
+比较器也可写成匿名对象。按姓名长度升序，等长再按字典序升序。先保存主比较结果，只有主条件为零才比较第二项。
+
+**示例**　S5_5_5.java
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class S5_5_5 {
+    public static void main(String[] args) {
+        String[] a = {"Bo", "Li", "An", "Z"};
+        Arrays.sort(a, new Comparator<String>() {
+            public int compare(String x, String y) {
+                int r = Integer.compare(x.length(), y.length());
+                return r != 0 ? r : x.compareTo(y);
+            }
+        });
+        System.out.println(Arrays.toString(a));
+    }
+}
+```
+
+**输出**　`[Z, An, Bo, Li]`
+
+若只比较长度，等长项的相对次序会保留。放到 TreeSet 中时比较为 0 的元素会被当作相同元素。
+
+**完整实操　PayDemo [CH05-01]**
+
 **题目：** 输入 F 或 H 和非负整数 n（≤10000）；固定工资 F 为 n，小时工资 H 为 n*20。通过 Payable 引用统一计算；其他输入 INVALID。
 
 样例 1：输入
@@ -657,88 +1264,518 @@ public class PayDemo {
 
 **常见错误及修正：** 实现方法缺少 public 会降低访问权限；误写 pay(int n) 会变成重载；直接 new Worker 不合法。
 
-### 补充动手例题：InterfaceMini [CH05-02]
-接口练习：同一个对象实现 Named 和 Printable 两种能力；补全实现方法的 public。
+<a id="sec5_6"></a>
+## 5.6 内部类
 
-- 文件：[ch05/InterfaceMini.java](ch05/InterfaceMini.java)；工作目录：`ch05`；入口：`InterfaceMini`。
-- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
-- 编译：`javac -encoding UTF-8 -d . InterfaceMini.java`；运行：`java InterfaceMini`。
+读内部类先看声明放在哪儿。写在另一类的类体里是成员类，写在方法块内是局部类，紧跟 new 表达式并当场给出类体是匿名类。再看是否有 static，它决定是否需要绑定外部对象。
+
+**示例**　S5_6.java
 
 ```java
-public class InterfaceMini {
-    interface Named { String name(); }
-    interface Printable { void print(); }
-    static class Card implements Named, Printable {
-        public String name(){return "Ada";}
-        public void print(){System.out.println(name());}
+public class S5_6 {
+    static class School {
+        String name = "East";
+        class Card { String text() { return name; } }
+        static class Rule { int limit() { return 3; } }
     }
-    public static void main(String[] args){
-        Card c=new Card(); Named n=c; Printable p=c;
-        System.out.println(n.name());p.print();
+    public static void main(String[] args) {
+        School s = new School();
+        School.Card card = s.new Card();
+        School.Rule rule = new School.Rule();
+        System.out.println(card.text() + " " + rule.limit());
     }
 }
 ```
 
-样例 1：输入
-```text
-（空行）
-```
-预期输出
-```text
-Ada
-Ada
-```
+**输出**　`East 3`
 
-## 本章强化实操
+卡属于某所学校，要先拿到 s。规则不依赖学校实例，直接用类型名构造。这里最外层 static class School 只是让示例能从 main 独立运行。
 
-### SortStudents（ch05） [CH05-05]
+<a id="sec5_6_1"></a>
+### 5.6.1 成员内部类
 
-**任务：** 5.5.4 / 6.7.8：先按学号升序，再按成绩降序、同分学号升序。
+非静态成员内部类和外部对象绑定。声明变量写 Outer.Inner，创建对象写 outer.new Inner()。内部类可直接读外部私有成员。发生同名遮蔽时，用 Outer.this 找到外部实例。
 
-**从零实现：** 定义 Student 实现 Comparable，compareTo 只比较学号；再建立 List，调用 Collections.sort；第二次用 Comparator 比较学生分数，主条件相等才比较学号。
-
-**边界和验收：** 同分应输出 01 在 03 前；使用 Integer.compare 防止直接相减可能溢出。
-
-**文件：** `ch05/SortStudents.java`，在该目录执行 `javac -encoding UTF-8 SortStudents.java`，再执行 `java SortStudents`。
-
-输入：
-```text
-（无输入）
-```
-输出：
-```text
-[01:90, 02:70, 03:90]
-[01:90, 03:90, 02:70]
-```
+**示例**　S5_6_1.java
 
 ```java
-import java.util.*;
-public class SortStudents {
-    static class Student implements Comparable<Student> {
-        final String id; final int score;
-        Student(String id,int score){this.id=id;this.score=score;}
-        public int compareTo(Student s){return id.compareTo(s.id);}
-        public String toString(){return id+":"+score;}
+public class S5_6_1 {
+    static class Room {
+        private int id;
+        Room(int n) { id = n; }
+        class Seat {
+            int id = 2;
+            String code() { return Room.this.id + "-" + this.id; }
+        }
     }
-    public static void main(String[] args){
-        List<Student> list=new ArrayList<>();
-        list.add(new Student("03",90));
-        list.add(new Student("01",90));
-        list.add(new Student("02",70));
-        Collections.sort(list); // 自然顺序
-        System.out.println(list);
-        list.sort((a,b)->{
-            int c=Integer.compare(b.score,a.score);
-            return c!=0?c:a.id.compareTo(b.id);
+    public static void main(String[] args) {
+        Room r = new Room(301);
+        Room.Seat seat = r.new Seat();
+        System.out.println(seat.code());
+    }
+}
+```
+
+**输出**　`301-2`
+
+Room.this.id 取房间号，this.id 取座位号。再创建房间 302，通过新房间创建座位，原座位仍然属于 301。
+
+<a id="sec5_6_2"></a>
+### 5.6.2 局部内部类
+
+把只在某个方法里用的小类声明在该方法内，在声明之后创建对象。局部类能读取所在方法的形参和局部变量，前提是这些变量为 final 或赋值后没有再次改变。
+
+**示例**　S5_6_2.java
+
+```java
+public class S5_6_2 {
+    static String result(int score) {
+        int line = 60;
+        class Judge {
+            String check() { return score >= line ? "PASS" : "FAIL"; }
+        }
+        return new Judge().check();
+    }
+    public static void main(String[] args) {
+        System.out.println(result(59));
+        System.out.println(result(60));
+    }
+}
+```
+
+**输出**　`FAIL / PASS`
+
+Judge 只在 result 的块里可见。试着在 return 前写 line++，编译器会拒绝捕获这个变量。想换及格线时可把它改为形参。
+
+<a id="sec5_6_3"></a>
+### 5.6.3 静态内部类（嵌套类）
+
+静态嵌套类用 static class 声明，创建时写 new Outer.Nested()。它可以直接读外部类的静态字段。若需要某个对象的实例字段，要显式传入那个对象。
+
+**示例**　S5_6_3.java
+
+```java
+public class S5_6_3 {
+    static class Exam {
+        static int line = 60;
+        int score = 75;
+        static class Checker {
+            boolean pass(Exam e) { return e.score >= line; }
+        }
+    }
+    public static void main(String[] args) {
+        Exam.Checker c = new Exam.Checker();
+        System.out.println(c.pass(new Exam()));
+    }
+}
+```
+
+**输出**　`true`
+
+创建 Checker 时没有 Exam 实例。执行 pass 时才把试卷交给它。将 e.score 改成 score 会缺少访问目标。
+
+<a id="sec5_6_4"></a>
+### 5.6.4 匿名（内部）类
+
+只用一次的实现可以写成 new 接口名() { 方法实现 }。花括号中是一个新类的类体，末尾分号结束赋值。匿名类没有名字，不能显式声明构造器，this 指向匿名对象。
+
+**示例**　S5_6_4.java
+
+```java
+public class S5_6_4 {
+    interface Action { int run(int n); }
+    public static void main(String[] args) {
+        int bonus = 5;
+        Action a = new Action() {
+            @Override public int run(int n) {
+                return Math.min(100, n + bonus);
+            }
+        };
+        System.out.println(a.run(98));
+    }
+}
+```
+
+**输出**　`100`
+
+创建时只保存加分规则，调用 run 才真的计算。把 bonus 改为 1 后结果为 99。实现方法漏写 public 会降低访问权限。
+
+<a id="sec5_6_5"></a>
+### 5.6.5 实用案例 · 班级筛选
+
+把“班级自己的及格线”和“本次排序规则”分开。成员内部类读取所在班级的及格线，匿名比较器负责把高分放前面。
+
+**示例**　S5_6_5.java
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class S5_6_5 {
+    static class Group {
+        int line = 75;
+        class Judge { boolean ok(int n) { return n >= line; } }
+    }
+    public static void main(String[] args) {
+        Group g = new Group();
+        Group.Judge judge = g.new Judge();
+        Integer[] a = {74, 90, 75};
+        Arrays.sort(a, new Comparator<Integer>() {
+            public int compare(Integer x, Integer y) {
+                return Integer.compare(y, x);
+            }
         });
-        System.out.println(list);
+        for (int n : a) if (judge.ok(n)) System.out.println(n);
     }
 }
 ```
 
-### AdvancedMini（ch05） [CH05-06]
+**输出**　`90 / 75`
 
-**任务：** 5.6–5.8：用泛型保存字符串，调用内部类、Lambda、方法引用、枚举、@Override。
+先排序得到 90、75、74，再检查每个分数。把 g.line 改为 90，原来的 judge 就会按新及格线筛选，只打印 90。
+
+| 使用场景 | 声明位置 | 如何得到对象 |
+|---|---|---|
+| 每张座位卡属于特定房间 | 外部类内，非静态 | Room.Seat s = r.new Seat() |
+| 某次计算临时用到 | 方法块内 | 在块内 new Judge() |
+| 规则与外部实例无关 | 外部类内，static 修饰 | new Exam.Checker() |
+| 仅实现一次回调 | new 表达式后给出类体 | new Action() { 实现方法 } |
+
+**自己写一遍**　把班级的及格线改成构造参数，创建两个班级，分别用 60 和 75 判断 70。预期第一班通过、第二班未通过。若结果总相同，检查是否把 line 写成了 static。
+
+<a id="sec5_7"></a>
+## 5.7 Lambda 表达式
+
+Lambda 为一个函数式接口提供实现。先读等号左侧接口的唯一抽象方法，再写“参数 -> 表达式或代码块”。左边决定输入类型和返回类型，箭头右边在方法被调用时执行。
+
+**示例**　S5_7.java
+
+```java
+public class S5_7 {
+    interface Calc { int apply(int x, int y); }
+    public static void main(String[] args) {
+        Calc plus = (x, y) -> x + y;
+        System.out.println(plus.apply(7, 3));
+    }
+}
+```
+
+**输出**　`10`
+
+apply 要两个 int 并返回 int，所以箭头左边有两个参数，右边提供一个整数。把加号换成减号，调用处不用改，输出变成 4。
+
+<a id="sec5_7_1"></a>
+### 5.7.1 初识作用
+
+从匿名类改写时，保留抽象方法的参数和方法体，去掉类名、方法名和能推断的类型。Lambda 不引入新的 this，匿名类的 this 指匿名对象。
+
+**示例**　S5_7_1.java
+
+```java
+public class S5_7_1 {
+    public static void main(String[] args) {
+        Runnable a = new Runnable() {
+            public void run() { System.out.println("A"); }
+        };
+        Runnable b = () -> System.out.println("B");
+        b.run();
+        a.run();
+    }
+}
+```
+
+**输出**　`B / A`
+
+run 无参数也无返回值，因此空括号必须写。先调用 b，所以先看到 B。直接调用 run 在当前线程执行。
+
+<a id="sec5_7_2"></a>
+### 5.7.2 Lambda 表达式定义
+
+零参数写 ()，单个推断类型的参数可省括号，多个参数必须加括号。若显式写类型就全部写全。表达式体自动给出值，带大括号的有返回值方法要在各正常分支写 return。
+
+**示例**　S5_7_2.java
+
+```java
+import java.util.function.IntBinaryOperator;
+import java.util.function.IntSupplier;
+import java.util.function.IntUnaryOperator;
+
+public class S5_7_2 {
+    public static void main(String[] args) {
+        IntSupplier zero = () -> 0;
+        IntUnaryOperator twice = x -> x * 2;
+        IntBinaryOperator max = (int a, int b) -> {
+            if (a > b) return a;
+            return b;
+        };
+        System.out.println(max.applyAsInt(twice.applyAsInt(3), zero.getAsInt()));
+    }
+}
+```
+
+**输出**　`6`
+
+从内向外读，先得到 6 和 0，再取较大值。写 x -> { x * 2; } 无法返回结果，应改为 x -> x * 2 或 x -> { return x * 2; }。
+
+<a id="sec5_7_3"></a>
+### 5.7.3 函数式接口
+
+函数式接口只有一个需要实现的抽象方法。default 和 static 方法不计入。@FunctionalInterface 可省略，写上后编译器会检查。Lambda 捕获的局部变量同样必须保持有效 final。
+
+**示例**　S5_7_3.java
+
+```java
+public class S5_7_3 {
+    @FunctionalInterface
+    interface Pass {
+        boolean test(int score);
+        default String label(int n) { return test(n) ? "Y" : "N"; }
+    }
+    public static void main(String[] args) {
+        int line = 60;
+        Pass p = n -> n >= line;
+        System.out.println(p.label(59) + p.label(60));
+    }
+}
+```
+
+**输出**　`NY`
+
+label 调用 test，真正判断由 Lambda 完成。若向接口再加一个不同的抽象方法，注解和 Lambda 都会报错。
+
+<a id="sec5_7_4"></a>
+### 5.7.4 预定义函数式接口
+
+java.util.function 的四个接口按输入输出选择。Supplier<T> 无参取值，Function<T,R> 把 T 转成 R，Predicate<T> 判断真假，Consumer<T> 接收值执行动作。尖括号放引用类型。
+
+**示例**　S5_7_4.java
+
+```java
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+public class S5_7_4 {
+    public static void main(String[] args) {
+        Supplier<String> source = () -> " 82 ";
+        Function<String, Integer> parse = s -> Integer.parseInt(s.trim());
+        Predicate<Integer> pass = n -> n >= 60;
+        Consumer<Integer> show = n -> System.out.println("PASS " + n);
+        int score = parse.apply(source.get());
+        if (pass.test(score)) show.accept(score);
+    }
+}
+```
+
+**输出**　`PASS 82`
+
+按 get、apply、test、accept 跟踪。输入换成 59 后不会打印。若要给未通过者也输出结果，在 if 后补 else 分支。
+
+| 想做什么 | 接口 | 调用 | 等价写法 |
+|---|---|---|---|
+| 产生字符串 | Supplier<String> | get() | () -> "82" |
+| 字符串转整数 | Function<String,Integer> | apply(s) | Integer::parseInt |
+| 判断及格 | Predicate<Integer> | test(n) | n -> n >= 60 |
+| 打印一次 | Consumer<Integer> | accept(n) | System.out::println |
+
+<a id="sec5_7_5"></a>
+### 5.7.5 双冒号运算
+
+方法引用用双冒号把现有方法交给目标接口，右边不加调用括号。静态方法接收全部实参，已绑定对象的方法已有接收者，类名引用实例方法时第一个实参充当接收者，构造器引用写 类名::new。
+
+**示例**　S5_7_5.java
+
+```java
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class S5_7_5 {
+    public static void main(String[] args) {
+        Function<String, Integer> parse = Integer::parseInt;
+        Consumer<Integer> print = System.out::println;
+        Function<String, Integer> length = String::length;
+        Supplier<StringBuilder> make = StringBuilder::new;
+        StringBuilder b = make.get();
+        b.append("42");
+        print.accept(parse.apply(b.toString()));
+        print.accept(length.apply(b.toString()));
+    }
+}
+```
+
+**输出**　`42 / 2`
+
+String::length 等价于 s -> s.length()。System.out::println 等价于 n -> System.out.println(n)。若编译器提示参数不匹配，先还原成带参数的 Lambda。
+
+<a id="sec5_7_6"></a>
+### 5.7.6 实用案例 · 清理并排序成绩
+
+同一组数据里先用 Predicate 删除无效成绩，再用 Comparator 按降序排序，最后用方法引用逐个输出。removeIf 在条件为真时删除元素。
+
+**示例**　S5_7_6.java
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class S5_7_6 {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(Arrays.asList(60, -1, 98, 101, 60));
+        Predicate<Integer> invalid = x -> x < 0 || x > 100;
+        a.removeIf(invalid);
+        a.sort((x, y) -> Integer.compare(y, x));
+        a.forEach(System.out::println);
+    }
+}
+```
+
+**输出**　`98 / 60 / 60`
+
+先删掉 -1 和 101，再排序。若删去外层 new ArrayList，Arrays.asList 返回的定长列表不支持这次删除。试改成只保留及格成绩，并加入 59 验证。
+
+**自己写一遍**　将按分数降序的匿名比较器改成 Lambda，然后改成 Comparator.reverseOrder()。三次输入 75、90、75，都应输出 90、75、75。若题目明确要求编写实现类，保留类与 compare 方法。
+
+<a id="sec5_8"></a>
+## 5.8 Java 类的高级特性
+
+让类型表达数据的限制。用枚举限定状态，用泛型集合指定可装的元素，再用编译器检查错误赋值。
+
+**示例**　S5_8.java
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class S5_8 {
+    enum State { WAIT, DONE }
+    public static void main(String[] args) {
+        List<State> tasks = new ArrayList<>();
+        tasks.add(State.WAIT);
+        tasks.set(0, State.DONE);
+        System.out.println(tasks.get(0));
+    }
+}
+```
+
+**输出**　`DONE`
+
+tasks.add("DONE") 传入的是字符串，与 State 不是同一种类型，编译时就会被拦下。
+
+<a id="sec5_8_1"></a>
+### 5.8.1 泛型
+
+类名后写 <T> 声明类型参数，创建对象时填实际类型。泛型方法把 <T> 写在返回类型前。基本类型要换成包装类型，如 int 对应 Integer。
+
+**示例**　S5_8_1.java
+
+```java
+import java.util.Arrays;
+import java.util.List;
+
+public class S5_8_1 {
+    static class Box<T> {
+        private T value;
+        Box(T v) { value = v; }
+        T get() { return value; }
+    }
+    static <T> T first(List<T> a) { return a.get(0); }
+    public static void main(String[] args) {
+        Box<Integer> b = new Box<>(8);
+        System.out.println(b.get() + first(Arrays.asList(2, 5)));
+    }
+}
+```
+
+**输出**　`10`
+
+get 返回 Integer，运算时自动拆箱。List<Integer> 不能直接赋给 List<Number>。仅读数值可接收 List<? extends Number>。
+
+<a id="sec5_8_4"></a>
+### 5.8.4 实用案例 · 泛型成绩册 【标记存疑，保留】
+
+目录只显示“实用案例”，这里自编泛型成绩册。用 <? extends Number> 接受多种数值列表，按 Number 读取并转成 double，避免为整数和小数各写一遍。
+
+**示例**　S5_8_4.java
+
+```java
+import java.util.Arrays;
+import java.util.List;
+
+public class S5_8_4 {
+    static double sum(List<? extends Number> a) {
+        double total = 0;
+        for (Number x : a) total += x.doubleValue();
+        return total;
+    }
+    public static void main(String[] args) {
+        System.out.println(sum(Arrays.asList(3, 5)));
+        System.out.println(sum(Arrays.asList(2.5, 3.0)));
+    }
+}
+```
+
+**输出**　`8.0 / 5.5`
+
+方法无法确定列表的具体元素类型，不能随意 add(1)。若任务只要求向容器写入整数，可考虑 List<? super Integer>。
+
+<a id="sec5_8_5"></a>
+### 5.8.5 枚举类型
+
+enum 把合法取值列在一起。常量带参数时要定义字段和构造器。values() 可遍历，valueOf 按常量名精确匹配，switch 的 case 只写常量名。
+
+**示例**　S5_8_5.java
+
+```java
+public class S5_8_5 {
+    enum Grade {
+        PASS(60), GOOD(80);
+        final int line;
+        Grade(int n) { line = n; }
+    }
+    public static void main(String[] args) {
+        Grade g = Grade.valueOf("GOOD");
+        switch (g) {
+            case GOOD: System.out.println(g.line); break;
+            default: System.out.println(60);
+        }
+    }
+}
+```
+
+**输出**　`80`
+
+改成小写 good 会抛出 IllegalArgumentException。常量列表后还有成员时要用分号结束列表。
+
+<a id="sec5_8_6"></a>
+### 5.8.6 Java 注解
+
+注解写在它修饰的声明前。@Override 检查重写，@Deprecated 标记旧接口，@SuppressWarnings 只在确认原因后局部抑制指定警告。
+
+**示例**　S5_8_6.java
+
+```java
+public class S5_8_6 {
+    static class Card {
+        @Deprecated String oldName() { return "old"; }
+        @Override public String toString() { return "Card"; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Card());
+    }
+}
+```
+
+**输出**　`Card`
+
+println 调用对象的 toString。把方法拼成 tostring 并保留 @Override，会在编译阶段发现大小写错误。
+
+**完整实操　AdvancedMini（ch05） [CH05-06]**
+
+**任务**　用泛型保存字符串，调用内部类、Lambda、方法引用、枚举、@Override。
 
 **从零实现：** 先定义 Box<T>，创建 Box<String>；创建外部实例后 new Inner；定义 Predicate 的 test 和 Function 的 apply。方法引用 String::length 相当于 s->s.length()。
 
@@ -786,6 +1823,41 @@ public class AdvancedMini {
     }
 }
 ```
+
+<a id="sec5_9"></a>
+## 5.9 继承与高级特性实训任务
+
+综合练习给成绩排序并贴标签。先用比较器确定顺序，再把“分数转等级”的规则放入函数式接口，便于单独更换。
+
+**示例**　S5_9.java
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.function.Function;
+
+public class S5_9 {
+    enum Level { PASS, FAIL }
+    public static void main(String[] args) {
+        Integer[] a = {59, 80, 60};
+        Arrays.sort(a, Comparator.reverseOrder());
+        Function<Integer, Level> grade = n -> n >= 60 ? Level.PASS : Level.FAIL;
+        for (int n : a) System.out.println(n + " " + grade.apply(n));
+    }
+}
+```
+
+**输出**　`80 PASS / 60 PASS / 59 FAIL`
+
+改成优秀、及格和不及格三档，分别验证 59、60、79、80。先独立写判断，再接上排序。
+
+## 易混概念对照
+
+| 重载 | 重写 |
+|---|---|
+| 同名不同参数；编译期选定 | 父子类同签名；运行时实例方法动态绑定 |
+| 抽象类 | 接口 |
+| 可有实例字段和构造器；单继承 | 描述能力；可多实现；实现方法 public |
 
 ## 跟做和独立练习（自编，先不看附录）
 
@@ -849,125 +1921,782 @@ C 0
 INVALID
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　不看示例写出成员类和静态嵌套类的两种创建语句。再把匿名比较器改成 Lambda。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch6"></a>
 # 第 6 章 Java 标准类库
 
-## 本章要会写什么
 能清洗字符串、拼接文本、统计词频、集合去重与排序，能用日期、数学及包装类 API。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec6_1"></a>
+## 6.1 简介
 
-### 6.1 简介
-类库是现成可复用类。import java.util.* 导入该包类型，不包含子包；使用前查构造器、参数和返回值。
+查标准库时先看方法属于哪个类，再看它是否带 static，最后核对参数和返回类型。静态方法用类名调用，实例方法要先有对象。
 
-```java
-import java.util.*;
-```
-
-### 6.2 字符串类【重点】
-String 不可变，trim/replace/substring 返回新对象；equals 比较内容，== 比较引用。索引从 0 开始，substring(a,b) 左闭右开。split 参数是正则，空白用 \\s+。
+**示例**　S6_1.java
 
 ```java
-String s=" AbC ".trim().toLowerCase(java.util.Locale.ROOT);
-boolean ok=s.equals("abc");
-String[] words=s.split("\\s+");
+public class S6_1 {
+    public static void main(String[] args) {
+        String s = "java";
+        int n = s.length();
+        System.out.println(Math.max(n, 3));
+    }
+}
 ```
 
-### 6.2.2 StringBuffer【重点】
-可变字符序列：append/insert/delete/reverse 会修改本身；toString 转成 String。StringBuffer 的单个方法同步；StringBuilder 通常适合单线程拼接。
+**输出**　`4`
+
+length() 从字符串对象取得 4，Math.max 接收两个 int。数组取长度写 a.length，没有括号。
+
+<a id="sec6_2"></a>
+## 6.2 字符串类 【重点】
+
+文本内容固定时用 String，反复修改时可用 StringBuffer。前者的修改操作返回字符串，后者能在同一缓冲区里改内容。
+
+**示例**　S6_2.java
 
 ```java
-StringBuffer b=new StringBuffer("ab");
-b.append(3).insert(0,"[").append("]");
-String result=b.toString();
+public class S6_2 {
+    public static void main(String[] args) {
+        String s = "A";
+        s.concat("B");
+        StringBuffer b = new StringBuffer("A");
+        b.append("B");
+        System.out.println(s + " " + b);
+    }
+}
 ```
 
-### 6.3 包装器类；6.4 System 类
-包装类 Integer.parseInt 将字符串转换为 int，错误抛 NumberFormatException；自动装拆箱。System.currentTimeMillis 取毫秒时间，nanoTime 用于测耗时，差值不是日期。
+**输出**　`A AB`
+
+写 s = s.concat("B") 后，两边都显示 AB。忽略返回值是 String 题常见失分点。
+
+<a id="sec6_2_1"></a>
+### 6.2.1 String 类 【重点】
+
+先 trim 去掉两端普通空白，再用 indexOf 找分隔符，最后 substring 截取左闭右开的区间。equals 比内容，== 比引用。charAt 下标从 0 到 length()-1。
+
+**示例**　S6_2_1.java
 
 ```java
-int x=Integer.parseInt("42");
-long start=System.nanoTime(); /* 操作 */
-long ns=System.nanoTime()-start;
+public class S6_2_1 {
+    public static void main(String[] args) {
+        String s = " Li:90 ".trim();
+        int k = s.indexOf(':');
+        if (k >= 0) {
+            String name = s.substring(0, k);
+            String score = s.substring(k + 1);
+            System.out.println(name.equals("Li") + " " + score + " " + name.charAt(0));
+        }
+    }
+}
 ```
 
-### 6.5 Math 类 Random 类的使用
-Math.abs/max/min/sqrt/pow；Random.nextInt(bound) 范围 0 到 bound-1。固定种子可重复测试；不保证每次无种子结果相同。
+**输出**　`true 90 L`
+
+冒号下标为 2，substring(0,2) 只取 L 和 i。找不到时 k 为 -1，必须先判断。可再测空姓名，调用 charAt 前要检查 isEmpty()。
+
+<a id="sec6_2_2"></a>
+### 6.2.2 StringBuffer 类 【重点】
+
+StringBuffer 的 append 在末尾追加，insert 在指定下标前插入，delete 和 replace 都按左闭右开处理，reverse 原地反转，最后用 toString 取字符串。
+
+**示例**　S6_2_2.java
 
 ```java
-Random r=new Random(1);
-int dice=r.nextInt(6)+1;
+public class S6_2_2 {
+    public static void main(String[] args) {
+        StringBuffer b = new StringBuffer("ac");
+        b.insert(1, "b").append("!");
+        b.delete(3, 4);
+        b.replace(0, 1, "A");
+        System.out.println(b.reverse().toString());
+    }
+}
 ```
 
-### 6.6 日期时间实用工具类
-常用日期和格式：Java 8 的 LocalDate、DateTimeFormatter 用于日期；旧 Date/Calendar 仍常见；格式 yyyy-MM-dd。
+**输出**　`cbA`
+
+依次得到 abc!、abc、Abc、cbA。每次修改后下标可能改变。清空可用 setLength(0)，长度与容量不能混用。
+
+**完整实操　BufferMini [CH06-02]**
+
+StringBuffer 动手：输入一行，反转它并输出长度；空行长度 0。再把 append 改为 insert。
+
+- 文件：[ch06/BufferMini.java](ch06/BufferMini.java)；工作目录：`ch06`；入口：`BufferMini`。
+- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
+- 编译：`javac -encoding UTF-8 -d . BufferMini.java`；运行：`java BufferMini`。
 
 ```java
-java.time.LocalDate d=java.time.LocalDate.parse("2026-12-21");
-System.out.println(d.plusDays(1));
+import java.util.Scanner;
+public class BufferMini {
+    public static void main(String[] args){
+        Scanner in=new Scanner(System.in);
+        StringBuffer b=new StringBuffer(in.hasNextLine()?in.nextLine():"");
+        System.out.println(b.reverse().toString());
+        System.out.println(b.length());
+    }
+}
 ```
 
-### 6.7 Java 集合类【重点】
-List 有序可重复；Set 去重；Map 键值映射。ArrayList 随机访问方便；LinkedList 两端操作；HashSet/HashMap 不保证遍历顺序；TreeSet/TreeMap 按自然顺序或比较器；LinkedHashMap 保留插入顺序。遍历用 for-each 或 Iterator，遍历时结构性删除用 Iterator.remove。
+样例 1：输入
+```text
+abc
+```
+预期输出
+```text
+cba
+3
+```
+
+样例 2：输入
+```text
+（空行）
+```
+预期输出（第一行为空，第二行是 0）
+```text
+
+0
+```
+
+<a id="sec6_2_3"></a>
+### 6.2.3 正则表达式 【重点】
+
+matches 要求整串匹配。正则中 [0-9] 表示一位数字，{2,3} 表示重复 2 至 3 次。点号默认可匹配任意普通字符，字面点要转义，Java 字符串中反斜杠再写一遍。
+
+**示例**　S6_2_3.java
 
 ```java
-List<String> list=new ArrayList<>();
-list.add("a");
-Set<String> unique=new HashSet<>(list);
-Map<String,Integer> m=new TreeMap<>();
-m.put("a",m.getOrDefault("a",0)+1);
-for(Map.Entry<String,Integer> e:m.entrySet()){System.out.println(e.getKey()+":"+e.getValue());}
+public class S6_2_3 {
+    public static void main(String[] args) {
+        String s = "A12.B03.";
+        String[] a = s.split("\\.", -1);
+        System.out.println(a.length);
+        System.out.println(a[0].matches("[A-Z]\\d{2}"));
+        System.out.println(s.replaceAll("\\d+", "*"));
+    }
+}
 ```
 
-### 6.7.8 比较与排序【重点】
-Comparable 定义自然顺序；Comparator 定制排序。Collections.sort 排序 List；比较整数用 Integer.compare 避免减法溢出。按分数降序同分姓名升序。
+**输出**　`3 / true / A*.B*.`
+
+split 的第二个参数 -1 保留末尾空字段。replaceAll 按正则找目标，若只想替换字面文本用 replace。
+
+<a id="sec6_2_4"></a>
+### 6.2.4 实用案例：使用正则表达式检查 IP 地址 【重点】
+
+校验 IPv4 先按字面点号拆成四段。每段允许单个 0，或非零开头的 1 至 3 位数字。先通过格式检查再转整数，最后检查不超过 255。
+
+**示例**　S6_2_4.java
 
 ```java
-list.sort(Comparator.naturalOrder());
-Comparator<Integer> desc=(a,b)->Integer.compare(b,a);
+public class S6_2_4 {
+    static boolean ok(String ip) {
+        String[] a = ip.split("\\.", -1);
+        if (a.length != 4) return false;
+        for (String s : a) {
+            if (!s.matches("0|[1-9][0-9]{0,2}")) return false;
+            if (Integer.parseInt(s) > 255) return false;
+        }
+        return true;
+    }
+    public static void main(String[] args) {
+        System.out.println(ok("0.1.2.255"));
+        System.out.println(ok("1.2.3.256"));
+        System.out.println(ok("1.2.3."));
+    }
+}
 ```
 
-### 6.8 Stream 的使用
-把字符串处理、集合统计和格式化输出组合。先考虑空数据、重复键、顺序要求，再选择容器。
+**输出**　`true / false / false`
+
+本题约定拒绝 01。再测连续两个点、空字符串和负数，均应返回 false。
+
+**完整实操　StringIP（ch06） [CH06-05]**
+
+**任务：** 6.2：校验 IPv4，每段 0–255、多位数不允许前导零，随后反转字符串。
+
+**从零实现：** 先定义一段的正则，利用 \. 匹配字面点号，重复三段；matches 匹配整个字符串。StringBuffer.reverse 原地改缓冲区。
+
+**边界和验收：** 256 超范围；空输入非法；只用 \d{1,3} 不够，因为允许 999。
+
+**文件：** `ch06/StringIP.java`，在该目录执行 `javac -encoding UTF-8 StringIP.java`，再执行 `java StringIP`。
+
+输入：
+```text
+192.168.1.1
+```
+输出：
+```text
+VALID
+1.1.861.291
+```
+输入：
+```text
+256.0.0.1
+```
+输出：
+```text
+INVALID
+1.0.0.652
+```
+输入：
+```text
+（无输入）
+```
+输出：
+```text
+INVALID
+```
 
 ```java
-String line="a a b";
-Map<String,Integer> freq=new TreeMap<>();
-for(String w:line.split("\\s+")) freq.put(w,freq.getOrDefault(w,0)+1);
+import java.util.Scanner;
+public class StringIP {
+    public static void main(String[] args){
+        Scanner in=new Scanner(System.in);
+        String ip=in.hasNextLine()?in.nextLine().trim():"";
+        String octet="(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])";
+        boolean ok=ip.matches(octet+"(\\."+octet+"){3}");
+        System.out.println(ok?"VALID":"INVALID");
+        System.out.println(new StringBuffer(ip).reverse());
+    }
+}
 ```
 
-### 6.2.1、6.2.3–6.2.4 字符串与正则【重点】
-String 内容不可变，s.replace() 返回新字符串；别忘接收。equals 比内容；== 比引用。substring(begin,end) 左闭右开。正则的 matches 匹配整个串，find 只找局部；Java 字符串中反斜杠要双写。IP 验证必须限制每段 0–255，以 StringIP 为例。StringBuffer 可追加、insert、delete、reverse；toString 得到结果。考试练：逆序、回文及频次。
+<a id="sec6_3"></a>
+## 6.3 数据类型包装器类
 
-### 6.3–6.6 包装器、System、数学与日期
-Integer.valueOf("42") 返回包装对象，parseInt 返回 int，String.valueOf(42) 返回字符串。自动装箱/拆箱可能产生 null 异常；比较 Integer 内容用 equals。System.currentTimeMillis() 前后相减测近似毫秒，短耗时可 nanoTime 差值；arraycopy 源、起点、目标、起点、长度。Math.abs/max/sqrt/pow/round 常用；Random r=new Random(1) 固定种子可复现，nextInt(26) 为 0–25，加 'a' 并转 char 生成字母。Date 表示时间点，LocalDateTime 无时区；用 DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")，M 是月、m 是分钟。
+集合的类型参数要用包装类。基本值存入包装变量叫装箱，从包装对象取回基本值叫拆箱。拆箱前尤其要防 null。
 
-### 6.7.1–6.7.9 集合【重点】
-Collection 是容器接口，Collections 是静态工具类；Map 不继承 Collection。ArrayList 随机访问快；LinkedList 也实现 Queue。HashSet 去重无固定顺序、TreeSet 比较排序、LinkedHashSet 保留插入顺序。Queue offer 入队、poll 出队、peek 看队首（空返回 null）；Iterator.hasNext/next 遍历，要删除请用 iterator.remove() 而非原集合。Map 的键唯一，put 返回旧值，getOrDefault 不写入，entrySet 同时遍历键值。TreeMap 方便按键排序。6.7.8 比较与排序及 6.7.9 成绩检索看 SortStudents 与 StudentRanking。
+**示例**　S6_3.java
 
-### 6.8.1–6.8.4 Stream
-从 list.stream() 或 Arrays.stream 创建；filter 保留符合条件元素；map 映射；sorted 排序；distinct 去重（按 equals/hashCode）；中间操作惰性，终结操作 collect/count/forEach/reduce 才执行。一次流只能终结一次。在集合成绩中用 mapToInt(Student::getScore)，average().orElse(0) 处理空集合。6.9 实训：LibraryMini 改为筛出 80 以上并统计数量。
+```java
+import java.util.ArrayList;
+import java.util.List;
 
-### 易混概念对照
-| 需求 | API |
-|---|---|
-| 查内容、替换 | String.equals / replace |
-| 多次拼接 | StringBuffer.append / toString |
-| 可重复、有顺序 | ArrayList |
-| 去重 | HashSet/TreeSet |
-| 计数 | Map.getOrDefault + put |
-| 排序 | Collections.sort / Comparator |
+public class S6_3 {
+    public static void main(String[] args) {
+        Integer n = 8;
+        int m = n;
+        List<Integer> scores = new ArrayList<>();
+        scores.add(m);
+        System.out.println(scores.get(0) + 2);
+    }
+}
+```
 
-## 完整例题（自编）
-### WordCount [CH06-01]
+**输出**　`10`
+
+把 n 改成 null，执行 int m = n 时就会抛出异常，还没走到集合操作。
+
+<a id="sec6_3_1"></a>
+### 6.3.1 整型包装器类
+
+Integer.parseInt 返回 int，valueOf 返回 Integer。包装对象判断数值相等用 equals，排序用 Integer.compare，它只承诺负、零或正。
+
+**示例**　S6_3_1.java
+
+```java
+public class S6_3_1 {
+    public static void main(String[] args) {
+        Integer a = Integer.valueOf("200");
+        Integer b = Integer.valueOf("200");
+        System.out.println(a.equals(b));
+        System.out.println(Integer.compare(a, 199) > 0);
+    }
+}
+```
+
+**输出**　`true / true`
+
+即使某些小整数的引用相同，也别用 == 判断两个 Integer 的数值是否相等。
+
+<a id="sec6_3_2"></a>
+### 6.3.2 实用案例：字符串和数字的相互转换
+
+读入数字文本先去空格，再调用 parseInt 或 Double.parseDouble。数字变回字符串用 String.valueOf。需要保留前导零的学号应保留原始字符串。
+
+**示例**　S6_3_2.java
+
+```java
+public class S6_3_2 {
+    public static void main(String[] args) {
+        String s = " 007 ";
+        int n = Integer.parseInt(s.trim());
+        String next = String.valueOf(n + 1);
+        System.out.println(next + "0");
+        System.out.println(Integer.parseInt("101", 2));
+    }
+}
+```
+
+**输出**　`80 / 5`
+
+第一行先算出 8，随后拼接字符 0。第二行按二进制解释。空串和越界整数都可能导致 NumberFormatException。
+
+<a id="sec6_4"></a>
+## 6.4 System 类的使用
+
+System 提供标准输入、输出和环境信息。out 是 PrintStream 对象，通过点号继续调用其方法。lineSeparator() 返回当前平台的换行符。
+
+**示例**　S6_4.java
+
+```java
+public class S6_4 {
+    public static void main(String[] args) {
+        String two = "A" + System.lineSeparator() + "B";
+        System.out.print(two);
+    }
+}
+```
+
+**输出**　`A / B`
+
+print 不会再加换行，println 会。题目按行判分时，先看字符串本身是否已带换行。
+
+<a id="sec6_4_1"></a>
+### 6.4.1 记录程序执行的时间
+
+测一段代码耗时，在前后分别读 System.nanoTime() 再求差，单位是纳秒。取当前时间戳可用 currentTimeMillis()。不要把两者混算。
+
+**示例**　S6_4_1.java
+
+```java
+public class S6_4_1 {
+    public static void main(String[] args) {
+        long start = System.nanoTime();
+        int sum = 0;
+        for (int i = 1; i <= 100; i++) sum += i;
+        long elapsed = System.nanoTime() - start;
+        System.out.println(sum + " " + (elapsed >= 0));
+    }
+}
+```
+
+**输出**　`5050 true`
+
+若要显示毫秒，计算 elapsed / 1000000.0。单次运行会受预热和调度影响，所以示例只检查差值的符号。
+
+<a id="sec6_4_2"></a>
+### 6.4.2 复制数组
+
+System.arraycopy 的五个参数依次是源数组、源起点、目标数组、目标起点和元素个数。目标空间必须事先分配，两个区间都不能越界。
+
+**示例**　S6_4_2.java
+
+```java
+import java.util.Arrays;
+
+public class S6_4_2 {
+    public static void main(String[] args) {
+        int[] src = {2, 4, 6, 8};
+        int[] dst = new int[4];
+        System.arraycopy(src, 1, dst, 2, 2);
+        System.out.println(Arrays.toString(dst));
+    }
+}
+```
+
+**输出**　`[0, 0, 4, 6]`
+
+从下标 1 连取两项，写入下标 2、3。若最后一个参数改成 3，目标数组就放不下了。对象数组只复制引用。
+
+<a id="sec6_5"></a>
+## 6.5 Math 和 Random 类的使用
+
+Math 适合直接调用静态计算方法。Random 保存随机序列的状态，要先构造对象。把生成与计算分成两步，更容易检查取值范围。
+
+**示例**　S6_5.java
+
+```java
+import java.util.Random;
+
+public class S6_5 {
+    public static void main(String[] args) {
+        Random r = new Random(1);
+        int x = r.nextInt(10);
+        System.out.println(x + " " + Math.abs(x - 8));
+    }
+}
+```
+
+**输出**　`5 3`
+
+固定种子便于复现。连续调用同一对象会继续取数，循环中每次用同一种子重新构造会反复取到首项。
+
+<a id="sec6_5_1"></a>
+### 6.5.1 Math 类
+
+abs 取绝对值，max 和 min 选极值，sqrt 求平方根，pow 求幂。floor 向下取整，ceil 向上取整，round 取最近整数，恰在中点时朝正无穷方向。
+
+**示例**　S6_5_1.java
+
+```java
+public class S6_5_1 {
+    public static void main(String[] args) {
+        System.out.println(Math.floor(-1.5) + " " + Math.ceil(-1.5));
+        System.out.println(Math.round(-1.5));
+        System.out.println(Math.sqrt(Math.pow(3, 2) + Math.pow(4, 2)));
+    }
+}
+```
+
+**输出**　`-2.0 -1.0 / -1 / 5.0`
+
+直接强转 int 会朝零截断。Java 中 ^ 表示按位异或，求平方可直接 x * x。
+
+<a id="sec6_5_2"></a>
+### 6.5.2 Random 类
+
+nextInt(bound) 生成从 0 到 bound 之前的整数，bound 必须为正。小范围闭区间 [lo, hi] 可用 lo + nextInt(hi - lo + 1)。
+
+**示例**　S6_5_2.java
+
+```java
+import java.util.Random;
+
+public class S6_5_2 {
+    public static void main(String[] args) {
+        Random r = new Random(1);
+        int die = 1 + r.nextInt(6);
+        System.out.println(die);
+    }
+}
+```
+
+**输出**　`4`
+
+六面骰子的最小值是 1，最大值是 6。若只写 nextInt(6)，会出现 0 且永远取不到 6。
+
+<a id="sec6_5_3"></a>
+### 6.5.3 实用案例：随机生成字符数组并排序
+
+用字符起点加随机偏移生成字母。char 和 int 相加结果是 int，放回字符数组要显式强转。Arrays.sort 原地按字符编码升序排列。
+
+**示例**　S6_5_3.java
+
+```java
+import java.util.Arrays;
+import java.util.Random;
+
+public class S6_5_3 {
+    public static void main(String[] args) {
+        Random r = new Random(1);
+        char[] a = new char[4];
+        for (int i = 0; i < a.length; i++) {
+            a[i] = (char) ('a' + r.nextInt(26));
+        }
+        System.out.println(new String(a));
+        Arrays.sort(a);
+        System.out.println(new String(a));
+    }
+}
+```
+
+**输出**　`rahj / ahjr`
+
+先打印再排序，否则看不到原始顺序。若只要大写字母，换成起点 'A'。
+
+<a id="sec6_6"></a>
+## 6.6 日期时间实用工具类
+
+日期和时间要区分“某一天”“某个本地时刻”和“时间线上的瞬间”。只算日期用 LocalDate，日期加时分秒用 LocalDateTime。加减操作返回新值。
+
+**示例**　S6_6.java
+
+```java
+import java.time.LocalDate;
+
+public class S6_6 {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2024, 2, 28);
+        System.out.println(d.plusDays(1));
+        System.out.println(d);
+    }
+}
+```
+
+**输出**　`2024-02-29 / 2024-02-28`
+
+原对象仍是 28 日。要保留新日期，应写 d = d.plusDays(1)。
+
+<a id="sec6_6_1"></a>
+### 6.6.1 Date 与 LocalDateTime 类
+
+Date 可用毫秒时间戳创建，LocalDateTime 自身不带时区。从 Date 转到本地时间时要明确时区，先转为 Instant，再调用 ofInstant。
+
+**示例**　S6_6_1.java
+
+```java
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.Date;
+
+public class S6_6_1 {
+    public static void main(String[] args) {
+        Date d = new Date(0L);
+        LocalDateTime t = LocalDateTime.ofInstant(d.toInstant(), ZoneOffset.ofHours(8));
+        System.out.println(t);
+    }
+}
+```
+
+**输出**　`1970-01-01T08:00`
+
+把偏移改成 ZoneOffset.UTC，小时变成 00。不要把系统默认时区当作题目给定时区。
+
+<a id="sec6_6_2"></a>
+### 6.6.2 实用案例：日期的格式化
+
+DateTimeFormatter.ofPattern 定义格式。parse 把文本变成日期时间，format 再变回文本。MM 是月份，mm 是分钟，HH 是 24 小时制。
+
+**示例**　S6_6_2.java
+
+```java
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class S6_6_2 {
+    public static void main(String[] args) {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("uuuu/MM/dd HH:mm");
+        LocalDateTime t = LocalDateTime.parse("2026/12/31 23:55", fmt);
+        System.out.println(t.plusMinutes(10).format(fmt));
+    }
+}
+```
+
+**输出**　`2027/01/01 00:05`
+
+跨年时也由库处理。若要严格拒绝无效日期，可给 fmt 加 withResolverStyle(ResolverStyle.STRICT)。
+
+<a id="sec6_7"></a>
+## 6.7 Java 集合类 【重点】
+
+看题干决定容器。保留顺序和重复项用 List，判断是否出现用 Set，排队用 Queue，键到值的对应关系用 Map。Map 独立于 Collection。
+
+**示例**　S6_7.java
+
+```java
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+public class S6_7 {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("Li", "An", "Li");
+        Set<String> distinct = new LinkedHashSet<>(names);
+        System.out.println(names.size() + " " + distinct.size());
+    }
+}
+```
+
+**输出**　`3 2`
+
+名单有三条记录，只有两个不同姓名。若要数每人出现几次，用 Map 存姓名和次数。
+
+<a id="sec6_7_1"></a>
+### 6.7.1 集合接口 【重点】
+
+Collection<E> 规定 add、remove、contains、size 等共同方法。变量写接口类型可替换实现，能直接调用的方法由左侧类型决定。
+
+**示例**　S6_7_1.java
+
+```java
+import java.util.ArrayList;
+import java.util.Collection;
+
+public class S6_7_1 {
+    public static void main(String[] args) {
+        Collection<Integer> a = new ArrayList<>();
+        a.add(3);
+        a.add(3);
+        System.out.println(a.contains(3));
+        a.remove(3);
+        System.out.println(a.size());
+    }
+}
+```
+
+**输出**　`true / 1`
+
+Collection 只有按对象删除的 remove，所以这里删除一个值 3。换成 List<Integer> 声明后要留意下标重载。
+
+<a id="sec6_7_2"></a>
+### 6.7.2 实现 List 接口的类 【重点】
+
+ArrayList 适合按下标读写，LinkedList 也提供双端操作。get 读取，set 替换，add(i,e) 插入。List<Integer> 的 remove(int) 按位置删除，remove(Object) 按值删除。
+
+**示例**　S6_7_2.java
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class S6_7_2 {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(Arrays.asList(7, 0, 7));
+        a.remove(0);
+        a.remove(Integer.valueOf(0));
+        a.set(0, 9);
+        System.out.println(a);
+    }
+}
+```
+
+**输出**　`[9]`
+
+第一次删下标 0 的 7，第二次删值为 0 的元素，最后剩下的 7 被替换成 9。
+
+<a id="sec6_7_3"></a>
+### 6.7.3 实现 Set 接口的类 【重点】
+
+HashSet 按 hashCode 和 equals 去重，不保证迭代顺序。LinkedHashSet 保留首次插入顺序，TreeSet 按比较规则有序。自定义对象若重写 equals，通常也要一致地重写 hashCode。
+
+**示例**　S6_7_3.java
+
+```java
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class S6_7_3 {
+    public static void main(String[] args) {
+        Set<String> s = new LinkedHashSet<>();
+        s.add("B");
+        s.add("A");
+        System.out.println(s.add("B"));
+        System.out.println(s);
+        System.out.println(new TreeSet<>(s));
+    }
+}
+```
+
+**输出**　`false / [B, A] / [A, B]`
+
+第二次加入 B 返回 false。若题目要求按出现顺序去重，不能依赖 HashSet 恰好打印的顺序。
+
+<a id="sec6_7_4"></a>
+### 6.7.4 实现 Queue 接口的类 【重点】
+
+用 ArrayDeque 实现先进先出。offer 从尾部放入，peek 查看队首，poll 取出并移除队首。空队列调用后两者返回 null。优先队列按优先级取出。
+
+**示例**　S6_7_4.java
+
+```java
+import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class S6_7_4 {
+    public static void main(String[] args) {
+        Queue<String> q = new ArrayDeque<>();
+        q.offer("A");
+        q.offer("B");
+        System.out.println(q.peek() + " " + q.poll() + " " + q.poll());
+        System.out.println(q.poll());
+    }
+}
+```
+
+**输出**　`A A B / null`
+
+peek 没移除 A。空队列时 remove() 会抛异常。ArrayDeque 不允许存 null。
+
+<a id="sec6_7_5"></a>
+### 6.7.5 通过迭代接口访问集合类 【重点】
+
+先用 iterator() 获取迭代器，再循环判断 hasNext()，每轮用一次 next() 取值。遍历期间要删除当前元素时，用支持删除的迭代器自身的 remove()。
+
+**示例**　S6_7_5.java
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+public class S6_7_5 {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(Arrays.asList(45, 59, 80));
+        Iterator<Integer> it = a.iterator();
+        while (it.hasNext()) {
+            int x = it.next();
+            if (x < 60) it.remove();
+        }
+        System.out.println(a);
+    }
+}
+```
+
+**输出**　`[80]`
+
+相邻两项都能正确删除。一次 next 后最多调用一次 remove。增强 for 内直接 a.remove 可能触发并发修改异常。
+
+<a id="sec6_7_6"></a>
+### 6.7.6 映射接口 【重点】
+
+Map<K,V> 一个键对应一个值。put 写入并返回旧值，get 查值，containsKey 判断键是否存在，getOrDefault 在缺少该键时提供默认值。
+
+**示例**　S6_7_6.java
+
+```java
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class S6_7_6 {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        for (String s : Arrays.asList("a", "b", "a")) {
+            m.put(s, m.getOrDefault(s, 0) + 1);
+        }
+        for (Map.Entry<String, Integer> e : m.entrySet()) {
+            System.out.println(e.getKey() + "=" + e.getValue());
+        }
+    }
+}
+```
+
+**输出**　`a=2 / b=1`
+
+手算第一个 a 为 0+1，第二个 a 为 1+1。若每次都 put(s,1)，旧次数会被覆盖。
+
+<a id="sec6_7_7"></a>
+### 6.7.7 实现 Map 接口的类 【重点】
+
+HashMap 适合一般查找，LinkedHashMap 默认按键首次插入顺序遍历，TreeMap 默认按键的自然顺序排列。按值排序要另外取出条目比较。
+
+**示例**　S6_7_7.java
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class S6_7_7 {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        m.put("B", 90);
+        m.put("A", 95);
+        System.out.println(m.put("B", 80));
+        System.out.println(m);
+        System.out.println(new TreeMap<>(m));
+    }
+}
+```
+
+**输出**　`90 / {B=80, A=95} / {A=95, B=80}`
+
+覆盖 B 时返回 90，位置没有变。TreeMap 先显示 A，因为比较的是键。
+
+**完整实操　WordCount [CH06-01]**
+
 **题目：** 输入一行英文单词，以空白分隔，不区分大小写；按字典序输出 word=count（每行一项），空行输出 EMPTY。
 
 样例 1：输入
@@ -1025,99 +2754,193 @@ public class WordCount {
 
 **常见错误及修正：** s.split(" ") 无法正确处理连续空白；== 会比较引用；HashMap 遍历顺序不确定；忘记接收 trim 返回值。
 
-### 补充动手例题：BufferMini [CH06-02]
-StringBuffer 动手：输入一行，反转它并输出长度；空行长度 0。再把 append 改为 insert。
+<a id="sec6_7_8"></a>
+### 6.7.8 比较与排序 【重点】
 
-- 文件：[ch06/BufferMini.java](ch06/BufferMini.java)；工作目录：`ch06`；入口：`BufferMini`。
-- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
-- 编译：`javac -encoding UTF-8 -d . BufferMini.java`；运行：`java BufferMini`。
+原始类型数组升序用 Arrays.sort。对象数组可传 Comparator，列表可用 list.sort。多条件比较先写主关键字，接着用 thenComparing 加次关键字。reversed 放在哪里决定反转哪部分。
+
+**示例**　S6_7_8.java
 
 ```java
-import java.util.Scanner;
-public class BufferMini {
-    public static void main(String[] args){
-        Scanner in=new Scanner(System.in);
-        StringBuffer b=new StringBuffer(in.hasNextLine()?in.nextLine():"");
-        System.out.println(b.reverse().toString());
-        System.out.println(b.length());
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+public class S6_7_8 {
+    public static void main(String[] args) {
+        List<String> a = new ArrayList<>(Arrays.asList("Li", "Amy", "An"));
+        Comparator<String> c = Comparator.comparingInt(String::length)
+            .reversed().thenComparing(Comparator.naturalOrder());
+        a.sort(c);
+        System.out.println(a);
     }
 }
 ```
 
-样例 1：输入
-```text
-abc
-```
-预期输出
-```text
-cba
-3
-```
+**输出**　`[Amy, An, Li]`
 
-样例 2：输入
-```text
-（空行）
-```
-预期输出（第一行为空，第二行是 0）
-```text
+先长度降序，再字典序升序。若把 reversed 移到整条链的最后，同长度的 Li 会排在 An 前。int[] 不能直接传比较器。
 
-0
-```
+**考场判断**　题目说“实现 Comparable”就写 compareTo。若要求“不修改学生类”，另写 Comparator。若要求使用 Lambda，把 compare 的两个参数和返回表达式保留下来。三种写法都要用同分、不同学号的样例检验。
 
-## 本章强化实操
+<a id="sec6_7_9"></a>
+### 6.7.9 实用案例：学生成绩检索和排序 【重点】
 
-### StringIP（ch06） [CH06-05]
+用学号做键支持按号查成绩。需要按成绩输出时，复制学号列表，按映射值降序，再按学号升序。比较过程中不要改变成绩表。
 
-**任务：** 6.2：校验 IPv4，每段 0–255、不允许非零多位前导零，随后反转字符串。
-
-**从零实现：** 先定义一段的正则，利用 \. 匹配字面点号，重复三段；matches 匹配整个字符串。StringBuffer.reverse 原地改缓冲区。
-
-**边界和验收：** 256 超范围；空输入非法；只用 \d{1,3} 不够，因为允许 999。
-
-**文件：** `ch06/StringIP.java`，在该目录执行 `javac -encoding UTF-8 StringIP.java`，再执行 `java StringIP`。
-
-输入：
-```text
-192.168.1.1
-```
-输出：
-```text
-VALID
-1.1.861.291
-```
-输入：
-```text
-256.0.0.1
-```
-输出：
-```text
-INVALID
-1.0.0.652
-```
-输入：
-```text
-（无输入）
-```
-输出：
-```text
-INVALID
-```
+**示例**　S6_7_9.java
 
 ```java
-import java.util.Scanner;
-public class StringIP {
-    public static void main(String[] args){
-        Scanner in=new Scanner(System.in);
-        String ip=in.hasNextLine()?in.nextLine().trim():"";
-        String octet="(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])";
-        boolean ok=ip.matches(octet+"(\\."+octet+"){3}");
-        System.out.println(ok?"VALID":"INVALID");
-        System.out.println(new StringBuffer(ip).reverse());
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class S6_7_9 {
+    public static void main(String[] args) {
+        Map<Integer, Integer> scores = new HashMap<>();
+        scores.put(3, 90); scores.put(1, 90); scores.put(2, 75);
+        System.out.println(scores.getOrDefault(4, -1));
+        List<Integer> ids = new ArrayList<>(scores.keySet());
+        ids.sort((a, b) -> {
+            int r = Integer.compare(scores.get(b), scores.get(a));
+            return r != 0 ? r : Integer.compare(a, b);
+        });
+        System.out.println(ids);
     }
 }
 ```
 
-### LibraryMini（ch06） [CH06-06]
+**输出**　`-1 / [1, 3, 2]`
+
+学号 4 未录入。本题以 -1 表示缺失。学号 1 和 3 同分都要留下，不能直接让成绩充当唯一键。
+
+<a id="sec6_8"></a>
+## 6.8 Stream 的使用
+
+Stream 把数据来源、处理步骤和最终结果连在一起。先从集合取得流，按条件筛选，最后计数。普通筛选不会删除原列表中的元素。
+
+**示例**　S6_8.java
+
+```java
+import java.util.Arrays;
+import java.util.List;
+
+public class S6_8 {
+    public static void main(String[] args) {
+        List<Integer> a = Arrays.asList(59, 60, 80);
+        long n = a.stream().filter(x -> x >= 60).count();
+        System.out.println(n + " " + a.size());
+    }
+}
+```
+
+**输出**　`2 3`
+
+流里剩两项，原列表仍有三项。看到“统计”先确定终结操作，再回头决定如何筛选。
+
+<a id="sec6_8_1"></a>
+### 6.8.1 创建 Stream
+
+集合用 stream()，对象或数值数组用 Arrays.stream，零散对象可用 Stream.of。int[] 用 Arrays.stream 得到 IntStream，可以直接 sum。
+
+**示例**　S6_8_1.java
+
+```java
+import java.util.Arrays;
+import java.util.stream.Stream;
+
+public class S6_8_1 {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        System.out.println(Arrays.stream(a).sum());
+        System.out.println(Stream.of(a).count());
+    }
+}
+```
+
+**输出**　`6 / 1`
+
+Stream.of(a) 把整个 int[] 视为一个对象。若想对每个数字操作，用 Arrays.stream(a)。
+
+<a id="sec6_8_2"></a>
+### 6.8.2 中间操作
+
+filter 保留条件为真的元素，map 把元素转换为新值，distinct 去重，sorted 排序，limit 限制数量。中间操作通常延迟到终结时才执行。
+
+**示例**　S6_8_2.java
+
+```java
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class S6_8_2 {
+    public static void main(String[] args) {
+        Stream<String> s = Stream.of(" b ", "a", "b", "");
+        List<String> out = s.map(String::trim).filter(x -> !x.isEmpty())
+            .distinct().sorted().limit(2).collect(Collectors.toList());
+        System.out.println(out);
+    }
+}
+```
+
+**输出**　`[a, b]`
+
+先去空格再去重，两个 b 才能合并。把 limit 放在最前面会改变实际参与计算的数据。
+
+<a id="sec6_8_3"></a>
+### 6.8.3 终结操作
+
+count、collect、reduce、forEach 都会消费流。一个流执行终结操作后不能再次使用。max 或 average 在空流上可能没有结果，用 orElse 约定缺省值。
+
+**示例**　S6_8_3.java
+
+```java
+import java.util.Arrays;
+import java.util.List;
+
+public class S6_8_3 {
+    public static void main(String[] args) {
+        List<Integer> a = Arrays.asList(2, 3, 4);
+        System.out.println(a.stream().reduce(0, Integer::sum));
+        System.out.println(a.stream().filter(x -> x > 9).max(Integer::compare).orElse(-1));
+    }
+}
+```
+
+**输出**　`9 / -1`
+
+求和从 0 开始。第二次通过 a.stream() 重新取流，筛选后没有元素，所以返回 -1。
+
+<a id="sec6_8_4"></a>
+### 6.8.4 实用案例：使用 Stream 处理成绩
+
+处理成绩时，先过滤非法值，再用 mapToInt 进入数值流。summaryStatistics 一次遍历得到人数、总分、极值和均值。空数据先判断人数。
+
+**示例**　S6_8_4.java
+
+```java
+import java.util.IntSummaryStatistics;
+import java.util.stream.Stream;
+
+public class S6_8_4 {
+    public static void main(String[] args) {
+        IntSummaryStatistics st = Stream.of(60, 90, -1, 101)
+            .filter(x -> x >= 0 && x <= 100)
+            .mapToInt(Integer::intValue).summaryStatistics();
+        if (st.getCount() == 0) System.out.println("EMPTY");
+        else System.out.println(st.getCount() + " " + st.getAverage());
+    }
+}
+```
+
+**输出**　`2 75.0`
+
+有效总分是 150，分母只能是 2。把输入改成 -1 和 101，验证输出 EMPTY。
+
+**完整实操　LibraryMini（ch06） [CH06-06]**
 
 **任务：** 6.3–6.8：数组复制、数值转换、日期格式、Queue 与 Stream。
 
@@ -1166,6 +2989,45 @@ public class LibraryMini {
 }
 ```
 
+<a id="sec6_9"></a>
+## 6.9 标准类实训任务
+
+给定空白分隔的单词，统一大小写，统计不同词的频数并按键升序打印。先检查空串，避免把空文本计作一个词。
+
+**示例**　S6_9.java
+
+```java
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class S6_9 {
+    public static void main(String[] args) {
+        String line = " Cat  dog CAT ".trim().toLowerCase(Locale.ROOT);
+        Map<String, Integer> m = new TreeMap<>();
+        if (!line.isEmpty()) {
+            for (String w : line.split("\\s+")) m.merge(w, 1, Integer::sum);
+        }
+        System.out.println(m);
+    }
+}
+```
+
+**输出**　`{cat=2, dog=1}`
+
+首次出现时 merge 写入 1，此后把旧值与 1 相加。若改为按次数降序输出，把 entrySet 拷进列表后排序。
+
+## 易混概念对照
+
+| 需求 | API |
+|---|---|
+| 查内容、替换 | String.equals / replace |
+| 多次拼接 | StringBuffer.append / toString |
+| 可重复、有顺序 | ArrayList |
+| 去重 | HashSet/TreeSet |
+| 计数 | Map.getOrDefault + put |
+| 排序 | Collections.sort / Comparator |
+
 ## 跟做和独立练习（自编，先不看附录）
 
 ### 6-A 跟做题：WordRank [CH06-03]
@@ -1212,72 +3074,305 @@ b,a,c
 EMPTY
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　用三行单词测试大小写、重复和空行。口述 Map 的键、值和输出顺序。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch7"></a>
 # 第 7 章 异常处理
 
-## 本章要会写什么
 能判断异常属于哪类；用 try/catch/finally 或 throws 处理；定义并抛出自定义异常；定位堆栈。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec7_1"></a>
+## 7.1 为什么需要异常处理
 
-### 7.1 为什么需要异常处理
-异常是在运行中打断正常流程的对象。Error 通常是 JVM 或系统严重问题；Exception 中 RuntimeException 多为程序错误（非受检），IOException 等受检异常编译时必须捕获或声明。
+整数除法遇到零会中断当前流程。可预先判断的条件优先用 if 处理，只有在一段操作可能失败且要统一恢复时才引入 try 和 catch。
 
-```java
-int n=Integer.parseInt("123"); // 非法数字会抛 NumberFormatException
-```
-
-### 7.2 异常概述
-NullPointerException 是空引用；ArrayIndexOutOfBoundsException 是数组越界；ArithmeticException 是整数除零；NumberFormatException 是非法转换；IOException 是 I/O 失败。
+**示例**　S7_1.java
 
 ```java
-String s=null; // s.length() 会抛异常，不要直接执行
+public class S7_1 {
+    public static void main(String[] args) throws Exception {
+        for (int n : new int[]{2, 0, 5}) {
+            if (n == 0) {
+                System.out.println("SKIP");
+                continue;
+            }
+            System.out.println(10 / n);
+        }
+    }
+}
 ```
 
-### 7.3 异常处理机制
-try 包可能失败的代码；catch 从具体到一般；finally 一般用于清理（进程强制退出例外）；throw 主动抛对象，throws 声明可能传播的异常。try-with-resources 自动关闭资源。
+**输出**　`5 / SKIP / 2`
+
+去掉判断后第二轮会抛 ArithmeticException，第三项无法处理。浮点数除以零的行为不同。
+
+<a id="sec7_2"></a>
+## 7.2 异常概述
+
+异常是对象。throw 抛出一个异常实例，catch 的形参接住匹配的实例。getMessage() 取创建时附带的说明。
+
+**示例**　S7_2.java
 
 ```java
-try { int n=Integer.parseInt("x"); }
-catch(NumberFormatException e){System.out.println("INVALID");}
-finally {System.out.println("END");}
+public class S7_2 {
+    public static void main(String[] args) throws Exception {
+        try {
+            throw new IllegalArgumentException("bad score");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
 ```
 
-### 7.4 自定义异常类
-extends Exception 创建受检异常；构造器用 super(message) 保存原因；业务校验时 throw new。调用方选择捕获或向上声明。
+**输出**　`bad score`
+
+抛出后控制转移到匹配的 catch。异常对象的类型决定哪个处理块能接住它。
+
+<a id="sec7_2_1"></a>
+### 7.2.1 什么是异常
+
+方法可以在发现不合法参数时立即 throw。若本方法未捕获，异常会沿调用链向上传递，正常的返回语句不会执行。
+
+**示例**　S7_2_1.java
 
 ```java
-class ScoreException extends Exception { ScoreException(String m){super(m);} }
-// 在方法签名添加 throws ScoreException
+public class S7_2_1 {
+    static int check(int x) {
+        if (x < 0) throw new IllegalArgumentException("NEG");
+        return x;
+    }
+    public static void main(String[] args) throws Exception {
+        try {
+            System.out.println(check(-1));
+            System.out.println("OK");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
 ```
 
-### 7.5 异常处理实例
-只捕获你能处理的异常，别用空 catch 吞掉错误。看报错类型、信息和第一个指向自己源码的行号；复现最小输入。
+**输出**　`NEG`
+
+check 在返回前失败，外层 println 还没有收到参数。把 -1 改成 0，依次输出 0、OK。
+
+<a id="sec7_2_2"></a>
+### 7.2.2 异常处理带来的好处
+
+批处理想让某条坏记录不影响后续记录，就把 try 放到循环里面，捕获范围只包住可能失败的转换。
+
+**示例**　S7_2_2.java
 
 ```java
-catch (NumberFormatException e) { System.out.println("not an integer"); }
+public class S7_2_2 {
+    public static void main(String[] args) throws Exception {
+        int sum = 0;
+        for (String s : new String[]{"3", "x", "5"}) {
+            try {
+                sum += Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                System.out.println("skip " + s);
+            }
+        }
+        System.out.println(sum);
+    }
+}
 ```
 
-### 7.3.1–7.3.4 执行流程及最大值案例
-异常抛出后，本 try 中剩余语句跳过 → 按从上到下寻找匹配 catch → 执行 finally（通常）→ 继续；若没有匹配则向调用者传播。Throwable 分 Error、Exception；IOException 等受检异常必须处理或声明，RuntimeException 子类通常由输入/逻辑错误导致。catch 子类在父类前。最大值初始不能随意设0（若所有数为负）；使用首个合法值或明确空状态。7.4 自定义类 extends Exception，构造器传 super(message)；throw new XxxException(...) 实际抛出，throws 在方法签名声明。7.5 实训：ExamFile。
+**输出**　`skip x / 8`
 
-### 易混概念对照
-| throw | throws |
-|---|---|
-| 方法体内抛异常对象 | 方法声明中列异常类型 |
-| 受检异常 | 非受检异常 |
-| 如 IOException；捕获或声明 | 如 NPE；可选捕获，重点修复根因 |
+若把 try 放在整个循环外，遇到 x 就离开循环，后面的 5 不会参与求和。
 
-## 完整例题（自编）
-### ScoreCheck [CH07-01]
+<a id="sec7_3"></a>
+## 7.3 异常处理机制
+
+try 放可能失败的代码，catch 处理匹配的错误，finally 做收尾。多个 catch 从具体类型排到一般类型，一次异常只进入第一个匹配块。
+
+**示例**　S7_3.java
+
+```java
+public class S7_3 {
+    public static void main(String[] args) throws Exception {
+        try {
+            Integer.parseInt("4.5");
+        } catch (NumberFormatException e) {
+            System.out.println("NUMBER");
+        } catch (RuntimeException e) {
+            System.out.println("OTHER");
+        } finally {
+            System.out.println("END");
+        }
+    }
+}
+```
+
+**输出**　`NUMBER / END`
+
+把两个 catch 对调，较宽的类型会先接住全部目标异常，后面的分支因此无法通过编译。
+
+<a id="sec7_3_1"></a>
+### 7.3.1 Java 的异常处理机制
+
+执行 return 时先计算返回值，再执行 finally，最后才把返回值交给调用者。避免在 finally 中 return，否则会覆盖原返回值，甚至掩盖异常。
+
+**示例**　S7_3_1.java
+
+```java
+public class S7_3_1 {
+    static int f() {
+        int n = 2;
+        try {
+            return n;
+        } finally {
+            n++;
+            System.out.println(n);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        System.out.println(f());
+    }
+}
+```
+
+**输出**　`3 / 2`
+
+返回值已经保存为 2。finally 里局部变量变为 3，打印后仍把保存的 2 交给 main。
+
+<a id="sec7_3_2"></a>
+### 7.3.2 异常类的类层次
+
+Throwable 下常见两支是 Error 与 Exception。RuntimeException 及其子类属于非受检异常。IOException 等受检异常必须捕获或在方法签名中声明。
+
+**示例**　S7_3_2.java
+
+```java
+import java.io.IOException;
+
+public class S7_3_2 {
+    public static void main(String[] args) throws Exception {
+        Exception a = new NumberFormatException();
+        Exception b = new IOException();
+        System.out.println(a instanceof RuntimeException);
+        System.out.println(b instanceof RuntimeException);
+    }
+}
+```
+
+**输出**　`true / false`
+
+解析失败适合提示重输。文件打开失败还要检查路径和访问条件。不要用一个空的 catch 吞掉所有错误。
+
+<a id="sec7_3_3"></a>
+### 7.3.3 异常的处理
+
+throws 写在方法形参列表后，声明可能向上传递的异常。throw 写在方法体内，抛出具体对象。可自动关闭的资源放在 try 的圆括号中，离开时按声明的逆序关闭。
+
+**示例**　S7_3_3.java
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.StringReader;
+
+public class S7_3_3 {
+    static String read(String s) throws IOException {
+        try (BufferedReader r = new BufferedReader(new StringReader(s))) {
+            String line = r.readLine();
+            if (line == null) throw new IOException("EMPTY");
+            return line;
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        try {
+            System.out.println(read(""));
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+**输出**　`EMPTY`
+
+空输入第一次读取就返回 null。即使执行 throw，读入器仍会被关闭。可把输入换成只含换行的文本，对照空行和空文件。
+
+<a id="sec7_3_4"></a>
+### 7.3.4 实用案例：找出数据文件中的最大值
+
+从文件逐行找最大值。外层管理文件资源，内层处理坏行，第一次遇到有效数字才初始化 max。全负数时初值 0 会造成错误。
+
+**示例**　S7_3_4.java
+
+```java
+import java.io.BufferedReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+public class S7_3_4 {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createTempFile("scores", ".txt");
+        Files.write(p, Arrays.asList("-8","bad","-3"), StandardCharsets.UTF_8);
+        Integer max = null;
+        try (BufferedReader r = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                try {
+                    int n = Integer.parseInt(line.trim());
+                    if (max == null || n > max) max = n;
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+            }
+        }
+        System.out.println(max == null ? "EMPTY" : max.toString());
+        Files.deleteIfExists(p);
+    }
+}
+```
+
+**输出**　`-3`
+
+两次更新为 -8、-3，bad 被跳过。改成全是坏行时应输出 EMPTY，文件本身打不开则让 IOException 向上传递。
+
+<a id="sec7_4"></a>
+## 7.4 自定义异常类
+
+自定义受检异常继承 Exception，构造器调用 super(message)。校验方法声明 throws，调用方选择捕获或继续上抛。
+
+**示例**　S7_4.java
+
+```java
+public class S7_4 {
+    static class ScoreException extends Exception {
+        ScoreException(String msg) { super(msg); }
+    }
+    static void check(int n) throws ScoreException {
+        if (n < 0 || n > 100) throw new ScoreException("RANGE");
+    }
+    public static void main(String[] args) throws Exception {
+        try {
+            check(101);
+            System.out.println("OK");
+        } catch (ScoreException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+**输出**　`RANGE`
+
+0 和 100 都合法。若把判断换成 <= 或 >=，就会误伤边界值。
+
+**完整实操　ScoreCheck [CH07-01]**
+
 **题目：** 读一行成绩，整数且 0–100 输出 OK 分数；非整数输出 FORMAT；越界抛自定义受检异常并输出 RANGE；最后输出 END。
 
 样例 1：输入
@@ -1342,6 +3437,43 @@ public class ScoreCheck {
 
 **常见错误及修正：** 把 catch(Exception) 放在具体 catch 前将导致不可达；throw ScoreException 少了 new；漏写 throws 会编译失败。
 
+<a id="sec7_5"></a>
+## 7.5 异常处理实训任务
+
+逐项区分格式错误、范围错误和有效成绩。NumberFormatException 本身继承 IllegalArgumentException，因此要先处理更具体的数字格式错误。
+
+**示例**　S7_5.java
+
+```java
+public class S7_5 {
+    public static void main(String[] args) throws Exception {
+        for (String s : new String[]{"90","X","101"}) {
+            try {
+                int x = Integer.parseInt(s);
+                if (x < 0 || x > 100) throw new IllegalArgumentException();
+                System.out.println(x);
+            } catch (NumberFormatException e) {
+                System.out.println("FORMAT");
+            } catch (IllegalArgumentException e) {
+                System.out.println("RANGE");
+            }
+        }
+    }
+}
+```
+
+**输出**　`90 / FORMAT / RANGE`
+
+增加两个计数器分别记录两类错误。输入全合法时，两项统计都应为 0。
+
+## 易混概念对照
+
+| throw | throws |
+|---|---|
+| 方法体内抛异常对象 | 方法声明中列异常类型 |
+| 受检异常 | 非受检异常 |
+| 如 IOException；捕获或声明 | 如 NPE；可选捕获，重点修复根因 |
+
 ## 跟做和独立练习（自编，先不看附录）
 
 ### 7-A 跟做题：BatchScore [CH07-02]
@@ -1399,99 +3531,495 @@ a 3
 FORMAT
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　把一次转换分别放进循环里和循环外，判断遇到坏行后还会不会继续。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch8"></a>
 # 第 8 章 输入输出处理
 
-## 本章要会写什么
 能选择字节流或字符流；从键盘读取、使用标准输出；按相对路径读取 UTF-8 文件，统计并写文件；会复制二进制文件。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec8_1"></a>
+## 8.1 流的作用
 
-### 8.1 流的作用
-流是数据从输入源流入程序或从程序流出到目的地的通道。输入输出以程序为参照。文件本身不是流。
+从程序角度看，输入流把数据读进来，输出流把数据送出去。源和目的地可以是内存、文件或控制台。读一次，位置就往前移动。
 
-```java
-InputStream input; // 仅声明，实际需要打开流
-```
-
-### 8.2 流的分类【重点】
-按方向分输入/输出，按数据单位分字节/字符，按作用分节点流和处理流。文本需编码解码，图片等二进制应使用字节流。
+**示例**　S8_1.java
 
 ```java
-InputStream in=new FileInputStream("source.bin");
-Reader r=new InputStreamReader(in,StandardCharsets.UTF_8);
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+
+public class S8_1 {
+    public static void main(String[] args) throws Exception {
+        InputStream in = new ByteArrayInputStream(new byte[]{65, 66});
+        System.out.println(in.read());
+        System.out.println(in.read());
+        System.out.println(in.read());
+    }
+}
 ```
 
-### 8.3 标准输入输出流【重点】
-System.in 是字节输入；Scanner 或 BufferedReader 包装后读键盘；System.out/System.err 是 PrintStream。nextInt 读 token，nextLine 读整行，混用时注意残留换行。
+**输出**　`65 / 66 / -1`
+
+第三次返回结束标志。不要在判断和打印时分别调用 read()，否则一次循环会消耗两项。
+
+<a id="sec8_2"></a>
+## 8.2 流的划分 【重点】
+
+按方向看输入和输出，按单位看字节和字符，按作用看直接连接数据源的流和包装其他流的处理流。二进制复制保留字节，读文字要先按编码解码。
+
+**示例**　S8_2.java
 
 ```java
-Scanner s=new Scanner(System.in);
-int n=s.nextInt(); s.nextLine();
-String line=s.nextLine();
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+
+public class S8_2 {
+    public static void main(String[] args) throws Exception {
+        byte[] data = "中".getBytes(StandardCharsets.UTF_8);
+        InputStream in = new ByteArrayInputStream(data);
+        Reader r = new InputStreamReader(in, StandardCharsets.UTF_8);
+        System.out.println(data.length);
+        System.out.println((char) r.read());
+        r.close();
+    }
+}
 ```
 
-### 8.4 字节流使用【重点】
-File/Path 表示路径，不自动读取内容；exists、isFile 检查状态，Files.newBufferedReader/Writer 直接按编码打开文本。路径相对当前工作目录而不是 java 文件位置。资源用 try-with-resources 清理。
+**输出**　`3 / 中`
+
+本例 UTF-8 中一个“中”占三个字节。底层读的是字节，包装后一次 read 得到这个汉字对应的字符值。
+
+<a id="sec8_3"></a>
+## 8.3 标准输入输出流 【重点】
+
+System.in 是标准字节输入，System.out 是正常输出，System.err 常用于诊断。若按行处理，把标准输入包在字符转换流和缓冲读取器里。
+
+**示例**　S8_3.java　键入 A 后回车
 
 ```java
-Path p=Paths.get("data","scores.txt");
-try(BufferedReader br=Files.newBufferedReader(p,StandardCharsets.UTF_8)){System.out.println(br.readLine());}
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+public class S8_3 {
+    public static void main(String[] args) throws Exception {
+        BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+        String s = r.readLine();
+        if (s != null) System.out.println("got=" + s);
+    }
+}
 ```
 
-### 8.5 字符流使用【重点】
-FileInputStream/FileOutputStream 读写原始字节；read 返回 -1 表示结束，数组读取返回实际数量；Reader/Writer 读写字符；BufferedReader.readLine 返回 null 表示结束，空串是空行。UTF-8 转换用 InputStreamReader/OutputStreamWriter。
+**输出**　`got=A`
+
+运行时输入 A 再按回车。示例按 UTF-8 解码，实际终端编码应一致。同一个标准输入尽量只用一套读取器。
+
+<a id="sec8_3_1"></a>
+### 8.3.1 标准输入 【重点】
+
+System.in.read() 读一个字节，结果用 int 接住，取值 0 至 255 或结束标志 -1。输入 ASCII 字符时可以先判断结束再转换为 char。
+
+**示例**　S8_3_1.java　键入 A 后回车
 
 ```java
-byte[] buf=new byte[4096];
-int n; while((n=in.read(buf))!=-1) out.write(buf,0,n);
-// 字符流：while((line=br.readLine())!=null) {...}
+public class S8_3_1 {
+    public static void main(String[] args) throws Exception {
+        int b = System.in.read();
+        if (b != -1) System.out.println(b + " " + (char) b);
+    }
+}
 ```
 
-### 8.5.3 文本替换；8.6 高级流处理（优先级存疑）
-DataInputStream/DataOutputStream 成对读写基本类型，顺序与类型必须一致。对象流涉及 Serializable；本章目录确认包含，练习对象读写，避免读取不可信序列化数据。
+**输出**　`65 A`
+
+键盘输入 A 后按回车。输入 7 得到的是字符编码 55，不是整数 7。读取多字节文字应先解码。
+
+<a id="sec8_3_2"></a>
+### 8.3.2 Scanner 类封装标准输入流 【重点】
+
+Scanner 的 next 和 nextInt 按分隔符取一个词或数，nextLine 取当前行剩余内容并越过换行。读完整数后若下一整行才是姓名，先消耗第一行余下部分。
+
+**示例**　S8_3_2.java
 
 ```java
-// 语法片段：out.writeInt(10); int x=in.readInt();
+import java.util.Scanner;
+
+public class S8_3_2 {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner("2\nLi Ming\n");
+        int n = sc.nextInt();
+        sc.nextLine();
+        String name = sc.nextLine();
+        System.out.println(n + " " + name);
+    }
+}
 ```
 
-### 8.7 串行化；8.8 实训
-缓冲能减少底层 I/O 次数。flush 把缓冲数据推给底层流，close 同时释放资源；文件覆盖与追加需区分。
+**输出**　`2 Li Ming`
+
+模拟输入换成 System.in 就能从键盘读。若姓名与数字在同一行，则应直接 nextLine().trim()，多读一次会丢掉姓名。
+
+**完整实操　ConsoleMini [CH08-02]**
+
+标准输入练习：读整数 n 后读一整行姓名，输出 n:姓名。输入格式为两行。
+
+- 文件：[ch08/ConsoleMini.java](ch08/ConsoleMini.java)；工作目录：`ch08`；入口：`ConsoleMini`。
+- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
+- 编译：`javac -encoding UTF-8 -d . ConsoleMini.java`；运行：`java ConsoleMini`。
 
 ```java
-try(BufferedWriter w=Files.newBufferedWriter(Paths.get("out.txt"),StandardCharsets.UTF_8)){w.write("OK");w.newLine();}
+import java.util.Scanner;
+public class ConsoleMini {
+    public static void main(String[] args){
+        Scanner in=new Scanner(System.in);
+        if(!in.hasNextInt()){System.out.println("INVALID");return;}
+        int n=in.nextInt();if(in.hasNextLine())in.nextLine();
+        String name=in.hasNextLine()?in.nextLine():"";
+        System.out.println(n+":"+name);
+    }
+}
 ```
 
-### 8.3.1–8.3.4 标准输入输出【重点】
-System.in 是字节流，Scanner 包装后按 token 解析；next() 读 token，nextInt() 读整数但不消费行尾，nextLine() 读剩余行。混用时额外 nextLine() 消费行尾，或全部读行再 parseInt。System.out.printf("%-10s %6.2f%n", name, score) 表示左对齐10列、浮点宽6保留2位、平台换行。
+样例 1：输入
+```text
+3
+Ada Lovelace
+```
+预期输出
+```text
+3:Ada Lovelace
+```
 
-### 8.4.1–8.4.4 字节流与过滤流【重点】
-File 表示路径，不代表打开文件。exists/isFile/isDirectory/mkdirs 检查目录；FileInputStream 读原始字节，OutputStream 写，循环 read(buffer) 返回实际 n，必须 write(buffer,0,n)。BufferedInputStream 提速；DataOutputStream.writeInt 和 DataInputStream.readInt 需要同顺序与类型。文件加密解密教材案例可练字节异或：int key=23; out.write(b^key); 同一 key 再异或恢复，仅为教学可逆变换，不是安全加密。
+样例 2：输入
+```text
+0
 
-### 8.5.1–8.5.3 字符流【8.5.1–2重点】
-InputStreamReader 将字节按 Charset 解码为字符，OutputStreamWriter 编码。UTF-8 必须读写一致。readLine 返回不含换行的行，null 表示 EOF；空行返回 ""，不能当结束。FileWriter 默认本机编码；优先使用 Files.newBufferedWriter(path,StandardCharsets.UTF_8)；加 StandardOpenOption.APPEND 追加。try-with-resources 即使异常也关闭资源。
+```
+预期输出
+```text
+0:
+```
 
-### 8.6.1–8.6.3 Path、Files、通道、递归复制
-Paths.get("data","a.txt") 组合路径，toAbsolutePath 查看实际位置；Files.exists、isDirectory、createDirectories、copy。深度复制：先遍历源目录（如 Files.walkFileTree），目标路径为 target.resolve(source.relativize(p))；目录先创建，文件用 Files.copy；不要把目标放进源目录。FileChannel 配合 ByteBuffer：put→flip→write；读入后 flip 再 get，重复利用 clear。8.7 串行化：Serializable 是标记接口；serialVersionUID 保持版本兼容；transient 不保存字段。对象反串行化只用于可信自建文件。8.8 实训：TextStats，BinaryAndObject。
+测试文件（UTF-8，均在 ch08/data）：`scores.txt`、`empty.txt`、`bytes.txt`。运行时位于 ch08，输入示例路径 data/scores.txt；输出文件 report.txt / copied.bin 由程序产生。
 
-### 易混概念对照
-| 场景 | 类 | 结束标志 |
-|---|---|---|
-| 图片/压缩包 | InputStream/OutputStream | read()==-1 |
-| UTF-8 文本 | Reader/Writer | read()==-1 |
-| 按行读文本 | BufferedReader | readLine()==null |
-| 键盘整数 | Scanner | hasNextInt() |
+<a id="sec8_3_3"></a>
+### 8.3.3 标准输出和格式化输出 【重点】
 
-## 完整例题（自编）
-### FileSum [CH08-01]
+printf 按占位符顺序匹配实参。%d 对应整数，%s 输出文本，%.2f 保留两位小数，%n 换行，%% 输出百分号。Locale.ROOT 可固定小数点。
+
+**示例**　S8_3_3.java
+
+```java
+import java.util.Locale;
+
+public class S8_3_3 {
+    public static void main(String[] args) throws Exception {
+        System.out.printf(Locale.ROOT, "%s %03d %.2f%%%n", "Li", 7, 92.5);
+    }
+}
+```
+
+**输出**　`Li 007 92.50%`
+
+%03d 总宽至少三位，左边补零。%f 要传浮点值，传 int 会出现格式转换异常。
+
+<a id="sec8_3_4"></a>
+### 8.3.4 实用案例：数据的格式化输出 【重点】
+
+对齐成绩单时，%-6s 让文本在宽度 6 内左对齐，%6.2f 让带两位小数的结果右对齐。用竖线标出边界来检查空格。
+
+**示例**　S8_3_4.java
+
+```java
+import java.util.Locale;
+
+public class S8_3_4 {
+    public static void main(String[] args) throws Exception {
+        int total = 175;
+        double avg = total / 2.0;
+        System.out.printf(Locale.ROOT, "[%-6s][%6.2f]%n", "Li", avg);
+    }
+}
+```
+
+**输出**　`[Li····][·87.50]`（每个中点代表一个空格）
+
+第一个方括号里有四个尾空格，第二个有一个前导空格。若写 175 / 2，结果会先被截断到 87。
+
+<a id="sec8_4"></a>
+## 8.4 字节流使用 【重点】
+
+字节流读单字节时用 int 保存，批量读则保存返回的有效长度。输出流 write(int) 写入低八位。用内存流可以先验证复制逻辑。
+
+**示例**　S8_4.java
+
+```java
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.Arrays;
+
+public class S8_4 {
+    public static void main(String[] args) throws Exception {
+        byte[] bytes = {0, 1, (byte) 255};
+        InputStream in = new ByteArrayInputStream(bytes);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int b;
+        while ((b = in.read()) != -1) out.write(b);
+        System.out.println(Arrays.equals(bytes, out.toByteArray()));
+    }
+}
+```
+
+**输出**　`true`
+
+0 也是有效字节。若误用 b > 0 作为循环条件，第一项就会使复制提前结束。
+
+<a id="sec8_4_1"></a>
+### 8.4.1 File 类 【重点】
+
+File 表示路径。new File 本身不会创建文件。exists 判断是否存在，isFile 和 isDirectory 区分文件与目录，mkdirs 可连同缺失的父目录一起创建。
+
+**示例**　S8_4_1.java
+
+```java
+import java.io.File;
+import java.nio.file.Files;
+
+public class S8_4_1 {
+    public static void main(String[] args) throws Exception {
+        File root = Files.createTempDirectory("lab").toFile();
+        File sub = new File(root, "a/b");
+        System.out.println(sub.exists());
+        System.out.println(sub.mkdirs());
+        System.out.println(sub.isDirectory());
+    }
+}
+```
+
+**输出**　`false / true / true`
+
+相对路径相对于进程工作目录。遇到找不到文件，先用 getAbsolutePath 查看程序真正访问的位置。
+
+<a id="sec8_4_2"></a>
+### 8.4.2 文件字节流 【重点】
+
+FileInputStream 从文件读字节，FileOutputStream 默认覆盖目标。read(buf) 返回本轮实际读到的长度 n，必须写 write(buf,0,n)。下面故意用两字节缓冲复制三个字节。
+
+**示例**　S8_4_2.java
+
+```java
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+public class S8_4_2 {
+    public static void main(String[] args) throws Exception {
+        Path a = Files.createTempFile("src", ".bin");
+        Path b = Files.createTempFile("dst", ".bin");
+        Files.write(a, new byte[]{10,20,30});
+        try (InputStream in = new FileInputStream(a.toFile());
+             OutputStream out = new FileOutputStream(b.toFile())) {
+            byte[] buf = new byte[2];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                out.write(buf, 0, n);
+            }
+        }
+        System.out.println(Arrays.toString(Files.readAllBytes(b)));
+    }
+}
+```
+
+**输出**　`[10, 20, 30]`
+
+最后一轮只读到 30。若无条件写整个 buf，就会把上轮剩余的 20 也写进去。真实复制要保证源和目标不是同一文件。
+
+**再测三个长度**　保持缓冲区长度为 2，分别复制 0、2、3 字节。目标文件长度必须分别为 0、2、3，内容也须逐项相同。
+
+<a id="sec8_4_3"></a>
+### 8.4.3 字节过滤流 【重点】
+
+缓冲流减少底层读写次数，数据流按基本类型编码。把数据流套在缓冲流外，写入后先 flush 或关闭，再按相同顺序和类型读回。
+
+**示例**　S8_4_3.java
+
+```java
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+
+public class S8_4_3 {
+    public static void main(String[] args) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(new BufferedOutputStream(bytes))) {
+            out.writeInt(7);
+            out.writeUTF("Li");
+        }
+        DataInputStream in = new DataInputStream(
+            new BufferedInputStream(new ByteArrayInputStream(bytes.toByteArray())));
+        System.out.println(in.readInt() + " " + in.readUTF());
+        in.close();
+    }
+}
+```
+
+**输出**　`7 Li`
+
+先写 int 再写 UTF 字符串，就先 readInt 再 readUTF。数据文件要用配套读取方法，不能直接按普通文本读。
+
+<a id="sec8_4_4"></a>
+### 8.4.4 实用案例：文件加密解密 【重点】
+
+做文件加密与解密练习时，把文件读写与转换分开。这里用 Java 标准库生成一次性密钥，加密短文件，再用同一密钥和本次参数解密，最终逐字节核对。
+
+**示例**　S8_4_4.java
+
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+
+public class S8_4_4 {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createTempFile("demo", ".bin");
+        byte[] original = {1, 2, 3};
+        Files.write(p, original);
+        KeyGenerator gen = KeyGenerator.getInstance("AES");
+        gen.init(128);
+        SecretKey key = gen.generateKey();
+        Cipher enc = Cipher.getInstance("AES/GCM/NoPadding");
+        enc.init(Cipher.ENCRYPT_MODE, key);
+        byte[] data = enc.doFinal(Files.readAllBytes(p));
+        Path target = Files.createTempFile("enc", ".bin");
+        Files.write(target, data);
+        Cipher dec = Cipher.getInstance("AES/GCM/NoPadding");
+        dec.init(Cipher.DECRYPT_MODE, key, enc.getParameters());
+        byte[] back = dec.doFinal(Files.readAllBytes(target));
+        System.out.println(Arrays.equals(original, back));
+    }
+}
+```
+
+**输出**　`true`
+
+只比较恢复内容。每次运行密文可能不同。密钥与参数仅保存在本次进程中，这个例子只用新建的临时文件演示往返。
+
+<a id="sec8_5"></a>
+## 8.5 字符流使用 【重点】
+
+Reader 和 Writer 以字符为单位操作。read() 返回 int，先判断 -1，再转换为 char。写字符串可直接 write(String)，写整数则会把它当作字符值。
+
+**示例**　S8_5.java
+
+```java
+import java.io.StringReader;
+import java.io.StringWriter;
+
+public class S8_5 {
+    public static void main(String[] args) throws Exception {
+        StringReader r = new StringReader("A中");
+        StringWriter w = new StringWriter();
+        int ch;
+        while ((ch = r.read()) != -1) w.write(ch);
+        w.write(65);
+        System.out.println(w.toString());
+    }
+}
+```
+
+**输出**　`A中A`
+
+write(65) 写出字符 A。若要显示数字 65，写 w.write(String.valueOf(65))。
+
+<a id="sec8_5_1"></a>
+### 8.5.1 字节流向字符流的转化 【重点】
+
+InputStreamReader 把字节解码成字符，OutputStreamWriter 把字符编码成字节。两端显式指定相同字符集，写入后关闭或刷新再读。
+
+**示例**　S8_5_1.java
+
+```java
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+
+public class S8_5_1 {
+    public static void main(String[] args) throws Exception {
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        try (Writer w = new OutputStreamWriter(buf, StandardCharsets.UTF_8)) {
+            w.write("中文");
+        }
+        InputStream in = new ByteArrayInputStream(buf.toByteArray());
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            System.out.println(r.readLine());
+        }
+    }
+}
+```
+
+**输出**　`中文`
+
+能读到文件却显示乱码时，先检查源文件实际编码，再检查读入编码和终端显示编码。
+
+<a id="sec8_5_2"></a>
+### 8.5.2 读写文本文件 【重点】
+
+Files.newBufferedWriter 按指定字符集打开写入器。newLine 写平台换行。readLine 读取一行且去掉行结束符，空行返回空串，只有 null 才表示读完。
+
+**示例**　S8_5_2.java
+
+```java
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class S8_5_2 {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createTempFile("lines", ".txt");
+        try (BufferedWriter w = Files.newBufferedWriter(p, StandardCharsets.UTF_8)) {
+            w.write("A"); w.newLine();
+            w.newLine(); w.write("B");
+        }
+        try (BufferedReader r = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = r.readLine()) != null) System.out.println("[" + line + "]");
+        }
+    }
+}
+```
+
+**输出**　`[A] / [] / [B]`
+
+第二行仍被计入。默认写入会截断旧文件，要追加时给 newBufferedWriter 加 StandardOpenOption.CREATE 和 StandardOpenOption.APPEND。
+
+**完整实操　FileSum [CH08-01]**
+
 **题目：** 在 ch08 目录输入文件路径的一行（如 data/scores.txt）；每非空行一个 0–100 的整数；输出有效 count、sum 和坏行 bad；文件打不开输出 IO_ERROR。
 
 样例 1：输入
@@ -1557,51 +4085,35 @@ public class FileSum {
 
 **常见错误及修正：** readLine()!=null 与 !="" 混淆；文件路径从运行目录出发；未使用实际 n 写字节会复制多余数据。
 
-### 补充动手例题：ConsoleMini [CH08-02]
-标准输入练习：读整数 n 后读一整行姓名，输出 n:姓名。输入格式为两行。
+<a id="sec8_5_3"></a>
+### 8.5.3 实用案例：文本替换 【标记存疑，保留】
 
-- 文件：[ch08/ConsoleMini.java](ch08/ConsoleMini.java)；工作目录：`ch08`；入口：`ConsoleMini`。
-- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
-- 编译：`javac -encoding UTF-8 -d . ConsoleMini.java`；运行：`java ConsoleMini`。
+文本替换先读源文件，再写另一个目标文件。replace 按字面匹配，replaceAll 接受正则。处理小文件可整体读写，逐行处理大文件时要另行处理换行。
+
+**示例**　S8_5_3.java
 
 ```java
-import java.util.Scanner;
-public class ConsoleMini {
-    public static void main(String[] args){
-        Scanner in=new Scanner(System.in);
-        if(!in.hasNextInt()){System.out.println("INVALID");return;}
-        int n=in.nextInt();if(in.hasNextLine())in.nextLine();
-        String name=in.hasNextLine()?in.nextLine():"";
-        System.out.println(n+":"+name);
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class S8_5_3 {
+    public static void main(String[] args) throws Exception {
+        Path a = Files.createTempFile("before", ".txt");
+        Path b = Files.createTempFile("after", ".txt");
+        Files.write(a, "a.b.c".getBytes(StandardCharsets.UTF_8));
+        String text = new String(Files.readAllBytes(a), StandardCharsets.UTF_8);
+        Files.write(b, text.replace(".", "-").getBytes(StandardCharsets.UTF_8));
+        System.out.println(new String(Files.readAllBytes(b), StandardCharsets.UTF_8));
     }
 }
 ```
 
-样例 1：输入
-```text
-3
-Ada Lovelace
-```
-预期输出
-```text
-3:Ada Lovelace
-```
+**输出**　`a-b-c`
 
-样例 2：输入
-```text
-0
+点号在 replace 中就是点号。改成 replaceAll(".", "-") 会让其他普通字符也被替换。
 
-```
-预期输出
-```text
-0:
-```
-
-测试文件（UTF-8，均在 ch08/data）：`scores.txt`、`empty.txt`、`bytes.txt`。运行时位于 ch08，输入示例路径 data/scores.txt；输出文件 report.txt / copied.bin 由程序产生。
-
-## 本章强化实操
-
-### TextReplace（ch08） [CH08-05]
+**完整实操　TextReplace（ch08） [CH08-05]**
 
 **任务：** 8.5.3：把 data/replace.txt 中所有 Java 替换为 JAVA，同时写入 data/replaced.txt。
 
@@ -1642,7 +4154,241 @@ public class TextReplace {
 }
 ```
 
-### BinaryAndObject（ch08） [CH08-06]
+<a id="sec8_6"></a>
+## 8.6 高级流处理 【标记存疑，保留】
+
+Path 描述路径，Files 完成创建、复制和查询。通道则可以配合缓冲区控制读写位置。根据题目是否要操作目录、整份文件或局部数据选工具。
+
+**示例**　S8_6.java
+
+```java
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class S8_6 {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createTempDirectory("work");
+        Path f = dir.resolve("a.txt");
+        Files.write(f, "abc".getBytes(StandardCharsets.UTF_8));
+        System.out.println(f.getFileName() + " " + Files.size(f));
+    }
+}
+```
+
+**输出**　`a.txt 3`
+
+size 按字节计算。若把内容换成一个汉字，UTF-8 下也可能占三个字节。
+
+<a id="sec8_6_1"></a>
+### 8.6.1 Path 和 Files 的使用
+
+Paths.get 拼出 Path，resolve 连接子路径，relativize 求相对路径，createDirectories 补齐缺失目录。要复制到另一棵目录时，保留相对部分。
+
+**示例**　S8_6_1.java
+
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+public class S8_6_1 {
+    public static void main(String[] args) throws Exception {
+        Path root = Files.createTempDirectory("root");
+        Path a = root.resolve(Paths.get("src", "math"));
+        Files.createDirectories(a);
+        Path rel = root.relativize(a);
+        System.out.println(rel.getNameCount() + " " + rel.getFileName());
+    }
+}
+```
+
+**输出**　`2 math`
+
+相对部分包含 src 和 math。resolve 遇到绝对路径会直接采用它，所以追加前要看子路径是否相对。
+
+<a id="sec8_6_2"></a>
+### 8.6.2 使用通道和缓冲区读写文件
+
+ByteBuffer 用 position 记录当前位置，limit 限定可读写边界。放入数据后 flip 切换到读出模式。clear 重置位置以便重新填充。通道单次读写可能只完成一部分。
+
+**示例**　S8_6_2.java
+
+```java
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+
+public class S8_6_2 {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createTempFile("num", ".bin");
+        ByteBuffer b = ByteBuffer.allocate(4);
+        b.putInt(123);
+        b.flip();
+        try (FileChannel ch = FileChannel.open(p, StandardOpenOption.WRITE)) {
+            while (b.hasRemaining()) ch.write(b);
+        }
+        b.clear();
+        try (FileChannel ch = FileChannel.open(p, StandardOpenOption.READ)) {
+            while (b.hasRemaining() && ch.read(b) != -1) {}
+        }
+        b.flip();
+        if (b.remaining() >= 4) System.out.println(b.getInt());
+    }
+}
+```
+
+**输出**　`123`
+
+第一次 flip 让通道取走缓冲中的四个字节，第二次 flip 让 getInt 从缓冲区起点读取。clear 不会擦除旧字节。
+
+<a id="sec8_6_3"></a>
+### 8.6.3 实用案例：文件夹的深度复制
+
+递归复制时先区分目录和普通文件。目录先创建，再枚举每个孩子，把文件名追加到目标路径。普通文件交给 Files.copy。本例使用两个独立临时目录，跳过符号链接。
+
+**示例**　S8_6_3.java
+
+```java
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class S8_6_3 {
+    static void copy(Path from, Path to) throws IOException {
+        if (Files.isSymbolicLink(from)) return;
+        if (Files.isDirectory(from)) {
+            Files.createDirectories(to);
+            try (DirectoryStream<Path> ds = Files.newDirectoryStream(from)) {
+                for (Path child : ds) copy(child, to.resolve(child.getFileName()));
+            }
+        } else {
+            Files.copy(from, to);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Path a = Files.createTempDirectory("from");
+        Path b = Files.createTempDirectory("to");
+        Files.createDirectories(a.resolve("sub"));
+        Files.write(a.resolve("sub/a.txt"), new byte[]{7});
+        copy(a, b);
+        System.out.println(Files.size(b.resolve("sub/a.txt")));
+    }
+}
+```
+
+**输出**　`1`
+
+目标不能放到源目录内部，否则遍历可能不断进入新建的目标。本例默认遇到已有同名文件就报错，避免直接覆盖。
+
+<a id="sec8_7"></a>
+## 8.7 串行化
+
+串行化把对象状态写成字节。让类实现 Serializable，再把 ObjectOutputStream 套在字节输出流外。writeObject 能保存对象及可达的可串行化成员。
+
+**示例**　S8_7.java
+
+```java
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectOutputStream;
+
+public class S8_7 {
+    public static void main(String[] args) throws Exception {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(b)) {
+            out.writeObject("Java");
+        }
+        System.out.println(b.size() > 0);
+    }
+}
+```
+
+**输出**　`true`
+
+这里写入了对象格式信息。读取时要使用对象输入流，只读取自己生成的可信数据。
+
+<a id="sec8_7_1"></a>
+### 8.7.1 串行化的概念
+
+Serializable 是标记接口，无需实现方法。serialVersionUID 标识类的串行化版本。默认机制不保存 static 字段和 transient 实例字段。
+
+**示例**　S8_7_1.java
+
+```java
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+
+public class S8_7_1 {
+    static class Card implements Serializable {
+        private static final long serialVersionUID = 1L;
+        int id = 8;
+        transient int temp = 9;
+    }
+    public static void main(String[] args) throws Exception {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        try (ObjectOutputStream o = new ObjectOutputStream(b)) {
+            o.writeObject(new Card());
+        }
+        try (ObjectInputStream in = new ObjectInputStream(
+            new ByteArrayInputStream(b.toByteArray()))) {
+            Card c = (Card) in.readObject();
+            System.out.println(c.id + " " + c.temp);
+        }
+    }
+}
+```
+
+**输出**　`8 0`
+
+temp 没有写入，读回后是 int 的默认值 0。readObject 的静态返回类型是 Object，取回自定义类时需要转换。
+
+<a id="sec8_7_2"></a>
+### 8.7.2 实用案例：串行化学生对象
+
+写学生对象到文件时，输出流关闭后再打开输入流。用 instanceof 核对读回的类型，再访问字段。只对本例自己写出的文件做恢复。
+
+**示例**　S8_7_2.java
+
+```java
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class S8_7_2 {
+    static class Student implements Serializable {
+        private static final long serialVersionUID = 1L;
+        String name = "Li";
+        int score = 80;
+    }
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createTempFile("stu", ".dat");
+        try (ObjectOutputStream out = new ObjectOutputStream(Files.newOutputStream(p))) {
+            out.writeObject(new Student());
+        }
+        try (ObjectInputStream in = new ObjectInputStream(Files.newInputStream(p))) {
+            Object obj = in.readObject();
+            if (obj instanceof Student) {
+                Student s = (Student) obj;
+                System.out.println(s.name + " " + s.score);
+            }
+        }
+    }
+}
+```
+
+**输出**　`Li 80`
+
+对象中若新增普通引用字段，它引用的对象也要支持串行化，或把该字段标成 transient。
+
+**完整实操　BinaryAndObject（ch08） [CH08-06]**
 
 **任务：** 8.6.2、8.7：通道缓冲区保存整数，再保存并恢复 Student 对象。
 
@@ -1698,6 +4444,49 @@ public class BinaryAndObject {
 }
 ```
 
+<a id="sec8_8"></a>
+## 8.8 输入输出处理实训任务
+
+实训从文本读成绩，只累计合法分数并写出结果文件。先处理空白与格式，再检查范围，最后在循环外一次写入。
+
+**示例**　S8_8.java
+
+```java
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+public class S8_8 {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createTempDirectory("report");
+        Path src = dir.resolve("in.txt"), dst = dir.resolve("out.txt");
+        Files.write(src, Arrays.asList("60", "x", " 90 ", "101"), StandardCharsets.UTF_8);
+        int total = 0;
+        for (String s : Files.readAllLines(src, StandardCharsets.UTF_8)) {
+            if (!s.trim().matches("[0-9]{1,3}")) continue;
+            int n = Integer.parseInt(s.trim());
+            if (n <= 100) total += n;
+        }
+        Files.write(dst, Arrays.asList("sum=" + total), StandardCharsets.UTF_8);
+        System.out.println(Files.readAllLines(dst, StandardCharsets.UTF_8).get(0));
+    }
+}
+```
+
+**输出**　`sum=150`
+
+只计算 60 与 90。自行增加合法人数和平均分，先处理人数为 0 的情况，再做浮点除法。
+
+## 易混概念对照
+
+| 场景 | 类 | 结束标志 |
+|---|---|---|
+| 图片/压缩包 | InputStream/OutputStream | read()==-1 |
+| UTF-8 文本 | Reader/Writer | read()==-1 |
+| 按行读文本 | BufferedReader | readLine()==null |
+| 键盘整数 | Scanner | hasNextInt() |
+
 ## 跟做和独立练习（自编，先不看附录）
 
 ### 8-A 跟做题：FileReport [CH08-03]
@@ -1751,79 +4540,458 @@ data/missing.txt
 IO_ERROR
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　先复制一个空文件，再读含空行的文本。说出两种结束标志。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch9"></a>
 # 第 9 章 Java 多线程
 
-## 本章要会写什么
 会用 Thread/Runnable 创建线程，用 join 等待，理解生命周期、调度以及共享数据竞态；可用 synchronized 保证计数正确。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec9_1"></a>
+## 9.1 为什么使用多线程
 
-### 9.1 为什么使用多线程；9.2 线程的概念
-进程是资源单位，线程是执行路径；并发指交替推进，并行指同时执行。共享堆中对象，线程各有栈。
+多个任务可以交给不同线程推进。主线程需要结果时用 join 等待工作线程结束，避免把“已经启动”误认为“已经算完”。
 
-```java
-Thread t=new Thread(() -> System.out.println("work"));
-```
-
-### 9.3 线程的创建
-继承 Thread 重写 run；或实现 Runnable 并传给 Thread。start 创建执行线程，直接 run 仅调用普通方法；同一 Thread 只能 start 一次。
+**示例**　S9_1.java
 
 ```java
-Thread t=new Thread(new Runnable(){public void run(){System.out.println("work");}});
-t.start();
+public class S9_1 {
+    public static void main(String[] args) throws Exception {
+        int[] result = new int[2];
+        Thread a = new Thread(() -> result[0] = 2 + 3);
+        Thread b = new Thread(() -> result[1] = 4 + 5);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(result[0] + result[1]);
+    }
+}
 ```
 
-### 9.4 线程的生命周期及调度
-NEW→RUNNABLE→TERMINATED，中间可能 BLOCKED、WAITING、TIMED_WAITING；sleep 让当前线程暂时休眠不释放已持有锁，join 等待目标线程结束；优先级仅提示，不能保证顺序；InterruptedException 应传播或恢复中断标记。
+**输出**　`14`
+
+先启动两个任务再等待。若启动 a 后立即等待 a，结束后才启动 b，两个工作任务就不能重叠执行。
+
+<a id="sec9_2"></a>
+## 9.2 线程的概念
+
+线程是执行路径。Thread.currentThread() 取得正在执行这段代码的线程，getName() 返回它的名字。多个线程可以共享对象，但各自有独立的方法调用栈。
+
+**示例**　S9_2.java
 
 ```java
-t.start();
-t.join(); // 所在方法声明 throws InterruptedException
+public class S9_2 {
+    public static void main(String[] args) throws Exception {
+        Runnable who = () -> System.out.println(Thread.currentThread().getName());
+        Thread t = new Thread(who, "worker");
+        t.start();
+        t.join();
+    }
+}
 ```
 
-### 9.5 多线程互斥与同步
-count++ 是读改写，非原子操作；synchronized 锁同一对象，使共享状态互斥更新，并保证可见性。实例同步方法锁 this，静态同步方法锁类对象。wait/notifyAll 必须持有同一监视器，wait 释放监视器，通常使用 while 检查条件。
+**输出**　`worker`
+
+线程名只是标识。两个线程即使同名也是两个实例，不能用名字判断是否共享同一把锁。
+
+<a id="sec9_3"></a>
+## 9.3 线程的创建
+
+把任务和线程分开看。run 描述该做什么，start 才启动一条新执行路径。一个 Thread 对象只能 start 一次，重复调用会抛 IllegalThreadStateException。
+
+**示例**　S9_3.java
 
 ```java
-class Counter { private int value; synchronized void inc(){value++;} synchronized int get(){return value;} }
+public class S9_3 {
+    public static void main(String[] args) throws Exception {
+        Thread t = new Thread(() -> System.out.println(Thread.currentThread().getName()), "job");
+        t.run();
+        t.start();
+        t.join();
+    }
+}
 ```
 
-### 9.6 多线程实训任务
-避免多个锁循环等待导致死锁；固定加锁顺序。线程输出顺序通常不确定；测试应核对最终不变量而非偶然顺序。
+**输出**　`main / job`
+
+在命令行运行时，第一次只是 main 调用普通方法，第二次由 job 执行。直接调用 run 不会消耗启动机会。
+
+<a id="sec9_3_1"></a>
+### 9.3.1 继承 Thread 创建线程
+
+继承 Thread 时重写 public void run()，再构造子类实例并 start。run 中通过 this 或直接调用 getName 访问当前线程对象的属性。
+
+**示例**　S9_3_1.java
 
 ```java
-synchronized(lock){ /* 共享状态的短操作 */ }
+public class S9_3_1 {
+    public static void main(String[] args) throws Exception {
+        class Worker extends Thread {
+            Worker(String name) { super(name); }
+            @Override public void run() { System.out.println(getName() + " done"); }
+        }
+        Worker w = new Worker("T1");
+        w.start();
+        w.join();
+    }
+}
 ```
 
-### 9.3.1–9.3.4 创建线程的四种写法
-Thread 子类重写 run() 后 start；Runnable 分离任务与线程对象，适合共享数据；Timer 用 TimerTask.run 和 schedule(task,delay,period)，任务结束 cancel；ExecutorService 用 Executors.newFixedThreadPool(n)、submit(Runnable)、Future.get、shutdown。不要在同一线程上重复 start。先启动再 join。
+**输出**　`T1 done`
 
-### 9.4.1–9.4.4 状态和终止
-NEW → RUNNABLE → TERMINATED；等待监视器 BLOCKED，Object.wait 或无期限 join 为 WAITING，sleep 或定时等待 TIMED_WAITING。优先级 1–10 只是提示。interrupt 是请求，中断 sleep 会抛 InterruptedException；计算循环定期检查 isInterrupted()，退出 run 后才真正终止。TimerInterrupt 可观察 TICK→STOP→END。
+如果误写 run(int n)，启动时不会调用它。加上 @Override 可提前发现签名错误。
 
-### 9.5.1–9.5.3 互斥、同步与显式锁
-互斥保护临界区，同步协调先后（join / wait-notify）。count++ 实际读→计算→写；两个线程若读同一旧值就丢一次更新。两线程共享相同 lock 对象才生效。ReentrantLock.lock 后在 finally unlock；wait 必须在持有对象监视器时调用，while 检查条件避免误唤醒。9.6 实训用 TicketSystem 和 PoolLockDemo，反复检查售票数、程序退出，不严格判定各窗口顺序。
+<a id="sec9_3_2"></a>
+### 9.3.2 实现接口 Runnable 创建线程
 
-### 易混概念对照
-| 方法 | 作用 |
-|---|---|
-| start() | 新线程执行 run |
-| run() | 普通调用，不启动新线程 |
-| sleep(ms) | 当前线程休眠，不释放锁 |
-| join() | 等目标线程结束 |
-| wait() | 在持有监视器时等待并释放该锁 |
+实现 Runnable 后把任务对象传给 Thread 构造器。同一个任务可以交给多个线程，若任务有可变字段，需额外考虑共享访问。
 
-## 完整例题（自编）
-### CounterDemo [CH09-01]
+**示例**　S9_3_2.java
+
+```java
+public class S9_3_2 {
+    public static void main(String[] args) throws Exception {
+        class Job implements Runnable {
+            public void run() { System.out.println("work"); }
+        }
+        Runnable job = new Job();
+        Thread a = new Thread(job), b = new Thread(job);
+        a.start(); b.start();
+        a.join(); b.join();
+    }
+}
+```
+
+**输出**　`work / work`
+
+输出两次说明两条线程都执行了任务，无法仅从内容判断哪条先执行。可给线程命名观察。
+
+**完整实操　ThreadMini [CH09-02]**
+
+观察 start 与 join：输出 A 与 B 顺序可能变化，但 END 一定最后。
+
+- 文件：[ch09/ThreadMini.java](ch09/ThreadMini.java)；工作目录：`ch09`；入口：`ThreadMini`。
+- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
+- 编译：`javac -encoding UTF-8 -d . ThreadMini.java`；运行：`java ThreadMini`。
+
+```java
+public class ThreadMini {
+    public static void main(String[] args)throws InterruptedException{
+        Thread a=new Thread(()->System.out.println("A"));
+        Thread b=new Thread(()->System.out.println("B"));
+        a.start();b.start();a.join();b.join();System.out.println("END");
+    }
+}
+```
+
+预期：A 与 B 各出现一行（顺序可变），最后一行固定 END。
+
+<a id="sec9_3_3"></a>
+### 9.3.3 使用 Timer 创建线程
+
+Timer 负责调度，TimerTask 的 run 写任务内容。schedule(task,delay) 延迟执行一次，再加 period 参数可重复执行，单位都是毫秒。使用后记得 cancel。
+
+**示例**　S9_3_3.java
+
+```java
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.concurrent.CountDownLatch;
+
+public class S9_3_3 {
+    public static void main(String[] args) throws Exception {
+        Timer timer = new Timer();
+        CountDownLatch done = new CountDownLatch(1);
+        try {
+            timer.schedule(new TimerTask() {
+                public void run() {
+                    System.out.println("tick");
+                    done.countDown();
+                }
+            }, 10);
+            done.await();
+        } finally {
+            timer.cancel();
+        }
+    }
+}
+```
+
+**输出**　`tick`
+
+主线程在 await 等待，任务调用 countDown 后才取消计时器。若安排后立刻 cancel，任务可能还没执行。
+
+<a id="sec9_3_4"></a>
+### 9.3.4 实用案例：使用线程池创建线程
+
+线程池复用工作线程。execute 只提交任务，submit 可返回 Future。get 等到结果可用，shutdown 停止接收新任务并允许已提交任务完成。
+
+**示例**　S9_3_4.java
+
+```java
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class S9_3_4 {
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<Integer> a = pool.submit(() -> 2 * 3);
+            Future<Integer> b = pool.submit(() -> 4 * 5);
+            System.out.println(a.get() + b.get());
+        } finally {
+            pool.shutdown();
+        }
+    }
+}
+```
+
+**输出**　`26`
+
+先提交两个任务再取结果。若任务失败，get 会把失败报告给调用者。忘记关闭池可能导致程序迟迟不退出。
+
+<a id="sec9_4"></a>
+## 9.4 线程的生命周期及调度
+
+线程有 NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED 六种状态。getState 只反映采样瞬间。考试中用 start 前和 join 后的状态最容易验证。
+
+**示例**　S9_4.java
+
+```java
+public class S9_4 {
+    public static void main(String[] args) throws Exception {
+        Thread t = new Thread(() -> {});
+        System.out.println(t.getState());
+        t.start();
+        t.join();
+        System.out.println(t.getState());
+    }
+}
+```
+
+**输出**　`NEW / TERMINATED`
+
+刚 start 就查询时，短任务可能已经完成。RUNNABLE 同时涵盖有资格执行和正在执行。
+
+<a id="sec9_4_1"></a>
+### 9.4.1 线程生命周期
+
+竞争 synchronized 监视器可能进入 BLOCKED。不限时等待可进入 WAITING，sleep 或限时等待可进入 TIMED_WAITING。判断线程是否仍在运行期用 isAlive。
+
+**示例**　S9_4_1.java
+
+```java
+import java.util.concurrent.CountDownLatch;
+
+public class S9_4_1 {
+    public static void main(String[] args) throws Exception {
+        CountDownLatch gate = new CountDownLatch(1);
+        Thread t = new Thread(() -> {
+            try { gate.await(); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        t.start();
+        System.out.println(t.isAlive());
+        gate.countDown();
+        t.join();
+        System.out.println(t.isAlive());
+    }
+}
+```
+
+**输出**　`true / false`
+
+门闩未放行时线程无法结束。放行并等待结束后再检查，结果稳定为 false。
+
+<a id="sec9_4_2"></a>
+### 9.4.2 线程调度和优先级
+
+普通线程优先级范围为 1 至 10，用 setPriority 设置。优先级只是调度提示，不能保证先后。若 B 必须在 A 结束后启动，就用 join 表达依赖。
+
+**示例**　S9_4_2.java
+
+```java
+public class S9_4_2 {
+    public static void main(String[] args) throws Exception {
+        Thread a = new Thread(() -> System.out.println("A"));
+        Thread b = new Thread(() -> System.out.println("B"));
+        a.setPriority(Thread.MIN_PRIORITY);
+        b.setPriority(Thread.MAX_PRIORITY);
+        a.start(); a.join();
+        b.start(); b.join();
+    }
+}
+```
+
+**输出**　`A / B`
+
+B 优先级更高也会后输出，因为直到 A 结束后才启动。sleep 只暂停当前线程，而且不会释放已持有的监视器。
+
+<a id="sec9_4_3"></a>
+### 9.4.3 线程的终止
+
+interrupt 发出协作停止请求。阻塞中的 sleep、join 或 wait 可能抛 InterruptedException 并清除中断状态。捕获后可以恢复标志并退出任务。
+
+**示例**　S9_4_3.java
+
+```java
+public class S9_4_3 {
+    public static void main(String[] args) throws Exception {
+        Thread t = new Thread(() -> {
+            try {
+                Thread.sleep(60000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.out.println("stop");
+            }
+        });
+        t.start();
+        t.interrupt();
+        t.join();
+    }
+}
+```
+
+**输出**　`stop`
+
+即使请求在进入 sleep 前到达，sleep 也会检测到标志。捕获后不要无条件重进原来的无限循环。
+
+<a id="sec9_4_4"></a>
+### 9.4.4 实用案例：周期性检测中断结束线程
+
+计算密集型任务不会自动停下，要在循环中主动检查中断。isInterrupted 只查看标志，Thread.interrupted() 查看并清除当前线程的标志。
+
+**示例**　S9_4_4.java
+
+```java
+public class S9_4_4 {
+    public static void main(String[] args) throws Exception {
+        Thread t = new Thread(() -> {
+            long n = 0;
+            while (!Thread.currentThread().isInterrupted()) {
+                n++;
+            }
+            System.out.println("exit");
+        });
+        t.start();
+        t.interrupt();
+        t.join();
+    }
+}
+```
+
+**输出**　`exit`
+
+循环次数取决于调度，不要把某个固定次数当预期结果。只用 exit 核对线程已配合终止。
+
+**完整实操　TimerInterrupt（ch09） [CH09-06]**
+
+**任务：** 9.3.3、9.4.3–9.4.4：Timer 安排一次任务；中断一个等待的线程。
+
+**从零实现：** TimerTask.run 定义任务，schedule 指定毫秒延迟；完成后 cancel。Thread.sleep 被 interrupt 打断，catch 后结束 run，主线程 join。
+
+**边界和验收：** 中断是协作信号而不是直接杀死线程；不要使用已废弃 stop。
+
+**文件：** `ch09/TimerInterrupt.java`，在该目录执行 `javac -encoding UTF-8 TimerInterrupt.java`，再执行 `java TimerInterrupt`。
+
+输入：
+```text
+（无输入）
+```
+输出：
+```text
+TICK
+STOP
+END
+```
+
+```java
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.concurrent.CountDownLatch;
+public class TimerInterrupt {
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch done=new CountDownLatch(1);
+        Timer timer=new Timer();
+        timer.schedule(new TimerTask(){
+            public void run(){System.out.println("TICK");done.countDown();}
+        },50);
+        done.await();timer.cancel();
+        Thread t=new Thread(()->{
+            try{Thread.sleep(10000);}
+            catch(InterruptedException e){System.out.println("STOP");return;}
+        });
+        t.start();t.interrupt();t.join();
+        System.out.println("END");
+    }
+}
+```
+
+<a id="sec9_5"></a>
+## 9.5 多线程互斥与同步
+
+多个线程读写同一变量时，n++ 中的读、加、写可能交错。把整个更新放在同一个锁保护下，最后用 join 等待。仅把 n 改为 volatile 无法让复合操作自动成为原子操作。
+
+**示例**　S9_5.java
+
+```java
+public class S9_5 {
+    static int n;
+    static synchronized void add() { n++; }
+    public static void main(String[] args) throws Exception {
+        Runnable job = () -> {
+            for (int i = 0; i < 1000; i++) add();
+        };
+        Thread a = new Thread(job), b = new Thread(job);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(n);
+    }
+}
+```
+
+**输出**　`2000`
+
+静态同步方法锁住对应的 Class 对象。join 处理何时读取结果，锁处理更新时会不会互相覆盖。
+
+<a id="sec9_5_1"></a>
+### 9.5.1 线程的互斥
+
+实例同步方法锁住 this，synchronized(lock) 锁住括号内对象。检查库存和扣减必须在同一临界区内，所有售票线程要使用同一锁对象。
+
+**示例**　S9_5_1.java
+
+```java
+public class S9_5_1 {
+    static class Stock {
+        private int left = 1;
+        private final Object lock = new Object();
+        void sell() {
+            synchronized (lock) {
+                if (left > 0) left--;
+            }
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Stock s = new Stock();
+        Thread a = new Thread(s::sell), b = new Thread(s::sell);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(s.left);
+    }
+}
+```
+
+**输出**　`0`
+
+只剩一件时，后进入的线程看到 0 就跳过。若每次调用都 new Object 作为锁，两个线程就无法互斥。
+
+**完整实操　CounterDemo [CH09-01]**
+
 **题目：** 输入非负整数 n（≤100000）；启动两个共享 Counter 的线程，每个加 n 次，等待结束后输出总数 2n。非法 INVALID。
 
 样例 1：输入
@@ -1885,28 +5053,75 @@ public class CounterDemo {
 
 **常见错误及修正：** new 两个 Counter 会分别计数；t.run() 不启动线程；没 join 可能提前打印；重复 start 会抛 IllegalThreadStateException。
 
-### 补充动手例题：ThreadMini [CH09-02]
-观察 start 与 join：输出 A 与 B 顺序可能变化，但 END 一定最后。
+<a id="sec9_5_2"></a>
+### 9.5.2 线程的同步
 
-- 文件：[ch09/ThreadMini.java](ch09/ThreadMini.java)；工作目录：`ch09`；入口：`ThreadMini`。
-- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
-- 编译：`javac -encoding UTF-8 -d . ThreadMini.java`；运行：`java ThreadMini`。
+wait 和 notifyAll 必须由持有同一监视器的线程调用。wait 释放该监视器，醒来后还要重新获得它。用 while 检查条件，防止醒来时条件仍不满足。
+
+**示例**　S9_5_2.java
 
 ```java
-public class ThreadMini {
-    public static void main(String[] args)throws InterruptedException{
-        Thread a=new Thread(()->System.out.println("A"));
-        Thread b=new Thread(()->System.out.println("B"));
-        a.start();b.start();a.join();b.join();System.out.println("END");
+public class S9_5_2 {
+    static class Box {
+        boolean ready;
+        synchronized void put() { ready = true; notifyAll(); }
+        synchronized void take() throws InterruptedException {
+            while (!ready) wait();
+            ready = false;
+            System.out.println("taken");
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Box box = new Box();
+        Thread t = new Thread(() -> {
+            try { box.take(); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        t.start();
+        box.put();
+        t.join();
     }
 }
 ```
 
-预期：A 与 B 各出现一行（顺序可变），最后一行固定 END。
+**输出**　`taken`
 
-## 本章强化实操
+若生产者先执行，ready 已为真，消费者就不等待。若消费者先执行，会释放锁等待生产者通知。
 
-### PoolLockDemo（ch09） [CH09-05]
+<a id="sec9_5_3"></a>
+### 9.5.3 实用案例：使用显式锁实现多线程互斥
+
+显式锁先 lock，再进入 try，最后在 finally 中 unlock。共享状态的所有修改要走同一把锁，异常或提前返回时也必须释放。
+
+**示例**　S9_5_3.java
+
+```java
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class S9_5_3 {
+    static final Lock lock = new ReentrantLock();
+    static int n;
+    static void add() {
+        lock.lock();
+        try { n++; }
+        finally { lock.unlock(); }
+    }
+    public static void main(String[] args) throws Exception {
+        Thread a = new Thread(S9_5_3::add);
+        Thread b = new Thread(S9_5_3::add);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(n);
+    }
+}
+```
+
+**输出**　`2`
+
+锁对象不能在 add 内临时创建。若去掉 finally，异常路径可能一直持有锁，其他线程就会卡住。
+
+**完整实操　PoolLockDemo（ch09） [CH09-05]**
 
 **任务：** 9.3.4、9.5.3：用线程池同时执行两个任务，显式锁保护计数。
 
@@ -1950,48 +5165,44 @@ public class PoolLockDemo {
 }
 ```
 
-### TimerInterrupt（ch09） [CH09-06]
+<a id="sec9_6"></a>
+## 9.6 多线程实训任务
 
-**任务：** 9.3.3、9.4.3–9.4.4：Timer 安排一次任务；中断一个等待的线程。
+售票实训要把“检查是否有票、扣一张、记一张销量”作为一次同步操作。返回 boolean 让两个工作线程在售罄时退出。
 
-**从零实现：** TimerTask.run 定义任务，schedule 指定毫秒延迟；完成后 cancel。Thread.sleep 被 interrupt 打断，catch 后结束 run，主线程 join。
-
-**边界和验收：** 中断是协作信号而不是直接杀死线程；不要使用已废弃 stop。
-
-**文件：** `ch09/TimerInterrupt.java`，在该目录执行 `javac -encoding UTF-8 TimerInterrupt.java`，再执行 `java TimerInterrupt`。
-
-输入：
-```text
-（无输入）
-```
-输出：
-```text
-TICK
-STOP
-END
-```
+**示例**　S9_6.java
 
 ```java
-import java.util.Timer;
-import java.util.TimerTask;
-import java.util.concurrent.CountDownLatch;
-public class TimerInterrupt {
-    public static void main(String[] args) throws InterruptedException {
-        CountDownLatch done=new CountDownLatch(1);
-        Timer timer=new Timer();
-        timer.schedule(new TimerTask(){
-            public void run(){System.out.println("TICK");done.countDown();}
-        },50);
-        done.await();timer.cancel();
-        Thread t=new Thread(()->{
-            try{Thread.sleep(10000);}
-            catch(InterruptedException e){System.out.println("STOP");return;}
-        });
-        t.start();t.interrupt();t.join();
-        System.out.println("END");
+public class S9_6 {
+    static int left = 5, sold;
+    static synchronized boolean sell() {
+        if (left == 0) return false;
+        left--; sold++;
+        return true;
+    }
+    public static void main(String[] args) throws Exception {
+        Runnable r = () -> { while (sell()) {} };
+        Thread a = new Thread(r), b = new Thread(r);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(sold + " " + left);
     }
 }
 ```
+
+**输出**　`5 0`
+
+检查 sold + left 始终等于初始票数。再试 0 张、1 张和三个售票线程，不能要求每个窗口都一定卖到票。
+
+## 易混概念对照
+
+| 方法 | 作用 |
+|---|---|
+| start() | 新线程执行 run |
+| run() | 普通调用，不启动新线程 |
+| sleep(ms) | 当前线程休眠，不释放锁 |
+| join() | 等目标线程结束 |
+| wait() | 在持有监视器时等待并释放该锁 |
 
 ## 跟做和独立练习（自编，先不看附录）
 
@@ -2037,138 +5248,377 @@ sold=20 left=0
 sold=0 left=0
 ```
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　把票数换成 1，让三个线程竞争，检查总销量、余票和结束条件。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="ch10"></a>
 # 第 10 章 GUI 程序设计
 
-## 本章要会写什么
 能从 main 创建 Swing 窗口；会用面板、组件、布局和监听器；构建 JTree 和 JTable 并响应选择；会区别 Swing 与 AWT。
 
-## 概念和速查模板
-下列短代码均为语法片段，需放入合适的类或方法后编译；不是独立 .java 文件。
+<a id="sec10_1"></a>
+## 10.1 为什么学习 GUI 程序设计
 
-### 10.1 为什么学习 GUI 程序设计
-图形界面以事件驱动交互，不是顺序读取控制台；用户点击、按键触发监听器。
+GUI 程序先建立组件、注册监听器，再让事件触发计算。Swing 组件通常在事件分派线程上操作。本章短例用 invokeAndWait 等界面操作完成，doClick 模拟用户点一次按钮。
 
-### 10.2 基于 Swing 的简单界面设计（10.2.1–10.2.4）
-Swing 顶层 JFrame，内容 JPanel；JLabel 显示，JTextField 输入，JButton 按钮，JCheckBox/JRadioButton 选择，JComboBox 下拉、JTextArea 多行。AWT 的 Frame、Button、TextField 是另一套组件；Swing 主要用轻量组件，JFrame 仍依赖原生窗口。
+**示例**　S10_1.java
 
 ```java
-JFrame f=new JFrame("Demo");
-f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-f.add(new JLabel("Hello")); f.pack(); f.setVisible(true);
-```
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
 
-### 10.3 界面布局（10.3.1–10.3.6）
-null 布局靠 setBounds 像素定位，不适应缩放；FlowLayout 从左到右自动换行；BorderLayout 北南东西中五区；GridLayout 等大小网格。可视化工具也会生成这些布局代码，考试优先手写。
-
-```java
-JPanel p=new JPanel(new GridLayout(2,2,5,5));
-p.add(new JLabel("Name")); p.add(new JTextField(10));
-f.add(p,BorderLayout.CENTER);
-```
-
-### 10.4 响应应用用户事件（10.4.1–10.4.4）
-事件源产生事件，监听器被回调。ActionListener 点击/回车；ItemListener 选项改变；MouseAdapter/KeyAdapter 按需重写；键盘需焦点。Swing 组件应在 EDT 创建或更新；耗时工作移出 EDT。
-
-```java
-button.addActionListener(e -> label.setText(field.getText()));
-field.addKeyListener(new java.awt.event.KeyAdapter(){public void keyPressed(java.awt.event.KeyEvent e){System.out.println(e.getKeyCode());}});
-```
-
-### 10.5 高级组件 JTree 和 JTable（10.5.1–10.5.3）
-JTree 显示层级节点，用 DefaultMutableTreeNode 建树、TreeSelectionListener 处理路径选择。JTable 显示行列，使用 DefaultTableModel 管理数据，JScrollPane 显示滚动条与表头。getSelectedRow() 无选择返回 -1。
-
-```java
-DefaultMutableTreeNode root=new DefaultMutableTreeNode("Root");
-root.add(new DefaultMutableTreeNode("Child"));
-JTree tree=new JTree(root);
-JTable table=new JTable(new Object[][]{{"Ada",90}},new String[]{"Name","Score"});
-```
-
-### 10.6 GUI 程序设计实训练习
-将窗口创建、组件布局和事件回调分成方法。先搭界面，后补校验和模型更新。注意 Swing 的 setVisible(true) 放最后。
-
-```java
-SwingUtilities.invokeLater(() -> create()); // create 是自行定义的静态方法
-```
-
-### 10.2.1–10.2.4 Swing 与 AWT
-JFrame 顶层窗口不能当普通子组件；JPanel 是常用容器。JLabel 显示信息；JButton 触发动作；JTextField 单行、JTextArea 多行；JCheckBox 可多选；JRadioButton 结合 ButtonGroup 实现互斥；JComboBox 选择一项；JScrollPane 包装可滚动组件。AWT 使用 Frame/Button 和 WindowAdapter，Swing 使用 JFrame/JButton 等轻量组件；两套不要随意混用。
-
-### 10.3.1–10.3.6 布局与可视化工具
-setLayout(null) 时必须为每项 setBounds(x,y,w,h)，窗口缩放不自动调整；FlowLayout 从左向右；BorderLayout 有五区，同区放多个先包 JPanel；GridLayout 等格排列。嵌套容器即可完成复杂界面。可视化工具（IDE GUI Designer）先拖容器再选择布局、组件及变量名，最后写事件；本复习以手写为准，不依赖插件。
-
-### 10.4.1–10.4.4 事件流程
-用户操作→事件对象→已注册监听器→更新模型/界面。按钮 addActionListener；鼠标 MouseAdapter/MouseMotionAdapter；键盘 KeyAdapter 需要焦点，requestFocusInWindow。重绘覆写 paintComponent 并调用 super，由 repaint 请求绘制，不宜保存 Graphics 引用。
-
-### 10.5.1–10.5.3 树和表
-DefaultMutableTreeNode 建父子节点，JTree 展开/选择节点。JTable 只是展示；DefaultTableModel 保存数据，addRow/removeRow，getSelectedRow=-1 表示未选；有排序时 convertRowIndexToModel 后删模型行。装入 JScrollPane。窗口创建和界面修改放在事件分派线程 EDT，耗时操作不能阻塞 EDT。10.6 实训：StudentTable。
-
-### 易混概念对照
-| 布局 | 适合场景 |
-|---|---|
-| FlowLayout | 一排按钮 |
-| BorderLayout | 顶部工具栏、中间内容、底部状态 |
-| GridLayout | 表单、计算器 |
-| null | 手动坐标；不推荐通用界面 |
-
-## 完整例题（自编）
-### ScoreGUI [CH10-01]
-**题目：** 窗口含姓名、分数输入框、添加按钮、状态标签和 JTable。合法姓名非空、整数分数0–100，点击添加后新增一行并显示 OK；非法显示 INVALID 且不新增。
-
-界面验收（需桌面环境）：
-1. 输入 Ada 和 80，点击 Add，表中新增 Ada、80，状态 OK。
-2. 输入空姓名或 101，点击 Add，状态 INVALID，行数不变。
-3. 关闭窗口，应退出程序。
-
-**拆解：** EDT 中创建 JFrame，表单 FlowLayout，中间 JScrollPane/JTable，底部状态；ActionListener 读取文本并校验，再 addRow。
-
-- 文件：[ch10/ScoreGUI.java](ch10/ScoreGUI.java)；工作目录：`ch10`；入口：`ScoreGUI`。
-- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
-- 编译：`javac -encoding UTF-8 -d . ScoreGUI.java`；运行：`java ScoreGUI`。
-
-```java
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-public class ScoreGUI {
-    static void create(){
-        JFrame f=new JFrame("Score");
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        JTextField name=new JTextField(8),score=new JTextField(5);
-        JButton add=new JButton("Add");JLabel status=new JLabel("Ready");
-        JPanel top=new JPanel(new FlowLayout());
-        top.add(new JLabel("Name"));top.add(name);top.add(new JLabel("Score"));top.add(score);top.add(add);
-        DefaultTableModel model=new DefaultTableModel(new String[]{"Name","Score"},0){
-            @Override public boolean isCellEditable(int row,int col){return false;}
-        };
-        add.addActionListener(e->{
-            try{
-                String n=name.getText().trim();int s=Integer.parseInt(score.getText().trim());
-                if(n.isEmpty()||s<0||s>100){status.setText("INVALID");return;}
-                model.addRow(new Object[]{n,s});status.setText("OK");
-            }catch(NumberFormatException ex){status.setText("INVALID");}
+public class S10_1 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JButton button = new JButton("OK");
+            JLabel result = new JLabel("wait");
+            button.addActionListener(e -> result.setText("done"));
+            System.out.println(result.getText());
+            button.doClick();
+            System.out.println(result.getText());
         });
-        f.add(top,BorderLayout.NORTH);
-        f.add(new JScrollPane(new JTable(model)),BorderLayout.CENTER);
-        f.add(status,BorderLayout.SOUTH);f.setSize(460,300);f.setLocationRelativeTo(null);f.setVisible(true);
     }
-    public static void main(String[] args){SwingUtilities.invokeLater(ScoreGUI::create);}
 }
 ```
 
-**关键代码为什么这样写：** DefaultTableModel 管理行数据；尝试 parseInt 并捕获 NumberFormatException；setDefaultCloseOperation 保证关闭窗口退出。
+**输出**　`wait / done`
 
-**常见错误及修正：** 组件被覆盖通常是 BorderLayout 同一区加入两次；忘记 addActionListener 导致按钮没反应；直接调用监听器而非注册；JTable 不放 JScrollPane 时表头可能不显示。
+创建监听器时标签仍是 wait，点击后才变成 done。短例在控制台核对组件状态，完整窗口见后续实操。
 
-### 补充动手例题：LayoutMini [CH10-02]
+<a id="sec10_2"></a>
+## 10.2 基于 Swing 的简单界面设计
+
+Swing 窗口常按“创建 JFrame、设置关闭方式、安装内容面板、pack、显示”组织。下面先拼好内容面板，再用 show 方法打开窗口。无显示环境只核对组件数量。
+
+**示例**　S10_2.java
+
+```java
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class S10_2 {
+    static void show(JPanel p) {
+        JFrame f = new JFrame("Demo");
+        f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        f.setContentPane(p);
+        f.pack();
+        f.setVisible(true);
+    }
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel();
+            p.add(new JLabel("Name"));
+            p.add(new JTextField(8));
+            System.out.println(p.getComponentCount());
+            if (!java.awt.GraphicsEnvironment.isHeadless()) show(p);
+        });
+    }
+}
+```
+
+**输出**　`2`
+
+桌面运行会看到标签和输入框。pack 根据首选大小安排窗口，放到 add 之后调用。关闭窗口后再运行下一题。
+
+<a id="sec10_2_1"></a>
+### 10.2.1 Swing 简介
+
+SwingUtilities.invokeLater 将任务排到事件分派线程，调用者不用等它完成。invokeAndWait 会等待，不能在事件分派线程里再次调用。耗时读写应移出界面回调。
+
+**示例**　S10_2_1.java
+
+```java
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
+
+public class S10_2_1 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JLabel label = new JLabel("OK");
+            System.out.println(SwingUtilities.isEventDispatchThread());
+            System.out.println(label.getText());
+        });
+    }
+}
+```
+
+**输出**　`true / OK`
+
+打印 true 表示组件在事件分派线程中操作。若按钮事件里长时间 sleep，重绘和其他点击也会被阻塞。
+
+<a id="sec10_2_2"></a>
+### 10.2.2 Swing 的类层次结构
+
+组件共同基类是 Component，能容纳其他组件的类为 Container。JPanel、JButton 等属于 JComponent 分支，顶层 JFrame 属于窗口分支。用父类型变量可统一做可见性等操作。
+
+**示例**　S10_2_2.java
+
+```java
+import java.awt.Component;
+import java.awt.Container;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_2_2 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Container host = new JPanel();
+            Component child = new JButton("Save");
+            host.add(child);
+            child.setEnabled(false);
+            System.out.println(child.getParent() == host);
+            System.out.println(child.isEnabled());
+        });
+    }
+}
+```
+
+**输出**　`true / false`
+
+父容器关系由 add 建立。若要调用按钮独有的 doClick，需要 JButton 类型的引用。
+
+<a id="sec10_2_3"></a>
+### 10.2.3 常见 GUI 组件
+
+文本框用 getText 读字符串，复选框用 isSelected 取布尔值，下拉框用 getSelectedItem 取选中项。标签或文本区用 setText 更新。
+
+**示例**　S10_2_3.java
+
+```java
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class S10_2_3 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JTextField name = new JTextField(" Li ");
+            JCheckBox ok = new JCheckBox("pass", true);
+            JComboBox<String> box = new JComboBox<>(new String[]{"A","B"});
+            box.setSelectedIndex(1);
+            JLabel result = new JLabel();
+            if (ok.isSelected()) result.setText(name.getText().trim() + box.getSelectedItem());
+            System.out.println(result.getText());
+        });
+    }
+}
+```
+
+**输出**　`LiB`
+
+下标 1 选中第二项。输入框的列数只影响首选宽度，无法限制可输入的字符数量。
+
+<a id="sec10_2_4"></a>
+### 10.2.4 基于 AWT 的 GUI 程序
+
+AWT 使用 Frame、Panel 和 Button。窗口关闭事件可由 WindowAdapter 只重写 windowClosing，在回调里调用 dispose。示例由 AWT 事件队列安排创建窗口。
+
+**示例**　S10_2_4.java
+
+```java
+import java.awt.Button;
+import java.awt.FlowLayout;
+import java.awt.Frame;
+import java.awt.Panel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
+public class S10_2_4 {
+    public static void main(String[] args) throws Exception {
+        Panel p = new Panel(new FlowLayout());
+        System.out.println(p.getComponentCount());
+        if (!java.awt.GraphicsEnvironment.isHeadless()) {
+            java.awt.EventQueue.invokeLater(() -> {
+                Frame f = new Frame("AWT");
+                p.add(new Button("OK"));
+                f.add(p);
+                f.addWindowListener(new WindowAdapter() {
+                    @Override public void windowClosing(WindowEvent e) { f.dispose(); }
+                });
+                f.pack();
+                f.setVisible(true);
+            });
+        }
+    }
+}
+```
+
+**输出**　`0`
+
+控制台先显示空面板的组件数。桌面运行时随后会看到 OK 按钮，点击窗口关闭图标释放窗口。
+
+<a id="sec10_3"></a>
+## 10.3 界面布局
+
+布局管理器根据父容器可用空间安排子组件。JPanel 默认 FlowLayout，JFrame 内容面板常用 BorderLayout。容器嵌套能把大区域拆成独立的小区域。
+
+**示例**　S10_3.java
+
+```java
+import java.awt.BorderLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_3 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel outer = new JPanel(new BorderLayout());
+            JPanel buttons = new JPanel();
+            buttons.add(new JButton("A"));
+            buttons.add(new JButton("B"));
+            outer.add(buttons, BorderLayout.SOUTH);
+            System.out.println(outer.getComponentCount() + " " + buttons.getComponentCount());
+        });
+    }
+}
+```
+
+**输出**　`1 2`
+
+外层只有一个子面板，两个按钮在内层。想让两个按钮同时位于南区，应把整个面板加到南区。
+
+<a id="sec10_3_1"></a>
+### 10.3.1 无布局管理器布局
+
+setLayout(null) 关闭自动布局。每个组件都要用 setBounds(x,y,width,height) 指定左上角坐标和宽高。坐标相对于父容器，向右为正 x，向下为正 y。
+
+**示例**　S10_3_1.java
+
+```java
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_3_1 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel(null);
+            JButton b = new JButton("OK");
+            b.setBounds(20, 10, 80, 30);
+            p.add(b);
+            System.out.println(b.getX() + " " + b.getWidth());
+        });
+    }
+}
+```
+
+**输出**　`20 80`
+
+无布局时忘记设置大小可能导致按钮不可见。缩放窗口后坐标不会自动适配，固定坐标题再采用这种方法。
+
+<a id="sec10_3_2"></a>
+### 10.3.2 FlowLayout
+
+FlowLayout 按添加顺序排列组件，宽度不足时换行。构造器三个参数依次是对齐方式、水平间距、垂直间距。
+
+**示例**　S10_3_2.java
+
+```java
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_3_2 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 8));
+            p.setSize(120, 100);
+            for (int i = 0; i < 2; i++) {
+                JButton b = new JButton("OK");
+                b.setPreferredSize(new Dimension(70, 25));
+                p.add(b);
+            }
+            p.doLayout();
+            System.out.println(p.getComponent(1).getY() > p.getComponent(0).getY());
+        });
+    }
+}
+```
+
+**输出**　`true`
+
+两个按钮合计需要 140 像素，容器只有 120 像素。把宽度改成 200，再运行就会得到 false。
+
+<a id="sec10_3_3"></a>
+### 10.3.3 BorderLayout
+
+BorderLayout 将空间分成 NORTH、SOUTH、EAST、WEST、CENTER。add 的第二个参数指出区域，省略时默认放入中央。中央获得其余空间。
+
+**示例**　S10_3_3.java
+
+```java
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_3_3 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel(new BorderLayout());
+            JLabel top = new JLabel("Title");
+            top.setPreferredSize(new Dimension(100, 20));
+            p.add(top, BorderLayout.NORTH);
+            JPanel center = new JPanel();
+            p.add(center, BorderLayout.CENTER);
+            p.setSize(200, 120); p.doLayout();
+            System.out.println(center.getHeight());
+        });
+    }
+}
+```
+
+**输出**　`100`
+
+顶部占 20，高度余下 100。相同区域连续添加时，布局管理器只会按最后登记的组件安排该区域。
+
+<a id="sec10_3_4"></a>
+### 10.3.4 GridLayout
+
+GridLayout(rows,cols,hgap,vgap) 生成等尺寸格子，按添加顺序放入。固定行数非零时列数按实际组件数重新计算。要固定两列可写 0 行、2 列。
+
+**示例**　S10_3_4.java
+
+```java
+import java.awt.Component;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_3_4 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel(new GridLayout(0, 2, 4, 2));
+            for (int i = 0; i < 4; i++) p.add(new JButton("" + i));
+            p.setSize(204, 82); p.doLayout();
+            Component c = p.getComponent(3);
+            System.out.println(c.getWidth() + " " + c.getHeight());
+        });
+    }
+}
+```
+
+**输出**　`100 40`
+
+水平方向减去 4 再除以 2，竖直方向减去 2 再除以 2。行列不能同时设为 0。
+
+**完整实操　LayoutMini [CH10-02]**
+
 观察 GridLayout：窗口内 2×2 四个按钮；单击任意按钮将其文字改为 Clicked。改变窗口尺寸仍保持等宽等高。
 
 - 文件：[ch10/LayoutMini.java](ch10/LayoutMini.java)；工作目录：`ch10`；入口：`LayoutMini`。
@@ -2193,9 +5643,256 @@ public class LayoutMini {
 1. 点击 B2，文字变为 Clicked。
 2. 调整窗口大小，四格等大小。
 
-## 本章强化实操
+<a id="sec10_3_5"></a>
+### 10.3.5 利用可视化工具进行布局
 
-### DrawPanel（ch10） [CH10-05]
+可视化设计时先选父面板的布局，再拖入标签和输入框，设置列数、文本和变量名。切回源码检查创建顺序、父容器和约束。以下是两列姓名表单应有的等价代码。
+
+**示例**　S10_3_5.java
+
+```java
+import java.awt.GridLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class S10_3_5 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel form = new JPanel();
+            form.setLayout(new GridLayout(1, 2));
+            JTextField nameField = new JTextField(10);
+            form.add(new JLabel("Name"));
+            form.add(nameField);
+            System.out.println(nameField.getParent() == form);
+            System.out.println(nameField.getColumns());
+        });
+    }
+}
+```
+
+**输出**　`true / 10`
+
+若预览中输入框跑到其他区域，先看组件树的父节点。没有设计器时也能按这几行手写相同布局。
+
+<a id="sec10_3_6"></a>
+### 10.3.6 实用案例：布局复杂界面
+
+复杂界面先画分区。顶栏放搜索框和按钮，中间放可滚动文本区，底部放结果标签。顶栏单独使用流式布局，最外层使用边界布局。
+
+**示例**　S10_3_6.java
+
+```java
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class S10_3_6 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel root = new JPanel(new BorderLayout());
+            JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+            bar.add(new JTextField(10));
+            bar.add(new JButton("Find"));
+            root.add(bar, BorderLayout.NORTH);
+            root.add(new JScrollPane(new JTextArea(4, 18)), BorderLayout.CENTER);
+            root.add(new JLabel("Ready"), BorderLayout.SOUTH);
+            System.out.println(root.getComponentCount() + " " + bar.getComponentCount());
+        });
+    }
+}
+```
+
+**输出**　`3 2`
+
+外层三个区域，顶栏两个控件。把 root 交给前面窗口例子的 show 方法，就能观察缩放效果。
+
+<a id="sec10_4"></a>
+## 10.4 响应用户事件
+
+事件处理有三个角色。按钮是事件源，点击会生成事件对象，监听器负责执行回调。注册动作只建立关联，事件到来时才执行回调体。
+
+**示例**　S10_4.java
+
+```java
+import javax.swing.JButton;
+import javax.swing.SwingUtilities;
+
+public class S10_4 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JButton b = new JButton("Go");
+            b.addActionListener(e -> System.out.println(e.getSource() == b));
+            b.doClick();
+        });
+    }
+}
+```
+
+**输出**　`true`
+
+getSource 返回事件源。多个按钮共享监听器时，可以据此判断哪个按钮触发了操作。
+
+<a id="sec10_4_1"></a>
+### 10.4.1 事件处理的基本过程
+
+按钮事件的典型顺序是读取输入、转换类型、计算、写回标签。把 getText 放在回调里，才能拿到点击瞬间的最新内容。
+
+**示例**　S10_4_1.java
+
+```java
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class S10_4_1 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JTextField t = new JTextField("2");
+            JLabel result = new JLabel();
+            JButton b = new JButton("Double");
+            b.addActionListener(e -> {
+                int n = Integer.parseInt(t.getText().trim());
+                result.setText(String.valueOf(n * 2));
+            });
+            t.setText("7");
+            b.doClick();
+            System.out.println(result.getText());
+        });
+    }
+}
+```
+
+**输出**　`14`
+
+若在注册之前就把文本保存为 2，结果会一直是 4。真实输入还要在回调内捕获转换异常。
+
+<a id="sec10_4_2"></a>
+### 10.4.2 常用事件与事件监听器类
+
+按钮点击或文本框按回车可用 ActionListener，复选状态变化可用 ItemListener。一个监听器能注册到多个事件源，监听方法名要与事件类型匹配。
+
+**示例**　S10_4_2.java
+
+```java
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.SwingUtilities;
+
+public class S10_4_2 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JButton a = new JButton("A"), b = new JButton("B");
+            ActionListener listener = e -> System.out.println(e.getActionCommand());
+            a.addActionListener(listener); b.addActionListener(listener);
+            JCheckBox c = new JCheckBox("OK");
+            c.addItemListener(e -> System.out.println(c.isSelected()));
+            b.doClick(); c.setSelected(true);
+        });
+    }
+}
+```
+
+**输出**　`B / true`
+
+按钮默认动作命令取自按钮文字。复选框从未选变成已选才产生本次状态变化。
+
+<a id="sec10_4_3"></a>
+### 10.4.3 键盘与鼠标事件
+
+鼠标按下用 MouseAdapter 的 mousePressed，键盘按下用 KeyAdapter 的 keyPressed。键盘事件需要组件可获得焦点并实际持有焦点。这里直接调用回调，用构造的事件检查逻辑。
+
+**示例**　S10_4_3.java
+
+```java
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_4_3 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel p = new JPanel();
+            p.setFocusable(true);
+            MouseAdapter m = new MouseAdapter() {
+                public void mousePressed(MouseEvent e) { System.out.println(e.getX()); }
+            };
+            KeyAdapter k = new KeyAdapter() {
+                public void keyPressed(KeyEvent e) { System.out.println(e.getKeyCode() == KeyEvent.VK_ESCAPE); }
+            };
+            p.addMouseListener(m); p.addKeyListener(k);
+            m.mousePressed(new MouseEvent(p, MouseEvent.MOUSE_PRESSED, 0, 0, 8, 9, 1, false));
+            k.keyPressed(new KeyEvent(p, KeyEvent.KEY_PRESSED, 0, 0, KeyEvent.VK_ESCAPE, ' '));
+        });
+    }
+}
+```
+
+**输出**　`8 / true`
+
+坐标相对于事件源。实际窗口先显示再 requestFocusInWindow。直接调用回调只能验证处理逻辑，不能验证焦点是否送达。
+
+<a id="sec10_4_4"></a>
+### 10.4.4 实用案例：用鼠标绘图
+
+绘图时把鼠标位置保存成数据，改变数据后调用 repaint。重写 paintComponent，先调用父类清理背景，再根据已保存的数据重画。拖动要注册鼠标移动监听器。
+
+**示例**　S10_4_4.java
+
+```java
+import java.awt.Graphics;
+import java.awt.Point;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class S10_4_4 {
+    static class Pad extends JPanel {
+        List<Point> dots = new ArrayList<>();
+        Pad() {
+            addMouseMotionListener(new MouseMotionAdapter() {
+                public void mouseDragged(MouseEvent e) {
+                    dots.add(e.getPoint());
+                    repaint();
+                }
+            });
+        }
+        @Override protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            for (Point p : dots) g.fillOval(p.x, p.y, 4, 4);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Pad p = new Pad();
+            MouseEvent event = new MouseEvent(p, MouseEvent.MOUSE_DRAGGED, 0, 0, 5, 6, 0, false);
+            p.dispatchEvent(event);
+            System.out.println(p.dots.size());
+        });
+    }
+}
+```
+
+**输出**　`1`
+
+模拟拖动留下一个点。完整窗口练习中拖出图形后遮挡再恢复，图形应仍在。只用 getGraphics 临时画点会在重绘后消失。
+
+**完整实操　DrawPanel（ch10） [CH10-05]**
 
 **任务：** 10.4.3–10.4.4：窗口布局 [中央画板]；拖动鼠标画点，ESC 清空。
 
@@ -2243,6 +5940,232 @@ public class DrawPanel extends JPanel {
 }
 ```
 
+<a id="sec10_5"></a>
+## 10.5 高级组件 JTree 和 JTable
+
+树表达父子关系，表表达行列记录。先建立数据模型，再交给组件显示。内容较大时把组件包进 JScrollPane，放到对应面板。
+
+**示例**　S10_5.java
+
+```java
+import java.awt.GridLayout;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTree;
+import javax.swing.SwingUtilities;
+import javax.swing.tree.DefaultMutableTreeNode;
+
+public class S10_5 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JTree tree = new JTree(new DefaultMutableTreeNode("Class"));
+            JTable table = new JTable(2, 3);
+            JPanel p = new JPanel(new GridLayout(1, 2));
+            p.add(new JScrollPane(tree));
+            p.add(new JScrollPane(table));
+            System.out.println(tree.getModel().getRoot() + " " + table.getColumnCount());
+        });
+    }
+}
+```
+
+**输出**　`Class 3`
+
+树只有一个根节点，表有两行三列。显示表头时通常把 JTable 放入滚动面板。
+
+<a id="sec10_5_1"></a>
+### 10.5.1 JTree 组件
+
+用 DefaultMutableTreeNode 创建节点，父节点调用 add 添加孩子，再把根交给 JTree。选择发生变化时，通过 getLastSelectedPathComponent 取得当前节点并检查 null。
+
+**示例**　S10_5_1.java
+
+```java
+import javax.swing.JTree;
+import javax.swing.SwingUtilities;
+import javax.swing.tree.DefaultMutableTreeNode;
+
+public class S10_5_1 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            DefaultMutableTreeNode root = new DefaultMutableTreeNode("CS");
+            root.add(new DefaultMutableTreeNode("Java"));
+            JTree tree = new JTree(root);
+            tree.addTreeSelectionListener(e -> {
+                Object n = tree.getLastSelectedPathComponent();
+                if (n != null) System.out.println(n);
+            });
+            tree.expandRow(0);
+            tree.setSelectionRow(1);
+        });
+    }
+}
+```
+
+**输出**　`Java`
+
+第 0 行是根，展开后第 1 行才是孩子。动态增加节点时可使用 DefaultTreeModel.insertNodeInto，让视图得到通知。
+
+<a id="sec10_5_2"></a>
+### 10.5.2 JTable 组件
+
+JTable 显示二维数据，行列下标都从 0 开始。getValueAt(row,column) 返回 Object，setValueAt(value,row,column) 把新值放在第一个参数。
+
+**示例**　S10_5_2.java
+
+```java
+import javax.swing.JTable;
+import javax.swing.SwingUtilities;
+
+public class S10_5_2 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Object[][] rows = {{"Li", 80}, {"An", 75}};
+            String[] cols = {"Name", "Score"};
+            JTable t = new JTable(rows, cols);
+            t.setValueAt(90, 1, 1);
+            System.out.println(t.getValueAt(1, 0) + " " + t.getValueAt(1, 1));
+        });
+    }
+}
+```
+
+**输出**　`An 90`
+
+改的是第二行第二列。默认模型允许编辑，若分数来自可编辑单元格，先核对实际类型再转换。
+
+<a id="sec10_5_3"></a>
+### 10.5.3 实用案例：动态表格
+
+动态增删行用 DefaultTableModel。addRow 接收一行数据，removeRow 接收模型下标。getSelectedRow 在未选中时返回 -1，启用排序后还要把视图行号转换成模型行号。
+
+**示例**　S10_5_3.java
+
+```java
+import javax.swing.JTable;
+import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
+
+public class S10_5_3 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            DefaultTableModel m = new DefaultTableModel(new Object[]{"Name"}, 0);
+            JTable t = new JTable(m);
+            m.addRow(new Object[]{"Li"});
+            m.addRow(new Object[]{"An"});
+            t.setRowSelectionInterval(0, 0);
+            int row = t.getSelectedRow();
+            if (row >= 0) m.removeRow(t.convertRowIndexToModel(row));
+            System.out.println(m.getRowCount() + " " + m.getValueAt(0, 0));
+        });
+    }
+}
+```
+
+**输出**　`1 An`
+
+去掉选中行的语句后，条件不成立，表中保留两行。多行删除应先转换成模型下标，再按从大到小的顺序删除。
+
+**完整实操　ScoreGUI [CH10-01]**
+
+**题目：** 窗口含姓名、分数输入框、添加按钮、状态标签和 JTable。合法姓名非空、整数分数0–100，点击添加后新增一行并显示 OK；非法显示 INVALID 且不新增。
+
+界面验收（需桌面环境）：
+1. 输入 Ada 和 80，点击 Add，表中新增 Ada、80，状态 OK。
+2. 输入空姓名或 101，点击 Add，状态 INVALID，行数不变。
+3. 关闭窗口，应退出程序。
+
+**拆解：** EDT 中创建 JFrame，表单 FlowLayout，中间 JScrollPane/JTable，底部状态；ActionListener 读取文本并校验，再 addRow。
+
+- 文件：[ch10/ScoreGUI.java](ch10/ScoreGUI.java)；工作目录：`ch10`；入口：`ScoreGUI`。
+- import：完整源码顶部已列出所需导入（无 import 时无需额外类库）。
+- 编译：`javac -encoding UTF-8 -d . ScoreGUI.java`；运行：`java ScoreGUI`。
+
+```java
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+public class ScoreGUI {
+    static void create(){
+        JFrame f=new JFrame("Score");
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        JTextField name=new JTextField(8),score=new JTextField(5);
+        JButton add=new JButton("Add");JLabel status=new JLabel("Ready");
+        JPanel top=new JPanel(new FlowLayout());
+        top.add(new JLabel("Name"));top.add(name);top.add(new JLabel("Score"));top.add(score);top.add(add);
+        DefaultTableModel model=new DefaultTableModel(new String[]{"Name","Score"},0){
+            @Override public boolean isCellEditable(int row,int col){return false;}
+        };
+        add.addActionListener(e->{
+            try{
+                String n=name.getText().trim();int s=Integer.parseInt(score.getText().trim());
+                if(n.isEmpty()||s<0||s>100){status.setText("INVALID");return;}
+                model.addRow(new Object[]{n,s});status.setText("OK");
+            }catch(NumberFormatException ex){status.setText("INVALID");}
+        });
+        f.add(top,BorderLayout.NORTH);
+        f.add(new JScrollPane(new JTable(model)),BorderLayout.CENTER);
+        f.add(status,BorderLayout.SOUTH);f.setSize(460,300);f.setLocationRelativeTo(null);f.setVisible(true);
+    }
+    public static void main(String[] args){SwingUtilities.invokeLater(ScoreGUI::create);}
+}
+```
+
+**关键代码为什么这样写：** DefaultTableModel 管理行数据；尝试 parseInt 并捕获 NumberFormatException；setDefaultCloseOperation 保证关闭窗口退出。
+
+**常见错误及修正：** 组件被覆盖通常是 BorderLayout 同一区加入两次；忘记 addActionListener 导致按钮没反应；直接调用监听器而非注册；JTable 不放 JScrollPane 时表头可能不显示。
+
+<a id="sec10_6"></a>
+## 10.6 GUI 程序设计实训任务
+
+综合练习用输入框录入分数，监听器内先校验，再写模型并反馈状态。非法输入不能改变表中已有记录。
+
+**示例**　S10_6.java
+
+```java
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
+
+public class S10_6 {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JTextField input = new JTextField("80");
+            JButton add = new JButton("Add");
+            DefaultTableModel m = new DefaultTableModel(new Object[]{"Score"}, 0);
+            JTable table = new JTable(m);
+            add.addActionListener(e -> {
+                try {
+                    int n = Integer.parseInt(input.getText().trim());
+                    if (n < 0 || n > 100) throw new NumberFormatException();
+                    m.addRow(new Object[]{n});
+                } catch (NumberFormatException ex) {
+                    System.out.println("INVALID");
+                }
+            });
+            add.doClick(); input.setText("101"); add.doClick();
+            System.out.println(table.getRowCount());
+        });
+    }
+}
+```
+
+**输出**　`INVALID / 1`
+
+第一次点击加入 80，第二次因越界拒绝。自行把 INVALID 改成标签提示，再加一个删除按钮，验证空表、未选中、正常删除三种情况。
+
+## 易混概念对照
+
+| 布局 | 适合场景 |
+|---|---|
+| FlowLayout | 一排按钮 |
+| BorderLayout | 顶部工具栏、中间内容、底部状态 |
+| GridLayout | 表单、计算器 |
+| null | 手动坐标；不推荐通用界面 |
+
 ## 跟做和独立练习（自编，先不看附录）
 
 ### 10-A 跟做题：DeleteGUI [CH10-03]
@@ -2259,11 +6182,10 @@ JTree 显示 Courses 根，Java、Math 两个子节点；点击节点后底部�
 1. 展开 Courses，看到 Java 和 Math。
 2. 点击 Java 显示 Java，点击 Math 显示 Math。
 
-## 章末自查
-- [ ] 不看答案完成本章例题和独立题。
-- [ ] 能说出本章核心类/API、输入边界与输出要求。
-- [ ] 能解释例题中的关键代码与常见错误，先故意制造一次错误再修复。
-- [ ] 已分别验证普通与非法/边界情况（GUI 按点击验收）。
+**章末自查**　依次测试空输入、重复点击、未选行删除、调整窗口大小，观察表格与状态标签。
+
+- [ ] 已独立完成两道题并核对边界结果。
+
 [返回目录](#toc)
 
 <a id="topics"></a>
@@ -2353,10 +6275,13 @@ Pay p=new Worker(); System.out.println(p.pay());
 
 ## T11 自定义对象排序
 
-同分时 id 升序，需类定义与 list
+假设 score 和 id 都是 int，成绩降序、同分学号升序。若 id 是字符串，次条件改用 a.id.compareTo(b.id)。
 
 ```java
-list.sort((a,b)->{int c=Integer.compare(b.score,a.score);return c!=0?c:a.id.compareTo(b.id);});
+list.sort((a, b) -> {
+    int c = Integer.compare(b.score, a.score);
+    return c != 0 ? c : Integer.compare(a.id, b.id);
+});
 ```
 
 ## T12 字符串
@@ -2393,7 +6318,7 @@ Map<String,Integer> m=new TreeMap<>();for(String w:words)m.put(w,m.getOrDefault(
 
 ## T16 集合遍历
 
-删除用 Iterator.remove
+遍历 Map 用 entrySet，遍历时删除列表元素见 6.7.5 的 Iterator.remove()。
 
 ```java
 for(Map.Entry<String,Integer> e:m.entrySet())System.out.println(e.getKey()+":"+e.getValue());
@@ -2433,7 +6358,7 @@ class BadScore extends Exception { BadScore(String s){super(s);} }
 
 ## T21 文本读取
 
-import java.io.*; java.nio.file.*; java.nio.charset.StandardCharsets; 处理 IOException
+分别导入 java.io.*、java.nio.file.* 和 java.nio.charset.StandardCharsets。下面三例要捕获 IOException 或在方法头声明 throws IOException。
 
 ```java
 try(BufferedReader r=Files.newBufferedReader(Paths.get("a.txt"),StandardCharsets.UTF_8)){String line;while((line=r.readLine())!=null)System.out.println(line);}
@@ -2813,6 +6738,8 @@ DefaultTableModel model=new DefaultTableModel(new String[]{"Name","Score"},0);JT
 | 学生、商品类 | 构造器/封装 | 4.3–4.6 | T04–06 |
 | 多类型统一行为 | 接口与多态 | 5.3–5.5 | T07–10 |
 | 同分按学号 | Comparator 多级排序 | 5.5.4、6.7.8 | T11 |
+| 内部类与外部实例 | 外部对象.new 内部类() | 5.6.1 | S5_6_1 |
+| 匿名类改写与双冒号 | 函数式接口与方法引用 | 5.7 | T17 |
 | 截取/反转/回文 | String/StringBuffer | 6.2 | T12 |
 | 验证格式 | matches 正则 | 6.2.3 | T12 |
 | 去重且保留顺序 | LinkedHashSet | 6.7.3 | T14 |
@@ -4212,7 +8139,7 @@ IntelliJ IDEA / Eclipse 通用：新建普通 Java 项目，Project SDK / JRE �
 
 ## C.4 交付检查
 - 范围：第 4–10 章均提供核心讲解、例题、两道练习及答案；不考主题未设教学或评分题。
-- 标记歧义：见首页逐行核对表；待核实内容不作为模拟卷单独评分点。
+- 标记歧义：见末尾范围核对表；待核实内容不作为模拟卷单独评分点。
 - 验证结果详见配套源码中的 TEST_REPORT.txt；可用 python verify.py 复测。
 
 <a id="sprint"></a>
@@ -4240,7 +8167,7 @@ IntelliJ IDEA / Eclipse 通用：新建普通 Java 项目，Project SDK / JRE �
 <a id="sources"></a>
 # 源码双向索引
 
-所有案例独立编译。编号按章/目录生成，正文标题使用相同文件名，可 Ctrl+F 检索。
+逐节源码按编号命名，例如 5.6.1 对应逐节源码/ch05/S5_6_1.java。下表列出另外 50 个完整案例、练习和试题程序。所有案例独立编译。编号按章/目录生成，正文标题使用相同文件名，可 Ctrl+F 检索。
 
 | 案例编号 | 路径 | 入口 |
 |---|---|---|
@@ -4294,3 +8221,214 @@ IntelliJ IDEA / Eclipse 通用：新建普通 Java 项目，Project SDK / JRE �
 | MOCKEXAM2-02 | MockExam2/ExamFile.java | ExamFile |
 | MOCKEXAM2-03 | MockExam2/ExamThreads.java | ExamThreads |
 | MOCKEXAM2-04 | MockExam2/ExamCalc.java | ExamCalc |
+
+<a id="range"></a>
+# 考试范围核对表
+
+已核对本地五张目录原图。章名圈字是复习提示，不是整章重点；未标记均保留。下表重点子节继承父节标记；页码看不到时如实注明。仅排除五个有明确独立划线的主题；5.8.4 的原题不详，保留同节泛型案例。点击表中编号可直达正文。
+
+## 第 4 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [4.1](#sec4_1) | 面向对象基础 | 51 | ★★【常规】 | 未见明确标记 |
+| [4.2](#sec4_2) | 类和对象初探 | 52 | ★★【常规】 | 未见明确标记 |
+| [4.3](#sec4_3) | 定义类 | 53 | ★★【常规】 | 未见明确标记 |
+| [4.3.1](#sec4_3_1) | 定义成员变量 | 54 | ★★【常规】 | 未见明确标记 |
+| [4.3.2](#sec4_3_2) | 定义成员方法 | 54 | ★★【常规】 | 未见明确标记 |
+| [4.3.3](#sec4_3_3) | 方法重载 | 55 | ★★【常规】 | 未见明确标记 |
+| [4.4](#sec4_4) | 对象 | 56 | ★★【常规】 | 未见明确标记 |
+| [4.4.1](#sec4_4_1) | 实例化对象 | 56 | ★★【常规】 | 未见明确标记 |
+| [4.4.2](#sec4_4_2) | 初始化对象 | 57 | ★★【常规】 | 未见明确标记 |
+| [4.4.3](#sec4_4_3) | 使用对象 | 58 | ★★【常规】 | 未见明确标记 |
+| [4.4.4](#sec4_4_4) | 使用静态变量和方法 | 59 | ★★【常规】 | 未见明确标记 |
+| 4.4.5 | 清除对象 | 61 | ×【不考】 | 独立斜划线 |
+| 4.4.6 | 应用程序与命令行参数 | 62 | ×【不考】 | 独立斜划线 |
+| [4.4.7](#sec4_4_7) | 实用案例 | 63 | ？【标记存疑】 | 4.4.6 收笔碰到本行，保留 |
+| [4.5](#sec4_5) | 包 | 64 | ★★【常规】 | 未见明确标记 |
+| [4.5.1](#sec4_5_1) | 包的定义 | 65 | ★★【常规】 | 未见明确标记 |
+| [4.5.2](#sec4_5_2) | 包的引入 | 65 | ★★【常规】 | 未见明确标记 |
+| 4.5.3 | 模块 | 66 | ×【不考】 | 独立斜划线 |
+| [4.6](#sec4_6) | 类及成员修饰符 | 67 | ★★【常规】 | 未见明确标记 |
+| [4.7](#sec4_7) | 类和对象实训任务 | 69 | ★★【常规】 | 未见明确标记 |
+
+## 第 5 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [5.1](#sec5_1) | 继承使用初探 | 74 | ★★【常规】 | 未见明确标记 |
+| [5.2](#sec5_2) | 类的继承 | 75 | ★★【常规】 | 未见明确标记 |
+| [5.2.1](#sec5_2_1) | 继承的实现 | 75 | ★★【常规】 | 未见明确标记 |
+| [5.2.2](#sec5_2_2) | 继承与重写 | 77 | ★★【常规】 | 未见明确标记 |
+| [5.2.3](#sec5_2_3) | 继承与类型转换 | 79 | ★★【常规】 | 未见明确标记 |
+| [5.2.4](#sec5_2_4) | 实用案例 | 80 | ★★【常规】 | 未见明确标记 |
+| [5.3](#sec5_3) | 多态 | 81 | ★★【常规】 | 未见明确标记 |
+| [5.3.1](#sec5_3_1) | 多态性的概念 | 81 | ★★【常规】 | 未见明确标记 |
+| [5.3.2](#sec5_3_2) | 实用案例 | 83 | ★★【常规】 | 未见明确标记 |
+| [5.4](#sec5_4) | 抽象类与抽象方法 | 83 | ★★【常规】 | 未见明确标记 |
+| [5.4.1](#sec5_4_1) | 定义抽象类及实现抽象方法 | 83 | ★★【常规】 | 未见明确标记 |
+| [5.4.2](#sec5_4_2) | 实用案例 | 84 | ★★【常规】 | 5.5 勾的收笔，不是划除 |
+| [5.5](#sec5_5) | 接口 | 85 | ★★★【重点】 | 明显勾选 |
+| [5.5.1](#sec5_5_1) | 接口定义 | 85 | ★★★【重点】 | 继承接口节重点 |
+| [5.5.2](#sec5_5_2) | 接口实现 | 86 | ★★★【重点】 | 继承接口节重点 |
+| [5.5.3](#sec5_5_3) | 接口中的默认方法和静态方法 | 87 | ★★★【重点】 | 继承接口节重点 |
+| [5.5.4](#sec5_5_4) | Comparable 与 Comparator 接口 | 88 | ★★★【重点】 | 明显横线及交叠勾；保留 |
+| [5.5.5](#sec5_5_5) | 实用案例 | 90 | ？【标记存疑】 | 下方笔迹有交叠，保留 |
+| [5.6](#sec5_6) | 内部类 | 92 | ★★【常规】 | 未见明确标记 |
+| [5.6.1](#sec5_6_1) | 成员内部类 | 92 | ★★【常规】 | 未见明确标记 |
+| [5.6.2](#sec5_6_2) | 局部内部类 | 92 | ★★【常规】 | 未见明确标记 |
+| [5.6.3](#sec5_6_3) | 静态内部类（嵌套类） | 93 | ★★【常规】 | 未见明确标记 |
+| [5.6.4](#sec5_6_4) | 匿名（内部）类 | 93 | ★★【常规】 | 未见明确标记 |
+| [5.6.5](#sec5_6_5) | 实用案例 | 94 | ★★【常规】 | 未见明确标记 |
+| [5.7](#sec5_7) | Lambda 表达式 | 95 | ★★【常规】 | 未见明确标记 |
+| [5.7.1](#sec5_7_1) | 初识作用 | 95 | ★★【常规】 | 未见明确标记 |
+| [5.7.2](#sec5_7_2) | Lambda 表达式定义 | 95 | ★★【常规】 | 未见明确标记 |
+| [5.7.3](#sec5_7_3) | 函数式接口 | 95 | ★★【常规】 | 未见明确标记 |
+| [5.7.4](#sec5_7_4) | 预定义函数式接口 | 97 | ★★【常规】 | 未见明确标记 |
+| [5.7.5](#sec5_7_5) | 双冒号运算 | 99 | ★★【常规】 | 未见明确标记 |
+| [5.7.6](#sec5_7_6) | 实用案例 | 100 | ★★【常规】 | 未见明确标记 |
+| [5.8](#sec5_8) | Java 类的高级特性 | 100 | ★★【常规】 | 未见明确标记 |
+| [5.8.1](#sec5_8_1) | 泛型 | 100 | ★★【常规】 | 未见明确标记 |
+| 5.8.2 | Java 类加载机制 | 104 | ×【不考】 | 独立粗斜线 |
+| 5.8.3 | Java 反射机制 | 104 | ×【不考】 | 独立粗斜线 |
+| [5.8.4](#sec5_8_4) | 实用案例 | 109 | ？【标记存疑】 | 多线尾部覆盖，案例主题未见；仅保留通用高级特性练习 |
+| [5.8.5](#sec5_8_5) | 枚举类型 | 112 | ★★【常规】 | 未见明确标记 |
+| [5.8.6](#sec5_8_6) | Java 注解 | 113 | ★★【常规】 | 未见明确标记 |
+| [5.9](#sec5_9) | 继承与高级特性实训任务 | 116 | ★★【常规】 | 未见明确标记 |
+
+## 第 6 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [6.1](#sec6_1) | 简介 | 121 | ★★【常规】 | 未见明确标记 |
+| [6.2](#sec6_2) | 字符串类 | 121 | ★★★【重点】 | 明显勾选 |
+| [6.2.1](#sec6_2_1) | String 类 | 122 | ★★★【重点】 | 继承字符串节重点 |
+| [6.2.2](#sec6_2_2) | StringBuffer 类 | 126 | ★★★【重点】 | 独立下划线 |
+| [6.2.3](#sec6_2_3) | 正则表达式 | 127 | ★★★【重点】 | 继承字符串节重点 |
+| [6.2.4](#sec6_2_4) | 实用案例：使用正则表达式检查 IP 地址 | 130 | ★★★【重点】 | 继承字符串节重点 |
+| [6.3](#sec6_3) | 数据类型包装器类 | 131 | ★★【常规】 | 未见明确标记 |
+| [6.3.1](#sec6_3_1) | 整型包装器类 | 131 | ★★【常规】 | 未见明确标记 |
+| [6.3.2](#sec6_3_2) | 实用案例：字符串和数字的相互转换 | 132 | ★★【常规】 | 未见明确标记 |
+| [6.4](#sec6_4) | System 类的使用 | 133 | ★★【常规】 | 未见明确标记 |
+| [6.4.1](#sec6_4_1) | 记录程序执行的时间 | 133 | ★★【常规】 | 未见明确标记 |
+| [6.4.2](#sec6_4_2) | 复制数组 | 133 | ★★【常规】 | 未见明确标记 |
+| [6.5](#sec6_5) | Math 和 Random 类的使用 | 134 | ★★【常规】 | 未见明确标记 |
+| [6.5.1](#sec6_5_1) | Math 类 | 134 | ★★【常规】 | 未见明确标记 |
+| [6.5.2](#sec6_5_2) | Random 类 | 135 | ★★【常规】 | 未见明确标记 |
+| [6.5.3](#sec6_5_3) | 实用案例：随机生成字符数组并排序 | 136 | ★★【常规】 | 未见明确标记 |
+| [6.6](#sec6_6) | 日期时间实用工具类 | 136 | ★★【常规】 | 未见明确标记 |
+| [6.6.1](#sec6_6_1) | Date 与 LocalDateTime 类 | 136 | ★★【常规】 | 未见明确标记 |
+| [6.6.2](#sec6_6_2) | 实用案例：日期的格式化 | 138 | ★★【常规】 | 6.7 勾尾，不判重点或不考 |
+| [6.7](#sec6_7) | Java 集合类 | 139 | ★★★【重点】 | 明显勾选 |
+| [6.7.1](#sec6_7_1) | 集合接口 | 139 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.2](#sec6_7_2) | 实现 List 接口的类 | 141 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.3](#sec6_7_3) | 实现 Set 接口的类 | 142 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.4](#sec6_7_4) | 实现 Queue 接口的类 | 144 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.5](#sec6_7_5) | 通过迭代接口访问集合类 | 145 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.6](#sec6_7_6) | 映射接口 | 147 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.7](#sec6_7_7) | 实现 Map 接口的类 | 148 | ★★★【重点】 | 继承集合节重点 |
+| [6.7.8](#sec6_7_8) | 比较与排序 | 151 | ★★★【重点】 | 继承集合节重点；旁注含“比较与排…”但未完整 |
+| [6.7.9](#sec6_7_9) | 实用案例：学生成绩检索和排序 | 153 | ★★★【重点】 | 继承集合节重点 |
+| [6.8](#sec6_8) | Stream 的使用 | 154 | ★★【常规】 | 未见明确标记 |
+| [6.8.1](#sec6_8_1) | 创建 Stream | 154 | ★★【常规】 | 未见明确标记 |
+| [6.8.2](#sec6_8_2) | 中间操作 | 155 | ★★【常规】 | 未见明确标记 |
+| [6.8.3](#sec6_8_3) | 终结操作 | 156 | ★★【常规】 | 未见明确标记 |
+| [6.8.4](#sec6_8_4) | 实用案例：使用 Stream 处理成绩 | 157 | ★★【常规】 | 未见明确标记 |
+| [6.9](#sec6_9) | 标准类实训任务 | 159 | ★★【常规】 | 未见明确标记 |
+
+## 第 7 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [7.1](#sec7_1) | 为什么需要异常处理 | 165 | ★★【常规】 | 未见明确标记 |
+| [7.2](#sec7_2) | 异常概述 | 168 | ★★【常规】 | 未见明确标记 |
+| [7.2.1](#sec7_2_1) | 什么是异常 | 168 | ★★【常规】 | 未见明确标记 |
+| [7.2.2](#sec7_2_2) | 异常处理带来的好处 | 169 | ★★【常规】 | 未见明确标记 |
+| [7.3](#sec7_3) | 异常处理机制 | 171 | ★★【常规】 | 未见明确标记 |
+| [7.3.1](#sec7_3_1) | Java 的异常处理机制 | 171 | ★★【常规】 | 未见明确标记 |
+| [7.3.2](#sec7_3_2) | 异常类的类层次 | 173 | ★★【常规】 | 未见明确标记 |
+| [7.3.3](#sec7_3_3) | 异常的处理 | 176 | ★★【常规】 | 未见明确标记 |
+| [7.3.4](#sec7_3_4) | 实用案例：找出数据文件中的最大值 | 照片边缘 | ★★【常规】 | 未见明确标记 |
+| [7.4](#sec7_4) | 自定义异常类 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [7.5](#sec7_5) | 异常处理实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+
+## 第 8 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [8.1](#sec8_1) | 流的作用 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.2](#sec8_2) | 流的划分 | 照片裁切 | ★★★【重点】 | 括号起点 |
+| [8.3](#sec8_3) | 标准输入输出流 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.3.1](#sec8_3_1) | 标准输入 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.3.2](#sec8_3_2) | Scanner 类封装标准输入流 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.3.3](#sec8_3_3) | 标准输出和格式化输出 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.3.4](#sec8_3_4) | 实用案例：数据的格式化输出 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.4](#sec8_4) | 字节流使用 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.4.1](#sec8_4_1) | File 类 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.4.2](#sec8_4_2) | 文件字节流 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.4.3](#sec8_4_3) | 字节过滤流 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.4.4](#sec8_4_4) | 实用案例：文件加密解密 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.5](#sec8_5) | 字符流使用 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.5.1](#sec8_5_1) | 字节流向字符流的转化 | 照片裁切 | ★★★【重点】 | 括号内 |
+| [8.5.2](#sec8_5_2) | 读写文本文件 | 照片裁切 | ★★★【重点】 | 括号弯曲收笔 |
+| [8.5.3](#sec8_5_3) | 实用案例：文本替换 | 照片裁切 | ？【标记存疑】 | 长尾经过，重点边界存疑 |
+| [8.6](#sec8_6) | 高级流处理 | 照片裁切 | ？【标记存疑】 | 长尾延至节名，保留 |
+| [8.6.1](#sec8_6_1) | Path 和 Files 的使用 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.6.2](#sec8_6_2) | 使用通道和缓冲区读写文件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.6.3](#sec8_6_3) | 实用案例：文件夹的深度复制 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.7](#sec8_7) | 串行化 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.7.1](#sec8_7_1) | 串行化的概念 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.7.2](#sec8_7_2) | 实用案例：串行化学生对象 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [8.8](#sec8_8) | 输入输出处理实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+
+## 第 9 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [9.1](#sec9_1) | 为什么使用多线程 | 211 | ★★【常规】 | 未见明确标记 |
+| [9.2](#sec9_2) | 线程的概念 | 211 | ★★【常规】 | 未见明确标记 |
+| [9.3](#sec9_3) | 线程的创建 | 212 | ★★【常规】 | 未见明确标记 |
+| [9.3.1](#sec9_3_1) | 继承 Thread 创建线程 | 212 | ★★【常规】 | 未见明确标记 |
+| [9.3.2](#sec9_3_2) | 实现接口 Runnable 创建线程 | 213 | ★★【常规】 | 未见明确标记 |
+| [9.3.3](#sec9_3_3) | 使用 Timer 创建线程 | 214 | ★★【常规】 | 未见明确标记 |
+| [9.3.4](#sec9_3_4) | 实用案例：使用线程池创建线程 | 216 | ★★【常规】 | 未见明确标记 |
+| [9.4](#sec9_4) | 线程的生命周期及调度 | 219 | ★★【常规】 | 未见明确标记 |
+| [9.4.1](#sec9_4_1) | 线程生命周期 | 219 | ★★【常规】 | 未见明确标记 |
+| [9.4.2](#sec9_4_2) | 线程调度和优先级 | 219 | ★★【常规】 | 未见明确标记 |
+| [9.4.3](#sec9_4_3) | 线程的终止 | 221 | ★★【常规】 | 未见明确标记 |
+| [9.4.4](#sec9_4_4) | 实用案例：周期性检测中断结束线程 | 222 | ★★【常规】 | 未见明确标记 |
+| [9.5](#sec9_5) | 多线程互斥与同步 | 223 | ★★【常规】 | 未见明确标记 |
+| [9.5.1](#sec9_5_1) | 线程的互斥 | 223 | ★★【常规】 | 未见明确标记 |
+| [9.5.2](#sec9_5_2) | 线程的同步 | 226 | ★★【常规】 | 未见明确标记 |
+| [9.5.3](#sec9_5_3) | 实用案例：使用显式锁实现多线程互斥 | 229 | ★★【常规】 | 未见明确标记 |
+| [9.6](#sec9_6) | 多线程实训任务 | 230 | ★★【常规】 | 未见明确标记 |
+
+## 第 10 章范围
+
+| 编号 | 知识点 | 教材页码 | 等级 | 判断依据 |
+|---|---|---|---|---|
+| [10.1](#sec10_1) | 为什么学习 GUI 程序设计 | 235 | ★★【常规】 | 未见明确标记 |
+| [10.2](#sec10_2) | 基于 Swing 的简单界面设计 | 236 | ★★【常规】 | 未见明确标记 |
+| [10.2.1](#sec10_2_1) | Swing 简介 | 236 | ★★【常规】 | 未见明确标记 |
+| [10.2.2](#sec10_2_2) | Swing 的类层次结构 | 237 | ★★【常规】 | 未见明确标记 |
+| [10.2.3](#sec10_2_3) | 常见 GUI 组件 | 238 | ★★【常规】 | 未见明确标记 |
+| [10.2.4](#sec10_2_4) | 基于 AWT 的 GUI 程序 | 240 | ★★【常规】 | 未见明确标记 |
+| [10.3](#sec10_3) | 界面布局 | 241 | ★★【常规】 | 未见明确标记 |
+| [10.3.1](#sec10_3_1) | 无布局管理器布局 | 242 | ★★【常规】 | 未见明确标记 |
+| [10.3.2](#sec10_3_2) | FlowLayout | 243 | ★★【常规】 | 未见明确标记 |
+| [10.3.3](#sec10_3_3) | BorderLayout | 243 | ★★【常规】 | 未见明确标记 |
+| [10.3.4](#sec10_3_4) | GridLayout | 244 | ★★【常规】 | 未见明确标记 |
+| [10.3.5](#sec10_3_5) | 利用可视化工具进行布局 | 245 | ★★【常规】 | 未见明确标记 |
+| [10.3.6](#sec10_3_6) | 实用案例：布局复杂界面 | 248 | ★★【常规】 | 未见明确标记 |
+| [10.4](#sec10_4) | 响应用户事件 | 250 | ★★【常规】 | 未见明确标记 |
+| [10.4.1](#sec10_4_1) | 事件处理的基本过程 | 250 | ★★【常规】 | 未见明确标记 |
+| [10.4.2](#sec10_4_2) | 常用事件与事件监听器类 | 252 | ★★【常规】 | 未见明确标记 |
+| [10.4.3](#sec10_4_3) | 键盘与鼠标事件 | 254 | ★★【常规】 | 未见明确标记 |
+| [10.4.4](#sec10_4_4) | 实用案例：用鼠标绘图 | 256 | ★★【常规】 | 未见明确标记 |
+| [10.5](#sec10_5) | 高级组件 JTree 和 JTable | 258 | ★★【常规】 | 未见明确标记 |
+| [10.5.1](#sec10_5_1) | JTree 组件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [10.5.2](#sec10_5_2) | JTable 组件 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [10.5.3](#sec10_5_3) | 实用案例：动态表格 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+| [10.6](#sec10_6) | GUI 程序设计实训任务 | 照片裁切 | ★★【常规】 | 未见明确标记 |
+
+**待确认事项：** 4.4.7、5.5.5、5.8.4、8.5.3、8.6 的笔画边界；第 6 章 P158 旁注尾部不可见。上述内容不擅自删除，复习排序按集合重点强化。第 7–8 章与第 10 章末部分页码被照片裁切。
