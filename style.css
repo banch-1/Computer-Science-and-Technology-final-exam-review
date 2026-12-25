@@ -27,3 +27,12 @@ dialog{width:min(640px,94vw);background:var(--bg);color:var(--ink);border:none;b
 .knowledge li::marker{color:#198d80;font-weight:600}
 .paper .links{flex-wrap:wrap}
 @media(max-width:600px){.knowledge{padding:12px}.knowledge ol{padding-left:1.3em}}
+
+.prose .usage{margin:1.25rem 0 1.8rem}
+.prose .usage>b{display:block;color:var(--ink);font-size:1.06rem;margin-bottom:.45rem}
+.prose .usage>p{margin:.35rem 0 .8rem;line-height:1.85}
+.prose .usage ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.prose .usage li{padding:.85rem 0;margin:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:1rem;align-items:start;line-height:1.75}
+.prose .usage li code{white-space:pre-wrap;overflow-wrap:anywhere;display:block;color:inherit;font-size:.88em;padding:.35em .55em;line-height:1.55;border-radius:6px}
+.prose .usage li span{overflow-wrap:anywhere}
+@media(max-width:700px){.prose .usage li{grid-template-columns:1fr;gap:.4rem;padding:.75em 0}}
