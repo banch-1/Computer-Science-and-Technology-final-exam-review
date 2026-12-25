@@ -19,3 +19,11 @@ dialog{width:min(640px,94vw);background:var(--bg);color:var(--ink);border:none;b
 .prose .checkans summary{cursor:pointer;padding:.6em 1em;font-weight:600}
 .prose .checkans p{margin:0;padding:.25em 1em .9em;white-space:pre-wrap}
 @media print{.prose .checkans>p{display:block}}
+
+.knowledge{margin:1em 0 1.3em;padding:14px 20px 12px;background:rgba(17,149,132,.065);border-left:3px solid #259889;border-radius:0 10px 10px 0}
+.knowledge>b{font-size:.96em;color:inherit}
+.knowledge ol{margin:.42em 0 0;padding-left:1.6em}
+.knowledge li{padding:.16em 0 .16em .2em;line-height:1.78;overflow-wrap:anywhere}
+.knowledge li::marker{color:#198d80;font-weight:600}
+.paper .links{flex-wrap:wrap}
+@media(max-width:600px){.knowledge{padding:12px}.knowledge ol{padding-left:1.3em}}
