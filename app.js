@@ -80,6 +80,12 @@ const pastItems = [
   "折木柯南制作 · 72 页 · 仅供学习，严禁售卖"
  ],
  [
+  "lab-reference.pdf",
+  "Java上机考试参考手册(1).pdf",
+  "Java 上机考试参考手册",
+  "预测经典题型 · 15 页 · 13 个完整代码模板，涵盖集合、继承与多态、字符串、文件读写、Swing 等；非历年真题"
+ ],
+ [
   "mcq.pdf",
   "java选择题题库(1)(1).pdf",
   "Java 选择题题库",
@@ -100,16 +106,16 @@ const pastItems = [
 ];
 function pastPapers(){
  const downloadLink=(url,filename,label)=>btn(url,label,'download').replace('<a ','<a download="'+filename+'" ').replace('target="_blank" rel="noopener"','');
- main.innerHTML=crumb+'往年题目</div><h1 class="title">往年题目与复习资料</h1><p class="muted">共 10 份资料。2023–2024 学年有两门课程的试卷，请按课程名选取。5 页的《Java 程序设计》另附同卷原件，打包下载共 11 个文件。</p><div class="links">'+downloadLink('past.zip','Java往年题目与复习资料.zip','打包下载全部原件')+btn('#exams','模拟上机','pen')+'</div>'+
+ main.innerHTML=crumb+'往年题目</div><h1 class="title">往年题目与复习资料</h1><p class="muted">共 11 份资料。2023–2024 学年有两门课程的试卷，请按课程名选取。5 页的《Java 程序设计》另附同卷原件，打包下载共 12 个文件。</p><div class="links">'+downloadLink('past.zip','Java往年题目与复习资料.zip','打包下载全部原件')+btn('#exams','模拟上机','pen')+'</div>'+
  pastItems.map(([file,name,title,desc],i)=>{
   const pdf=file.endsWith('.pdf');
   const preview=pdf?btn(file,'在线查看','pdf',true):btn('final.html','在线查看','books',true);
   const alt=file==='henan.pdf'?downloadLink('a23.pdf','Java程序设计_真题_Java程序设计2023-2024.pdf','同卷另一份原件'):'';
-  return (i===0?head('期末试卷与试题汇编'):i===5?head('考前讲义'):i===7?head('专项练习与复习参考'):'')+'<section class="paper"><div><h2>'+title+'</h2><p>'+desc+(pdf?' · PDF':' · DOCX')+'</p></div><div class="links">'+preview+downloadLink(file,name,pdf?'下载 PDF':'下载 Word')+alt+'</div></section>';
+  return (i===0?head('期末试卷与试题汇编'):i===5?head('考前讲义'):i===8?head('专项练习与复习参考'):'')+'<section class="paper"><div><h2>'+title+'</h2><p>'+desc+(pdf?' · PDF':' · DOCX')+'</p></div><div class="links">'+preview+downloadLink(file,name,pdf?'下载 PDF':'下载 Word')+alt+'</div></section>';
  }).join('');
 }
 function exams(){main.innerHTML=crumb+'模拟上机</div><h1 class="title">模拟上机</h1><p class="muted">每套 100 分，限时 120 分钟。文件题的样例数据可单独下载。</p><div class="links">'+btn('#past','往年题目','books')+btn('test-data.zip','五套卷测试数据','download',true)+btn('#comprehensive','六道综合训练','code')+'</div>'+['接口与集合、成绩文件、线程累加、平方计算','多条件排序、文件校验、奇偶累加、加法计算','停车计费、词频排行、售票同步、购物面板','图书排序、字节流复制、余额同步、字符串反转','商品金额、文本统计、独立线程、按钮计数'].map((s,i)=>'<section class="paper"><div><h2>'+lessons['exam'+(i+1)][0]+'</h2><p>'+s+'</p></div><div class="links">'+btn('#exam'+(i+1),'在线做题','pen',true)+btn('exam'+(i+1)+'.pdf','试卷 PDF')+btn('#sol'+(i+1),'参考答案')+'</div></section>').join('')+'<div class="links">'+btn('answers12.pdf','卷一、二答案 PDF')+btn('answers35.pdf','卷三至五答案 PDF')+'</div>'}
-const resources=[['handbook.pdf','完整复习手册','240 页 · PDF'],['quick.pdf','考前速查手册','12 页 · PDF'],['handbook.docx','可编辑复习手册','Word'],['handbook.md','手册源文档','Markdown'],['examples.zip','配套源码与测试数据','字符统计入门、164 个逐节示例与 50 个完整程序'],['extra.zip','补充卷参考源码','12 个程序 · 卷三至五'],['test-data.zip','模拟卷测试数据','五套试卷 · 不含答案'],['practice.zip','补充卷试题和测试数据','卷三至五 · 不含答案'],['past.zip','往年题目与复习资料','10 份资料 · 含同卷备份共 11 个文件'],['report.txt','源码验证报告','手册配套程序测试记录'],['answers12.pdf','卷一、二参考答案','PDF'],['answers35.pdf','卷三至五参考答案','PDF'],...nums.map((n,i)=>['exam'+(i+1)+'.pdf','模拟试卷'+n,'PDF'])];
+const resources=[['handbook.pdf','完整复习手册','240 页 · PDF'],['quick.pdf','考前速查手册','12 页 · PDF'],['handbook.docx','可编辑复习手册','Word'],['handbook.md','手册源文档','Markdown'],['examples.zip','配套源码与测试数据','字符统计入门、164 个逐节示例与 50 个完整程序'],['extra.zip','补充卷参考源码','12 个程序 · 卷三至五'],['test-data.zip','模拟卷测试数据','五套试卷 · 不含答案'],['practice.zip','补充卷试题和测试数据','卷三至五 · 不含答案'],['past.zip','往年题目与复习资料','11 份资料 · 含同卷备份共 12 个文件'],['report.txt','源码验证报告','手册配套程序测试记录'],['answers12.pdf','卷一、二参考答案','PDF'],['answers35.pdf','卷三至五参考答案','PDF'],...nums.map((n,i)=>['exam'+(i+1)+'.pdf','模拟试卷'+n,'PDF'])];
 function files(){main.innerHTML=crumb+'资料下载</div><h1 class="title">资料下载</h1><div class="links">'+btn('java-review.zip','全部资料 .zip','download',true)+btn('#past','往年题目','books')+btn('#sources','源码索引')+btn('#debug','编译与运行')+'</div><div class="filelist section">'+resources.map(([url,name,d],i)=>row(url,name,d,'download',i%7).replace('<a ','<a download ')).join('')+'</div>'+headSection('在线专题',['start','range','quick','topics','api','compare','errors','keywords','comprehensive','solutions','answers','debug','sprint','sources'])}
 function headSection(title,ids){return '<div class="section">'+head(title)+'<div class="filelist">'+ids.map((k,i)=>row('#'+k,lessons[k][0],'','books',i%7)).join('')+'</div></div>'}
 let observer;
